@@ -47,7 +47,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #menu-title{text-shadow:0 3px 0 rgba(0,80,160,.4),0 6px 18px rgba(0,60,140,.35);}
 #skill-wrap{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,40,100,.45),0 2px 8px rgba(0,30,80,.5);}
 #skill{--p:100%;--c:#5fdcff;pointer-events:auto;position:relative;width:76px;height:76px;border:0;border-radius:50%;padding:0;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;}
-#skill:active{transform:scale(.94);}
 #skill-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) var(--p),rgba(255,255,255,.18) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));}
 #skill-gem{width:34px;height:31px;margin:0;}
 #skill-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;text-shadow:none;}
@@ -165,6 +164,51 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .lock{font-size:13px;font-weight:800;color:#8a93a3;}
 .hint{font-size:13px;color:#5b6f91;margin-top:8px;}
 @media (max-height:420px){.sb{width:62px;height:60px;gap:3px;}.sb svg{width:24px;height:24px;}#menu-side{gap:8px;}}
+
+/* ---- Sistema Online (Firebase Realtime Database) ---- */
+#online-btn{background:linear-gradient(180deg,#00d2ff,#0077ff);box-shadow:0 4px 0 #004ea8;color:#fff;}
+#online-modal{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,22,55,.65);}
+.on-card{width:100%;max-width:410px;max-height:92vh;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#12315a;border-radius:22px;padding:16px 16px 14px;box-shadow:0 14px 42px rgba(0,0,0,.42);text-align:center;}
+.on-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.on-hdr h2{margin:0;font-size:22px;font-weight:800;}
+.on-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4ff;color:#0066cc;white-space:nowrap;}
+.on-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px;}
+.on-tab{border:0;border-radius:12px;padding:8px 4px;font:inherit;font-size:12px;font-weight:800;background:#e6eef8;color:#1b3b66;cursor:pointer;touch-action:manipulation;}
+.on-tab.on{background:#0077ff;color:#fff;box-shadow:0 3px 0 #004ea8;}
+.on-body{flex:1;overflow-y:auto;touch-action:pan-y;text-align:left;padding-right:2px;}
+.on-box{background:#f3f7fc;border:1px solid #dce6f3;border-radius:14px;padding:11px;margin-bottom:10px;}
+.on-lbl{display:block;font-size:12px;font-weight:800;color:#4a6282;margin-bottom:4px;}
+.on-inp{width:100%;box-sizing:border-box;border:2px solid #cbd9eb;border-radius:11px;padding:9px 11px;font:inherit;font-size:15px;font-weight:700;color:#12315a;background:#fff;-webkit-user-select:text;user-select:text;touch-action:manipulation;}
+.on-inp:focus{outline:none;border-color:#0077ff;}
+.on-row{display:flex;gap:7px;align-items:center;}
+.on-sm{border:0;border-radius:11px;padding:9px 13px;font:inherit;font-size:13px;font-weight:800;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
+.on-sm:active{transform:translateY(2px);box-shadow:0 1px 0 #1f56a3;}
+.on-sm.ok{background:#2fb35a;box-shadow:0 3px 0 #1e7d3d;}
+.on-sm.warn{background:#e53935;box-shadow:0 3px 0 #a82320;}
+.on-sm:disabled{background:#9aa8bd;box-shadow:0 3px 0 #6c798e;cursor:default;}
+.on-code-pill{display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px dashed #5ba4ff;border-radius:12px;padding:8px 11px;font-weight:800;font-size:15px;color:#0b4b9c;margin-top:6px;}
+.on-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
+.on-stat{background:#fff;border-radius:11px;padding:8px 6px;text-align:center;border:1px solid #e1e9f4;}
+.on-stat b{display:block;font-size:16px;color:#12315a;}
+.on-stat span{font-size:11px;font-weight:700;color:#5b7394;}
+.on-list-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:#f7faff;border:1px solid #e3ebf5;border-radius:13px;margin-bottom:7px;}
+.on-rank-pos{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#dce6f3;color:#12315a;flex:none;}
+.on-r1{background:linear-gradient(135deg,#ffe259,#ffa751);color:#4a2b00;}
+.on-r2{background:linear-gradient(135deg,#e2e8f0,#94a3b8);color:#1e293b;}
+.on-r3{background:linear-gradient(135deg,#f6ad55,#c05621);color:#fff;}
+.on-p-info{flex:1;min-width:0;}
+.on-p-name{font-size:14px;font-weight:800;color:#12315a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.on-p-sub{font-size:11px;font-weight:700;color:#5d7596;}
+.on-p-pts{font-size:15px;font-weight:800;color:#0077ff;white-space:nowrap;}
+.on-chat-box{height:185px;overflow-y:auto;touch-action:pan-y;background:#eef4fb;border:1px solid #d5e2f2;border-radius:13px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.on-msg{background:#fff;border-radius:11px;padding:7px 10px;box-shadow:0 1px 2px rgba(0,0,0,.06);-webkit-user-select:text;user-select:text;}
+.on-msg.me{background:#dcf2ff;border:1px solid #9bd7ff;}
+.on-msg-top{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;color:#2c5282;}
+.on-msg-txt{font-size:13px;font-weight:600;color:#12315a;margin-top:2px;word-break:break-word;}
+.on-msg-empty{margin:auto;font-size:13px;font-weight:700;color:#667e9e;text-align:center;}
+.on-status{font-size:12px;font-weight:700;color:#2f7be0;min-height:16px;margin-top:6px;text-align:center;}
+.on-close{margin-top:10px;font-size:18px;padding:10px 32px;width:100%;box-sizing:border-box;}
+
 </style>
 </head>
 <body>
@@ -240,6 +284,25 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       <button id="close-settings" class="btn" type="button">Fechar</button>
     </div>
   </div>
+  
+  <div id="online-modal">
+    <div class="on-card">
+      <div class="on-hdr">
+        <h2>🌐 Sky Online</h2>
+        <span id="on-conn-badge" class="on-badge">● Conectado</span>
+      </div>
+      <div class="on-tabs">
+        <button id="otab-perfil" class="on-tab on" type="button">Perfil</button>
+        <button id="otab-rank" class="on-tab" type="button">Ranking</button>
+        <button id="otab-amigos" class="on-tab" type="button">Amigos</button>
+        <button id="otab-cla" class="on-tab" type="button">Clã</button>
+      </div>
+      <div id="on-body" class="on-body"></div>
+      <div id="on-status" class="on-status"></div>
+      <button id="close-online" class="btn on-close" type="button">Fechar</button>
+    </div>
+  </div>
+
   <div id="pause">
     <div class="pcard">
       <h2>Pausado</h2>
@@ -249,6 +312,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   </div>
 </div>
 <script>
+
 (() => {
   const cv = document.getElementById('c'), ctx = cv.getContext('2d');
   const scoreEl = document.getElementById('score'), bestEl = document.getElementById('best');
@@ -316,10 +380,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   // ---------- Habilidades por personagem ----------
   const SK = {
-    red: { name: '2x Diamantes', icon: '\ud83d\udc8e', dur: 20, cd: 25, c: '#5fdcff' },
-    blue: { name: 'Super Pulo', icon: '\u26a1', dur: 10, cd: 20, c: '#ffd23f' },
-    green: { name: 'Ímã Supremo', icon: '\ud83e\uddf2', dur: 15, cd: 22, c: '#4cd964' },
-    white: { name: 'Voo Livre', icon: '\ud83e\udd85', dur: 15, cd: 25, c: '#fff3b0' }
+    red: { name: '2x Diamantes', icon: '💎', dur: 20, cd: 25, c: '#5fdcff' },
+    blue: { name: 'Super Pulo', icon: '⚡', dur: 10, cd: 20, c: '#ffd23f' },
+    green: { name: '\u00cdm\u00e3 Supremo', icon: '🧲', dur: 15, cd: 22, c: '#4cd964' },
+    white: { name: 'Voo Livre', icon: '🦅', dur: 15, cd: 25, c: '#fff3b0' }
   };
   const ab = id => skillT > 0 && equipped === id;
   function applySkill() {
@@ -1283,7 +1347,497 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     try { localStorage.setItem('skyparkour-gems', totalGems); } catch (e) {}
     if (score > best) { best = score; try { localStorage.setItem('skyparkour-best', best); } catch (e) {} }
     flyEl.style.display = 'none'; mv.l = mv.r = mv.f = mv.u = mv.d = false;
-    reset(); goMenu();
+    reset(); 
+  // ---------- Sistema Online (Firebase Realtime Database) ----------
+  const FB_URL = 'https://sky-parkour-on-line-default-rtdb.firebaseio.com';
+  const SKIN_META = {
+    red: { label: 'Vermelho', color: '#e53935' },
+    blue: { label: 'Azul', color: '#1e88e5' },
+    green: { label: 'Verde', color: '#43a047' },
+    white: { label: 'Branco', color: '#94a3b8' }
+  };
+  const PROFANITY_BAD = ['fdp', 'porra', 'caralho', 'buceta', 'piroca', 'cacete', 'merda', 'arrombado', 'corno', 'puta', 'viado'];
+
+  function genPlayerCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = 'SKY-';
+    for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return code;
+  }
+
+  function cleanText(raw, maxLen) {
+    let s = String(raw || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
+    return s;
+  }
+
+  function filterChat(txt) {
+    let out = txt;
+    PROFANITY_BAD.forEach(w => {
+      const re = new RegExp('\\b' + w + '\\b', 'gi');
+      out = out.replace(re, '***');
+    });
+    return out;
+  }
+
+  let onlineProfile = { code: '', name: '', clanId: '' };
+  let friendsList = [];
+  try {
+    const sp = JSON.parse(localStorage.getItem('skyparkour-online-profile') || 'null');
+    if (sp && sp.code) onlineProfile = { code: sp.code, name: cleanText(sp.name || 'Jogador', 16) || 'Jogador', clanId: cleanText(sp.clanId || '', 24) };
+  } catch (e) {}
+  if (!onlineProfile.code) {
+    onlineProfile = { code: genPlayerCode(), name: 'Jogador', clanId: '' };
+    try { localStorage.setItem('skyparkour-online-profile', JSON.stringify(onlineProfile)); } catch (e) {}
+  }
+  try {
+    const fl = JSON.parse(localStorage.getItem('skyparkour-friends') || '[]');
+    if (Array.isArray(fl)) friendsList = fl.map(x => cleanText(x, 12).toUpperCase()).filter(Boolean);
+  } catch (e) {}
+
+  function saveOnlineLocal() {
+    try {
+      localStorage.setItem('skyparkour-online-profile', JSON.stringify(onlineProfile));
+      localStorage.setItem('skyparkour-friends', JSON.stringify(friendsList));
+    } catch (e) {}
+  }
+
+  function setOnStatus(msg, isErr) {
+    const el = $('on-status');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.color = isErr ? '#d92d20' : '#0066cc';
+  }
+
+  async function fbReq(path, method, data) {
+    const cleanPath = String(path || '').replace(/^\/+/, '');
+    const url = FB_URL + '/' + cleanPath + '.json';
+    const opts = { method: method || 'GET' };
+    if (data !== undefined && method !== 'GET') {
+      opts.headers = { 'Content-Type': 'application/json' };
+      opts.body = JSON.stringify(data);
+    }
+    const res = await fetch(url, opts);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }
+
+  async function syncMyProfileToCloud() {
+    if (!onlineProfile.code) return;
+    const payload = {
+      code: onlineProfile.code,
+      name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador',
+      best: Number(best) || 0,
+      level: Number(level) || 0,
+      skin: equipped || 'red',
+      weapon: equippedW || 'pistol',
+      clanId: onlineProfile.clanId || '',
+      updatedAt: Date.now()
+    };
+    try {
+      await fbReq('players/' + onlineProfile.code, 'PUT', payload);
+      const badge = $('on-conn-badge');
+      if (badge) { badge.textContent = '● Sincronizado'; badge.style.background = '#e6f9ee'; badge.style.color = '#1b7a3d'; }
+      return payload;
+    } catch (err) {
+      const badge = $('on-conn-badge');
+      if (badge) { badge.textContent = '● Sem rede'; badge.style.background = '#fee4e2'; badge.style.color = '#b42318'; }
+      return null;
+    }
+  }
+
+  const _origGameOverOnline = gameOver;
+  gameOver = function() {
+    _origGameOverOnline();
+    syncMyProfileToCloud();
+  };
+
+  const _origQuitToMenuOnline = quitToMenu;
+  quitToMenu = function() {
+    _origQuitToMenuOnline();
+    syncMyProfileToCloud();
+  };
+
+  let activeOnTab = 'perfil';
+  let clanPollTimer = null;
+  let lastChatRendered = '';
+
+  function stopClanPoll() {
+    if (clanPollTimer) { clearInterval(clanPollTimer); clanPollTimer = null; }
+  }
+
+  function renderOnlineTab() {
+    stopClanPoll();
+    const body = $('on-body');
+    if (!body) return;
+    setOnStatus('');
+    ['perfil', 'rank', 'amigos', 'cla'].forEach(t => {
+      const btn = $('otab-' + t);
+      if (btn) btn.classList.toggle('on', activeOnTab === t);
+    });
+    if (activeOnTab === 'perfil') renderPerfilTab(body);
+    else if (activeOnTab === 'rank') renderRankingTab(body);
+    else if (activeOnTab === 'amigos') renderAmigosTab(body);
+    else if (activeOnTab === 'cla') renderClaTab(body);
+  }
+
+  function renderPerfilTab(body) {
+    const sk = SKIN_META[equipped] || SKIN_META.red;
+    body.innerHTML =
+      '<div class="on-box">' +
+        '<label class="on-lbl" for="on-name-inp">Seu apelido no jogo (até 16 letras)</label>' +
+        '<div class="on-row">' +
+          '<input id="on-name-inp" class="on-inp" type="text" maxlength="16" value="' + onlineProfile.name.replace(/"/g, '&quot;') + '" placeholder="Digite seu nome">' +
+          '<button id="on-save-name" class="on-sm ok" type="button">Salvar</button>' +
+        '</div>' +
+        '<div class="on-lbl" style="margin-top:10px">Seu código de amigo (mande para seus amigos)</div>' +
+        '<div class="on-code-pill">' +
+          '<span id="on-my-code">' + onlineProfile.code + '</span>' +
+          '<button id="on-copy-code" class="on-sm" type="button">Copiar</button>' +
+        '</div>' +
+        '<div class="on-stats">' +
+          '<div class="on-stat"><b>' + best + '</b><span>Recorde</span></div>' +
+          '<div class="on-stat"><b>Nível ' + level + '</b><span>Progresso</span></div>' +
+          '<div class="on-stat"><b style="color:' + sk.color + '">' + sk.label + '</b><span>Skin atual</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<button id="on-sync-now" class="on-sm" style="width:100%;padding:10px" type="button">Atualizar dados na nuvem agora</button>';
+
+    $('on-save-name').addEventListener('click', async () => {
+      const val = cleanText($('on-name-inp').value, 16);
+      if (val.length < 2) { setOnStatus('Escolha um nome com pelo menos 2 letras.', true); return; }
+      onlineProfile.name = val;
+      saveOnlineLocal();
+      setOnStatus('Salvando apelido...');
+      const ok = await syncMyProfileToCloud();
+      setOnStatus(ok ? 'Apelido salvo e sincronizado!' : 'Salvo localmente (verifique a conexão).', !ok);
+    });
+
+    $('on-copy-code').addEventListener('click', async () => {
+      const txt = onlineProfile.code;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(txt);
+        setOnStatus('Código ' + txt + ' copiado!');
+      } catch (e) {
+        setOnStatus('Seu código: ' + txt);
+      }
+    });
+
+    $('on-sync-now').addEventListener('click', async () => {
+      setOnStatus('Sincronizando com o Firebase...');
+      const ok = await syncMyProfileToCloud();
+      setOnStatus(ok ? 'Dados atualizados com sucesso!' : 'Não foi possível conectar ao Firebase.', !ok);
+    });
+  }
+
+  async function renderRankingTab(body) {
+    body.innerHTML = '<div class="on-msg-empty">Carregando Top 10 global...</div>';
+    try {
+      const data = await fbReq('players', 'GET');
+      const list = data && typeof data === 'object' ? Object.values(data) : [];
+      list.sort((a, b) => (Number(b.best) || 0) - (Number(a.best) || 0));
+      const top10 = list.slice(0, 10);
+      if (!top10.length) {
+        body.innerHTML = '<div class="on-msg-empty">Nenhum recorde enviado ainda. Jogue uma partida para estrear o ranking!</div>';
+        return;
+      }
+      body.innerHTML = top10.map((p, idx) => {
+        const pos = idx + 1;
+        const rc = pos === 1 ? ' on-r1' : pos === 2 ? ' on-r2' : pos === 3 ? ' on-r3' : '';
+        const sk = SKIN_META[p.skin] || SKIN_META.red;
+        const isMe = p.code === onlineProfile.code;
+        return '<div class="on-list-item" style="' + (isMe ? 'border-color:#5ba4ff;background:#eef7ff;' : '') + '">' +
+          '<div class="on-rank-pos' + rc + '">' + pos + '</div>' +
+          '<div class="on-p-info">' +
+            '<div class="on-p-name">' + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
+            '<div class="on-p-sub">Nível ' + (Number(p.level) || 0) + ' • Skin ' + sk.label + ' • ' + cleanText(p.code || '', 10) + '</div>' +
+          '</div>' +
+          '<div class="on-p-pts">' + (Number(p.best) || 0) + ' pts</div>' +
+        '</div>';
+      }).join('');
+    } catch (err) {
+      body.innerHTML = '<div class="on-msg-empty" style="color:#b42318">Erro ao carregar o ranking. Tente novamente.</div>';
+    }
+  }
+
+  async function renderAmigosTab(body) {
+    body.innerHTML =
+      '<div class="on-box">' +
+        '<label class="on-lbl" for="on-friend-inp">Adicionar amigo pelo código (ex: SKY-8A2F)</label>' +
+        '<div class="on-row">' +
+          '<input id="on-friend-inp" class="on-inp" type="text" maxlength="10" placeholder="SKY-XXXX" style="text-transform:uppercase">' +
+          '<button id="on-add-friend" class="on-sm ok" type="button">Adicionar</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="on-friends-list"><div class="on-msg-empty">Carregando amigos...</div></div>';
+
+    async function loadFriendsCards() {
+      const wrap = $('on-friends-list');
+      if (!wrap) return;
+      if (!friendsList.length) {
+        wrap.innerHTML = '<div class="on-msg-empty">Você ainda não adicionou amigos. Peça o código de alguém e adicione acima!</div>';
+        return;
+      }
+      try {
+        const playersData = await fbReq('players', 'GET') || {};
+        wrap.innerHTML = friendsList.map(code => {
+          const p = playersData[code];
+          if (!p) {
+            return '<div class="on-list-item">' +
+              '<div class="on-p-info"><div class="on-p-name">' + code + '</div><div class="on-p-sub">Jogador ainda não sincronizou</div></div>' +
+              '<button class="on-sm warn" type="button" data-rm="' + code + '">Remover</button>' +
+            '</div>';
+          }
+          const sk = SKIN_META[p.skin] || SKIN_META.red;
+          return '<div class="on-list-item">' +
+            '<div class="on-p-info">' +
+              '<div class="on-p-name">' + cleanText(p.name || 'Jogador', 16) + '</div>' +
+              '<div class="on-p-sub">' + code + ' • Nível ' + (Number(p.level) || 0) + ' • Skin ' + sk.label + '</div>' +
+            '</div>' +
+            '<div class="on-p-pts" style="margin-right:4px">' + (Number(p.best) || 0) + ' pts</div>' +
+            '<button class="on-sm warn" type="button" data-rm="' + code + '">X</button>' +
+          '</div>';
+        }).join('');
+        wrap.querySelectorAll('button[data-rm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.rm;
+            friendsList = friendsList.filter(x => x !== target);
+            saveOnlineLocal();
+            setOnStatus('Amigo removido.');
+            loadFriendsCards();
+          });
+        });
+      } catch (e) {
+        wrap.innerHTML = '<div class="on-msg-empty" style="color:#b42318">Erro ao buscar recordes dos amigos.</div>';
+      }
+    }
+
+    $('on-add-friend').addEventListener('click', async () => {
+      const code = cleanText($('on-friend-inp').value, 10).toUpperCase();
+      if (!code || code.length < 4) { setOnStatus('Digite um código válido.', true); return; }
+      if (code === onlineProfile.code) { setOnStatus('Esse é o seu próprio código!', true); return; }
+      if (friendsList.includes(code)) { setOnStatus('Esse amigo já está na sua lista.', true); return; }
+      setOnStatus('Verificando jogador...');
+      try {
+        const found = await fbReq('players/' + encodeURIComponent(code), 'GET');
+        friendsList.push(code);
+        saveOnlineLocal();
+        $('on-friend-inp').value = '';
+        setOnStatus(found ? ('Adicionado: ' + cleanText(found.name || code, 16) + '!') : ('Código ' + code + ' adicionado à lista!'));
+        loadFriendsCards();
+      } catch (e) {
+        setOnStatus('Erro ao adicionar amigo.', true);
+      }
+    });
+
+    loadFriendsCards();
+  }
+
+  async function renderClaTab(body) {
+    if (!onlineProfile.clanId) {
+      body.innerHTML =
+        '<div class="on-box">' +
+          '<label class="on-lbl" for="on-clan-name">Criar novo Clã (nome até 18 letras)</label>' +
+          '<div class="on-row">' +
+            '<input id="on-clan-name" class="on-inp" type="text" maxlength="18" placeholder="Ex: Falcões do Céu">' +
+            '<button id="on-create-clan" class="on-sm ok" type="button">Criar</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="on-box">' +
+          '<label class="on-lbl" for="on-clan-join">Ou entrar em um Clã pelo código</label>' +
+          '<div class="on-row">' +
+            '<input id="on-clan-join" class="on-inp" type="text" maxlength="20" placeholder="Ex: CLAN-A1B2" style="text-transform:uppercase">' +
+            '<button id="on-join-clan" class="on-sm" type="button">Entrar</button>' +
+          '</div>' +
+        '</div>';
+
+      $('on-create-clan').addEventListener('click', async () => {
+        const cname = cleanText($('on-clan-name').value, 18);
+        if (cname.length < 2) { setOnStatus('Digite um nome de clã com pelo menos 2 letras.', true); return; }
+        const cid = 'CLAN-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        setOnStatus('Criando clã...');
+        try {
+          await fbReq('clans/' + cid, 'PUT', {
+            id: cid,
+            name: cname,
+            leader: onlineProfile.code,
+            createdAt: Date.now()
+          });
+          await fbReq('clans/' + cid + '/members/' + onlineProfile.code, 'PUT', {
+            code: onlineProfile.code,
+            name: onlineProfile.name,
+            joinedAt: Date.now()
+          });
+          onlineProfile.clanId = cid;
+          saveOnlineLocal();
+          await syncMyProfileToCloud();
+          setOnStatus('Clã "' + cname + '" criado! Código: ' + cid);
+          renderOnlineTab();
+        } catch (e) {
+          setOnStatus('Erro ao criar clã no Firebase.', true);
+        }
+      });
+
+      $('on-join-clan').addEventListener('click', async () => {
+        const cid = cleanText($('on-clan-join').value, 20).toUpperCase();
+        if (!cid) { setOnStatus('Digite o código do clã.', true); return; }
+        setOnStatus('Entrando no clã...');
+        try {
+          const clanInfo = await fbReq('clans/' + encodeURIComponent(cid), 'GET');
+          if (!clanInfo || !clanInfo.name) { setOnStatus('Clã não encontrado.', true); return; }
+          await fbReq('clans/' + cid + '/members/' + onlineProfile.code, 'PUT', {
+            code: onlineProfile.code,
+            name: onlineProfile.name,
+            joinedAt: Date.now()
+          });
+          onlineProfile.clanId = cid;
+          saveOnlineLocal();
+          await syncMyProfileToCloud();
+          setOnStatus('Você entrou no clã ' + cleanText(clanInfo.name, 18) + '!');
+          renderOnlineTab();
+        } catch (e) {
+          setOnStatus('Erro ao entrar no clã.', true);
+        }
+      });
+      return;
+    }
+
+    const cid = onlineProfile.clanId;
+    body.innerHTML =
+      '<div class="on-box" style="padding:9px 11px">' +
+        '<div class="on-row" style="justify-content:space-between">' +
+          '<div>' +
+            '<div id="on-clan-title" class="on-p-name">Carregando clã...</div>' +
+            '<div class="on-p-sub">Código do Clã: <b>' + cid + '</b></div>' +
+          '</div>' +
+          '<button id="on-leave-clan" class="on-sm warn" type="button">Sair</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="on-chat-box" class="on-chat-box"><div class="on-msg-empty">Carregando chat do clã...</div></div>' +
+      '<div class="on-row">' +
+        '<input id="on-chat-inp" class="on-inp" type="text" maxlength="140" placeholder="Escreva no chat do clã...">' +
+        '<button id="on-send-msg" class="on-sm ok" type="button">Enviar</button>' +
+      '</div>';
+
+    lastChatRendered = '';
+
+    async function refreshClanState() {
+      const box = $('on-chat-box');
+      const titleEl = $('on-clan-title');
+      if (!box) return;
+      try {
+        const clanData = await fbReq('clans/' + encodeURIComponent(cid), 'GET');
+        if (!clanData) {
+          onlineProfile.clanId = '';
+          saveOnlineLocal();
+          renderOnlineTab();
+          return;
+        }
+        const mCount = clanData.members ? Object.keys(clanData.members).length : 1;
+        if (titleEl) titleEl.textContent = cleanText(clanData.name || cid, 18) + ' (' + mCount + ' membros)';
+
+        const msgsObj = clanData.messages || {};
+        const msgs = Object.values(msgsObj).sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0)).slice(-35);
+        const sig = JSON.stringify(msgs.map(m => [m.code, m.ts, m.text]));
+        if (sig !== lastChatRendered) {
+          lastChatRendered = sig;
+          if (!msgs.length) {
+            box.innerHTML = '<div class="on-msg-empty">Nenhuma mensagem ainda. Diga oi para o clã!</div>';
+          } else {
+            box.innerHTML = msgs.map(m => {
+              const mine = m.code === onlineProfile.code;
+              const dt = new Date(Number(m.ts) || Date.now());
+              const hh = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+              return '<div class="on-msg' + (mine ? ' me' : '') + '">' +
+                '<div class="on-msg-top"><span>' + cleanText(m.sender || 'Jogador', 16) + (mine ? ' (Você)' : '') + '</span><span>' + hh + '</span></div>' +
+                '<div class="on-msg-txt">' + filterChat(cleanText(m.text || '', 140)) + '</div>' +
+              '</div>';
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+          }
+        }
+      } catch (e) {
+        // silencioso no polling para não piscar erro
+      }
+    }
+
+    $('on-send-msg').addEventListener('click', async () => {
+      const inp = $('on-chat-inp');
+      if (!inp) return;
+      const raw = cleanText(inp.value, 140);
+      if (!raw) return;
+      inp.value = '';
+      try {
+        await fbReq('clans/' + cid + '/messages', 'POST', {
+          code: onlineProfile.code,
+          sender: onlineProfile.name || 'Jogador',
+          text: filterChat(raw),
+          ts: Date.now()
+        });
+        refreshClanState();
+      } catch (e) {
+        setOnStatus('Falha ao enviar mensagem.', true);
+      }
+    });
+
+    $('on-chat-inp').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); $('on-send-msg').click(); }
+    });
+
+    $('on-leave-clan').addEventListener('click', async () => {
+      try {
+        await fbReq('clans/' + cid + '/members/' + onlineProfile.code, 'DELETE');
+      } catch (e) {}
+      onlineProfile.clanId = '';
+      saveOnlineLocal();
+      syncMyProfileToCloud();
+      setOnStatus('Você saiu do clã.');
+      renderOnlineTab();
+    });
+
+    await refreshClanState();
+    clanPollTimer = setInterval(refreshClanState, 3500);
+  }
+
+  const onlineBtn = document.createElement('button');
+  onlineBtn.id = 'online-btn';
+  onlineBtn.className = 'sb';
+  onlineBtn.type = 'button';
+  onlineBtn.setAttribute('aria-label', 'Online');
+  onlineBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"/></svg>Online';
+  const menuSideEl = $('menu-side');
+  if (menuSideEl) menuSideEl.appendChild(onlineBtn);
+
+  const onlineModal = $('online-modal');
+  onlineBtn.addEventListener('click', () => {
+    onlineModal.style.display = 'flex';
+    activeOnTab = 'perfil';
+    renderOnlineTab();
+    syncMyProfileToCloud();
+  });
+
+  $('close-online').addEventListener('click', () => {
+    stopClanPoll();
+    onlineModal.style.display = 'none';
+  });
+
+  onlineModal.addEventListener('click', e => {
+    if (e.target === onlineModal) {
+      stopClanPoll();
+      onlineModal.style.display = 'none';
+    }
+  });
+
+  $('otab-perfil').addEventListener('click', () => { activeOnTab = 'perfil'; renderOnlineTab(); });
+  $('otab-rank').addEventListener('click', () => { activeOnTab = 'rank'; renderOnlineTab(); });
+  $('otab-amigos').addEventListener('click', () => { activeOnTab = 'amigos'; renderOnlineTab(); });
+  $('otab-cla').addEventListener('click', () => { activeOnTab = 'cla'; renderOnlineTab(); });
+
+  // Evita que toques dentro do modal online disparem pulo no canvas
+  onlineModal.addEventListener('pointerdown', e => e.stopPropagation());
+  onlineModal.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+
+  goMenu();
   }
 
   function startGame() {
@@ -1567,6 +2121,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   goMenu();
   requestAnimationFrame(loop);
 })();
+
 </script>
 </body>
-</html>
+  </html>
