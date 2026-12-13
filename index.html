@@ -217,6 +217,30 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #bt-r-place{font-size:20px;font-weight:800;color:#12315a;}
 #bt-r-tro{font-size:26px;font-weight:800;margin:8px 0 2px;color:#5b7394;}#bt-r-tro.up{color:#1f9d4d;}#bt-r-tro.down{color:#c62828;}
 #bt-r-kills{font-size:14px;font-weight:700;color:#5b7394;}
+/* ---- Lobby de Batalha / equipe ---- */
+#battle-lobby{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:64px 16px 20px;overflow-y:auto;color:#243447;background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 84% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 36%),linear-gradient(180deg,#c7cfda 0%,#9aa7b8 58%,#7e8b9e 100%);}
+#battle-lobby h2{margin:0;font-size:clamp(36px,10vw,58px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
+#battle-lobby .bl-sub{margin:2px 0 8px;font-size:16px;font-weight:800;color:#f4f8ff;text-shadow:0 2px 8px rgba(70,85,105,.65);}
+#bl-back{position:absolute;top:10px;left:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:800;color:#243447;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(90,105,125,.65),0 8px 18px rgba(255,255,255,.55);cursor:pointer;touch-action:manipulation;}
+#bl-back:active{transform:translateY(3px);}
+.bl-clouds{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,5vw,54px);width:100%;max-width:720px;margin-top:10px;}
+.bl-slot{position:relative;flex:0 1 240px;width:240px;height:252px;text-align:center;}
+.bl-char{position:absolute;left:50%;bottom:76px;width:92px;height:128px;margin-left:-46px;filter:drop-shadow(0 8px 8px rgba(70,85,105,.4));}
+.bl-char svg{display:block;width:92px;height:128px;}
+.bl-slot.empty .bl-char{opacity:.32;filter:grayscale(1);}
+.bl-cloud{position:absolute;left:50%;bottom:28px;width:min(220px,42vw);transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(255,255,255,.75)) drop-shadow(0 10px 12px rgba(70,85,105,.35));}
+.bl-name{position:absolute;left:0;right:0;bottom:2px;font-size:17px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(70,85,105,.6),0 4px 12px rgba(70,85,105,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#bl-code{display:none;margin:4px auto 0;padding:8px 16px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(90,105,125,.55),0 10px 22px rgba(255,255,255,.6);font-size:15px;font-weight:800;color:#40536b;text-align:center;}
+#bl-code b{display:block;font-size:28px;letter-spacing:.12em;color:#17365f;}
+#bl-status{min-height:22px;margin:10px 0 0;font-size:15px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(70,85,105,.7);}
+.bl-actions{position:absolute;right:14px;bottom:92px;display:flex;flex-direction:column;gap:10px;align-items:stretch;}
+.bl-actions .btn{font-size:17px;padding:11px 18px;}
+#bl-join-box{display:none;gap:8px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(70,85,105,.35);}
+#bl-join-input{width:118px;box-sizing:border-box;border:2px solid #aeb9c8;border-radius:12px;padding:10px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;color:#17365f;outline:none;}
+#bl-join-go{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;}
+#bl-play{margin-top:auto;font-size:30px;padding:15px 58px;}
+@media (max-width:560px){.bl-slot{height:218px;}.bl-char{bottom:66px;width:76px;height:106px;margin-left:-38px;}.bl-char svg{width:76px;height:106px;}.bl-cloud{bottom:24px;}.bl-actions{right:10px;bottom:86px;}.bl-actions .btn{font-size:15px;padding:10px 13px;}#bl-play{font-size:26px;padding:13px 48px;}}
+@media (max-height:560px){#battle-lobby{padding-top:50px;}.bl-slot{height:190px;}.bl-char{bottom:58px;width:64px;height:90px;margin-left:-32px;}.bl-char svg{width:64px;height:90px;}.bl-actions{bottom:76px;}}
 
 /* ---- Troféus ---- */
 #trophy-bar{margin:6px auto 0;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:5px 14px 5px 10px;background:rgba(0,40,100,.38);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;box-shadow:0 3px 0 rgba(0,60,140,.4);}
@@ -355,6 +379,23 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       <button id="mode-classic" class="mode-card" type="button"><div class="mc-ico">🏃</div><h3>Clássico</h3><p>Corra pelo céu, entre nos portais, enfrente zumbis e o Chefão Dragão.</p></button>
       <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔫</div><h3>Batalha</h3><p>Arena pequena: você contra 9 zumbis armados. O último de pé vence!</p></button>
     </div>
+  </div>
+  <div id="battle-lobby">
+    <button id="bl-back" type="button">◀ Voltar</button>
+    <h2>Batalha</h2>
+    <div class="bl-sub">Lobby de equipe</div>
+    <div class="bl-clouds">
+      <div class="bl-slot" id="bl-slot-me"><div class="bl-char" id="bl-char-me"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-me">Você</div></div>
+      <div class="bl-slot empty" id="bl-slot-other"><div class="bl-char" id="bl-char-other"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-other">Esperando jogador…</div></div>
+    </div>
+    <div id="bl-code">Código da equipe<b id="bl-code-text"></b>Passa esse código pro outro jogador entrar</div>
+    <div id="bl-status"></div>
+    <div class="bl-actions">
+      <div id="bl-join-box"><input id="bl-join-input" type="text" maxlength="9" placeholder="SKY-0000" autocomplete="off"><button id="bl-join-go" type="button">Entrar</button></div>
+      <button id="bl-join" class="btn alt" type="button">Entrar na equipe</button>
+      <button id="bl-create" class="btn" type="button">Criar equipe</button>
+    </div>
+    <button id="bl-play" class="btn" type="button">Jogar</button>
   </div>
   <div id="bt-ui">
     <div id="bt-zone"><div id="bt-stick"><i id="bt-knob"></i></div></div>
@@ -2647,7 +2688,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function btHideUi() { $('bt-warn').style.display = 'none'; btUi.style.display = 'none'; $('bt-result').style.display = 'none'; $('bt-pause').style.display = 'none'; $('bt-stick').style.display = 'none'; $('bt-count').style.display = 'none'; $('bt-feed').innerHTML = ''; btIn.x = btIn.y = 0; btIn.fire = false; btIn.aim = null; btIn.kFire = false; btIn.mouseDown = false; }
   function btCleanup() { bt = null; btHideUi(); }
   function startBattle() {
-    menu.style.display = 'none'; modesEl.style.display = 'none'; ov.style.display = 'none'; hud.style.display = 'none'; pauseBtn.style.display = 'none'; doorBtn.style.display = 'none';
+    menu.style.display = 'none'; modesEl.style.display = 'none'; $('battle-lobby').style.display = 'none'; if (blPoll) { clearInterval(blPoll); blPoll = null; } ov.style.display = 'none'; hud.style.display = 'none'; pauseBtn.style.display = 'none'; doorBtn.style.display = 'none';
     skillWrap.style.display = 'none'; ctrl.style.display = 'none'; cHud.style.display = 'none'; pauseEl.style.display = 'none';
     document.documentElement.classList.remove('in-menu');
     mv.l = mv.r = mv.f = mv.u = mv.d = false;
@@ -2666,7 +2707,81 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('modes-btn').addEventListener('click', () => { modesEl.style.display = 'flex'; });
   $('modes-back').addEventListener('click', () => { modesEl.style.display = 'none'; });
   $('mode-classic').addEventListener('click', () => { modesEl.style.display = 'none'; startGame(); });
-  $('mode-battle').addEventListener('click', startBattle);
+  // lobby de batalha / equipe por código
+  const battleLobbyEl = $('battle-lobby');
+  let teamCode = '', teamRole = '', blPoll = null;
+  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', updatedAt: Date.now() });
+  const blSkinColor = id => (SKINS.find(s => s.id === id) || SKINS[0]).c;
+  function blRender(other) {
+    $('bl-char-me').innerHTML = humanPv(skinOf().c);
+    $('bl-name-me').textContent = blMe().name + ' (você)';
+    const slot = $('bl-slot-other');
+    if (other && other.code && other.code !== onlineProfile.code) {
+      slot.classList.remove('empty');
+      $('bl-char-other').innerHTML = humanPv(blSkinColor(other.skin));
+      $('bl-name-other').textContent = cleanText(other.name || 'Jogador', 16) || 'Jogador';
+    } else {
+      slot.classList.add('empty');
+      $('bl-char-other').innerHTML = humanPv('#9aa7b5');
+      $('bl-name-other').textContent = 'Esperando jogador…';
+    }
+  }
+  function blStatus(msg) { $('bl-status').textContent = msg || ''; }
+  function blShowCode() {
+    $('bl-code').style.display = teamCode ? 'block' : 'none';
+    $('bl-code-text').textContent = teamCode;
+  }
+  async function blRefresh() {
+    if (!teamCode) return;
+    try {
+      const team = await fbReq('teams/' + teamCode, 'GET');
+      if (!team) { blStatus('Essa equipe não existe mais.'); return; }
+      const other = teamRole === 'host' ? team.guest : team.host;
+      blRender(other);
+      if (other && other.code && other.code !== onlineProfile.code) blStatus((cleanText(other.name || 'Jogador', 16) || 'Jogador') + ' entrou na equipe! ✅');
+    } catch (e) { blStatus('Sem conexão pra atualizar a equipe…'); }
+  }
+  function blStartPoll() { if (blPoll) clearInterval(blPoll); blPoll = setInterval(blRefresh, 2000); blRefresh(); }
+  function openBattleLobby() {
+    modesEl.style.display = 'none';
+    battleLobbyEl.style.display = 'flex';
+    blRender(null); blShowCode();
+    if (teamCode) blStartPoll(); else blStatus('Cria uma equipe ou entra com um código.');
+    sfx('orb');
+  }
+  async function blCreateTeam() {
+    blStatus('Criando equipe…');
+    try {
+      teamCode = genPlayerCode(); teamRole = 'host';
+      await fbReq('teams/' + teamCode, 'PUT', { code: teamCode, createdAt: Date.now(), status: 'lobby', host: blMe(), guest: null });
+      blShowCode(); blRender(null); blStatus('Equipe criada! Passa o código pro outro jogador.');
+      blStartPoll(); sfx('gem');
+    } catch (e) { teamCode = ''; teamRole = ''; blShowCode(); blStatus('Não consegui criar a equipe. Confere a internet e tenta de novo.'); }
+  }
+  async function blJoinTeam() {
+    let code = String($('bl-join-input').value || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (/^[A-Z0-9]{4}$/.test(code)) code = 'SKY-' + code;
+    if (!/^SKY-[A-Z0-9]{4}$/.test(code)) { blStatus('Digita o código certinho, tipo SKY-4821.'); return; }
+    blStatus('Entrando na equipe…');
+    try {
+      const team = await fbReq('teams/' + code, 'GET');
+      if (!team || !team.host) { blStatus('Não achei essa equipe. Confere o código.'); return; }
+      if (team.host.code === onlineProfile.code) { blStatus('Esse código é da tua própria equipe!'); return; }
+      if (team.guest && team.guest.code && team.guest.code !== onlineProfile.code) { blStatus('Essa equipe já tá cheia.'); return; }
+      await fbReq('teams/' + code + '/guest', 'PUT', blMe());
+      teamCode = code; teamRole = 'guest';
+      blShowCode(); blRender(team.host); blStatus('Tu entrou na equipe! ✅');
+      $('bl-join-box').style.display = 'none';
+      blStartPoll(); sfx('gem');
+    } catch (e) { blStatus('Não consegui entrar. Confere a internet e o código.'); }
+  }
+  $('mode-battle').addEventListener('click', openBattleLobby);
+  $('bl-back').addEventListener('click', () => { battleLobbyEl.style.display = 'none'; if (blPoll) { clearInterval(blPoll); blPoll = null; } goMenu(); });
+  $('bl-create').addEventListener('click', blCreateTeam);
+  $('bl-join').addEventListener('click', () => { const box = $('bl-join-box'); box.style.display = box.style.display === 'flex' ? 'none' : 'flex'; if (box.style.display === 'flex') $('bl-join-input').focus(); });
+  $('bl-join-go').addEventListener('click', blJoinTeam);
+  $('bl-join-input').addEventListener('keydown', e => { if (e.key === 'Enter') blJoinTeam(); });
+  $('bl-play').addEventListener('click', startBattle);
   $('bt-again').addEventListener('click', startBattle);
   $('bt-modes').addEventListener('click', () => { goMenu(); modesEl.style.display = 'flex'; });
   $('bt-pause-btn').addEventListener('click', btPause);
