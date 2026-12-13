@@ -2353,13 +2353,13 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         name: isP ? 'Você' : isHuman ? (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador') : 'Zumbi ' + gid,
         x: pos.x, y: pos.y, tx: pos.x, ty: pos.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - pos.y, cx - pos.x), face: -Math.PI / 2,
         hp: maxHp, maxHp, dmg: isHumanSlot ? BT_DMG : BT_ZDMG, orbs: 0, calmT: 0, revealT: 0, seenAtk: 0,
-        r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1,
+        r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1, dmgSeq: 0, lastDmg: 0, gas: 0,
         shirt: sk.c, shirtD: sk.d, skin: isHumanSlot ? '#f1c9a0' : BT_SKINS[gid % BT_SKINS.length], seed: gid * 7.13,
         ai: isHumanSlot ? null : Object.assign({}, BT_TYPES[gid % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: pos.x, chkY: pos.y, stuckT: 0, stuckVec: null })
       };
     }
     const byGid = {}; fs.forEach(f => { byGid[f.gid] = f; });
-    return { fs, byGid, orbs: [], orbT: 1.2, shots: new Array(10).fill(0), dealt: new Array(10).fill(0), bl: [], fx: [], noises: [], t: 0, phase: 'count', count: 3.2, alive: 10, paused: false, endT: -1, place: 0, camX: 0, camY: 0, vs: 1, feed: [], sfxT: 0, shownCount: -1, shownAlive: -1, shownHp: -1, aimShow: null };
+    return { fs, byGid, orbs: [], orbT: 1.2, shots: new Array(10).fill(0), dealt: new Array(10).fill(0), bl: [], fx: [], noises: [], t: 0, phase: 'count', count: 3.2, alive: 10, paused: false, endT: -1, place: 0, camX: 0, camY: 0, vs: 1, feed: [], sfxT: 0, shownCount: -1, shownAlive: -1, shownHp: -1, aimShow: null, feedSeq: 0, feedTxt: '', shownWarnTxt: '' };
   }
   function btSpawnOrb() {
     const b = bt; if (!b || b.orbs.length >= 6) return;
@@ -2392,7 +2392,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const a = f.ai;
     a.gk = a.gk || '';
     const key = Math.floor(gx / BT_T) + ',' + Math.floor(gy / BT_T);
-    if (!a.path || a.pathT <= 0 || a.gk !== key) { a.path = btPath(f.x, f.y, gx, gy); a.pathT = 0.45; a.gk = key; }
+    if (!a.path || a.pathT <= 0 || a.gk !== key) { a.path = btPath(f.x, f.y, gx, gy); a.pathT = 0.6; a.gk = key; }
     let wx = gx, wy = gy;
     if (a.path && a.path.length) {
       while (a.path.length && Math.hypot(a.path[0].x - f.x, a.path[0].y - f.y) < 14) a.path.shift();
@@ -2454,7 +2454,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function btAI(f, dt) {
     const a = f.ai, b = bt;
     a.think -= dt; a.strafeT -= dt; a.dodgeT -= dt; a.pathT -= dt; a.fleeT -= dt; a.lastHurtT -= dt; a.chkT -= dt; a.stuckT -= dt;
-    if (a.think <= 0) { a.think = 0.14 + Math.random() * 0.1; btThink(f); }
+    if (a.think <= 0) { a.think = 0.2 + Math.random() * 0.12; btThink(f); }
     let vx = 0, vy = 0, sp = BT_SP_Z * a.spd * (b.t > 95 ? 1.15 : 1);
     const t = a.target && a.target.alive ? a.target : null;
     if (a.mode === 'fight' && t) {
@@ -2572,14 +2572,15 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
   function btDamage(v, dmg, owner) {
     if (!v.alive) return;
-    v.hp -= dmg; v.hitT = 0.14; v.calmT = 0; bt.dealt[owner.id] += dmg;
+    v.hp -= dmg; v.hitT = 0.14; v.calmT = 0; v.dmgSeq++; v.lastDmg = dmg; bt.dealt[owner.id] += dmg;
+    if (mp.active && mp.role === 'host' && (v.isHuman || v.hp <= 0)) mp.sendT = Math.min(mp.sendT, 0); // avisa o convidado na hora
     bt.fx.push({ k: 'txt', x: v.x + (Math.random() - 0.5) * 10, y: v.y - 18, t: 0, txt: '-' + dmg, col: v.isP ? '#ff6b6b' : '#fff' });
     if (v.ai) { v.ai.lastHurtBy = owner.id; v.ai.lastHurtT = 2.5; }
     if (v.isP) sfx('hurt'); else if (owner.isP) sfx('hit');
     if (v.hp <= 0) btKill(v, owner);
   }
   function btFeedAdd(txt) {
-    bt.feed.push({ txt, t: 4.5 });
+    bt.feed.push({ txt, t: 4.5 }); bt.feedSeq++; bt.feedTxt = txt;
     const box = $('bt-feed'); const d = document.createElement('div'); d.textContent = txt; box.appendChild(d);
     while (box.children.length > 3) box.removeChild(box.firstChild);
     setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 4500);
@@ -2602,15 +2603,16 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (!mp.active || mp.role !== 'guest' || !bt || mp.busySend) return;
     const f = bt.fs[0];
     mp.busySend = true;
-    fbReq('teams/' + mp.code + '/match/inputs/' + encodeURIComponent(mp.myCode), 'PUT', { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), face: +f.face.toFixed(3), atk: mp.atkSeq, atkAng: +mp.atkAng.toFixed(3), t: Date.now() })
+    fbReq('teams/' + mp.code + '/match/inputs/' + encodeURIComponent(mp.myCode), 'PUT', [Math.round(f.x), Math.round(f.y), Math.round(f.ang * 100), Math.round(f.face * 100), mp.atkSeq, Math.round(mp.atkAng * 100), Date.now(), Math.round(f.vx), Math.round(f.vy)])
       .catch(() => {}).finally(() => { mp.busySend = false; });
   }
   function mpSendState() {
     if (!mp.active || mp.role !== 'host' || !bt || mp.busySend) return;
-    const b = bt, fs = {};
-    b.fs.forEach(f => { fs[f.gid] = { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), hp: Math.round(f.hp), maxHp: f.maxHp, orbs: f.orbs, alive: f.alive, kills: f.kills, place: f.place, swing: f.swingT > 0 ? 1 : 0, swingAng: +(f.swingAng || 0).toFixed(3), reveal: f.revealT > 0 ? 1 : 0 }; });
+    const b = bt, fs = [];
+    // formato compacto por lutador (índice = gid): [x,y,ang*100,hp,maxHp,orbs,alive,kills,place,swing,swingAng*100,reveal,dmgSeq,lastDmg,gas]
+    b.fs.forEach(f => { fs[f.gid] = [Math.round(f.x), Math.round(f.y), Math.round(f.ang * 100), Math.round(f.hp), f.maxHp, f.orbs, f.alive ? 1 : 0, f.kills, f.place, f.swingT > 0 ? 1 : 0, Math.round((f.swingAng || 0) * 100), f.revealT > 0 ? 1 : 0, f.dmgSeq, f.lastDmg, f.gas ? 1 : 0]; });
     mp.busySend = true;
-    fbReq('teams/' + mp.code + '/match/state', 'PUT', { matchId: mp.matchId, t: +b.t.toFixed(2), phase: b.phase, count: +b.count.toFixed(2), alive: b.alive, orbs: b.orbs, fs })
+    fbReq('teams/' + mp.code + '/match/state', 'PUT', { matchId: mp.matchId, t: +b.t.toFixed(2), phase: b.phase, count: +b.count.toFixed(2), alive: b.alive, orbs: b.orbs.map(o => [o.x, o.y]), fs, feedSeq: b.feedSeq, feedTxt: b.feedTxt })
       .catch(() => {}).finally(() => { mp.busySend = false; });
   }
   function mpPollInput() {
@@ -2627,15 +2629,34 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       .then(st => {
         if (!st || !st.fs || !bt || st.matchId !== mp.matchId) return;
         const b = bt, prevPhase = b.phase;
-        b.t = Math.max(b.t, st.t || 0); b.phase = st.phase || b.phase; b.count = st.count; b.alive = st.alive;
-        if (Array.isArray(st.orbs)) b.orbs = st.orbs;
+        // relógio do convidado = relógio do host (sem correr na frente: zona tóxica no mesmo lugar pra todos)
+        if (typeof st.t === 'number') b.t = st.t;
+        b.phase = st.phase || b.phase; b.count = st.count; b.alive = st.alive;
+        if (Array.isArray(st.orbs)) b.orbs = st.orbs.map(o => Array.isArray(o) ? { x: o[0], y: o[1] } : o);
+        if (st.feedSeq && st.feedSeq !== b.feedSeq) { if (st.feedTxt) btFeedAdd(st.feedTxt); b.feedSeq = st.feedSeq; }
         for (let gid = 0; gid < 10; gid++) {
-          const s2 = st.fs[gid] || st.fs[String(gid)]; if (!s2) continue;
+          const raw = st.fs[gid] || st.fs[String(gid)]; if (!raw) continue;
+          const s2 = Array.isArray(raw) ? { x: raw[0], y: raw[1], ang: raw[2] / 100, hp: raw[3], maxHp: raw[4], orbs: raw[5], alive: raw[6], kills: raw[7], place: raw[8], swing: raw[9], swingAng: raw[10] / 100, reveal: raw[11], dmgSeq: raw[12], lastDmg: raw[13], gas: raw[14] } : raw;
           const f = b.byGid[gid]; if (!f) continue;
+          // feedback de dano: flash, número e som — convidado não morre mais "do nada"
+          if (s2.dmgSeq && s2.dmgSeq !== f.dmgSeq) {
+            const first = f.dmgSeq === 0 && s2.dmgSeq > 1;
+            f.dmgSeq = s2.dmgSeq; f.lastDmg = s2.lastDmg || 0;
+            if (!first && s2.lastDmg > 0) {
+              f.hitT = 0.28;
+              b.fx.push({ k: 'txt', x: f.x, y: f.y - 18, t: 0, txt: '-' + s2.lastDmg, col: f.isP ? '#ff6b6b' : '#fff' });
+              if (f.isP) sfx('hurt');
+            }
+          }
           f.hp = s2.hp; f.maxHp = s2.maxHp || f.maxHp; f.orbs = s2.orbs || 0;
-          f.alive = !!s2.alive; f.kills = s2.kills || 0; f.place = s2.place || 0;
+          f.alive = !!s2.alive; f.kills = s2.kills || 0; f.place = s2.place || 0; f.gas = s2.gas ? 1 : 0;
           if (s2.reveal) f.revealT = Math.max(f.revealT, 0.6);
           if (!f.isP) { f.tx = s2.x; f.ty = s2.y; f.ang = s2.ang; if (s2.swing && !(f.swingT > 0)) { f.swingT = 0.22; f.swingAng = s2.swingAng; } }
+          else if (f.alive) {
+            // reconciliação suave: se minha posição no host divergiu muito da minha tela, aproxima aos poucos
+            const dx = s2.x - f.x, dy = s2.y - f.y, dd = Math.hypot(dx, dy);
+            if (dd > 90) { f.x += dx * 0.35; f.y += dy * 0.35; }
+          }
         }
         if (b.fs[0].place && !b.place) { b.place = b.fs[0].place; if (b.endT < 0) b.endT = 1.0; }
         if (st.phase === 'over' && prevPhase !== 'over') { b.phase = prevPhase; b.place = b.place || b.fs[0].place || b.alive; btFinish(); }
@@ -2643,9 +2664,13 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       .catch(() => {}).finally(() => { mp.busyPoll = false; });
   }
   function btRemote(f, dt) {
-    const inp = mp.inputs ? mp.inputs[f.code] : null;
-    if (!inp || typeof inp.x !== 'number') { f.vx = f.vy = 0; return; }
-    const nx = btCl(inp.x, BT_T, BT_WW - BT_T), ny = btCl(inp.y, BT_T, BT_WH - BT_T);
+    const raw = mp.inputs ? mp.inputs[f.code] : null;
+    if (!raw) { f.vx = f.vy = 0; return; }
+    const inp = Array.isArray(raw) ? { x: raw[0], y: raw[1], ang: raw[2] / 100, face: raw[3] / 100, atk: raw[4], atkAng: raw[5] / 100, t: raw[6], vx: raw[7] || 0, vy: raw[8] || 0 } : raw;
+    if (typeof inp.x !== 'number') { f.vx = f.vy = 0; return; }
+    // previsão: compensa o atraso da rede usando a velocidade que o convidado mandou (teto de 0,35s)
+    const age = btCl((Date.now() - (inp.t || Date.now())) / 1000, 0, 0.35);
+    const nx = btCl(inp.x + (inp.vx || 0) * age, BT_T, BT_WW - BT_T), ny = btCl(inp.y + (inp.vy || 0) * age, BT_T, BT_WH - BT_T);
     f.vx = (nx - f.x) / Math.max(dt, 0.001); f.vy = (ny - f.y) / Math.max(dt, 0.001);
     if (!btHitWall(nx, ny, f.r)) { f.x = nx; f.y = ny; }
     f.ang = inp.ang; f.face = inp.face;
@@ -2654,8 +2679,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function btStepGuest(dt) {
     const b = bt;
     mp.sendT -= dt; mp.pollT -= dt;
-    if (mp.sendT <= 0) { mp.sendT = 0.12; mpSendInput(); }
-    if (mp.pollT <= 0) { mp.pollT = 0.18; mpPollState(); }
+    if (mp.sendT <= 0 && !mp.busySend) { mp.sendT = 0.10; mpSendInput(); }
+    if (mp.pollT <= 0 && !mp.busyPoll) { mp.pollT = 0.15; mpPollState(); }
     if (b.paused || b.phase === 'over') return;
     b.t += dt;
     for (const f of b.fs) {
@@ -2670,6 +2695,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       }
     }
     if (b.phase === 'play' && b.fs[0].alive) btPlayer(b.fs[0], dt);
+    if (b.phase === 'play' && b.t - 3.2 > BT_GAS0) { const z2 = btZone(b.t - 3.2), me = b.fs[0]; me.gas = (me.x < z2.x0 || me.x > z2.x1 || me.y < z2.y0 || me.y > z2.y1) ? 1 : me.gas; }
     if (b.endT >= 0) { b.endT -= dt; if (b.endT < 0) btFinish(); }
   }
 
@@ -2689,15 +2715,17 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (mp.active && mp.role === 'guest') { btStepGuest(dt); return; }
     if (mp.active && mp.role === 'host') {
       mp.sendT -= dt; mp.pollT -= dt;
-      if (mp.sendT <= 0) { mp.sendT = 0.18; mpSendState(); }
-      if (mp.pollT <= 0) { mp.pollT = 0.15; mpPollInput(); }
+      if (mp.sendT <= 0 && !mp.busySend) { mp.sendT = 0.15; mpSendState(); }
+      if (mp.pollT <= 0 && !mp.busyPoll) { mp.pollT = 0.12; mpPollInput(); }
     }
     if (b.paused || b.phase === 'over') return;
     b.t += dt;
     if (b.phase === 'count') { b.count -= dt; if (b.count <= 0) b.phase = 'play'; return; }
-    const zn = btZone(b.t - 3.2);
-    for (const f of b.fs) if (f.alive && b.t - 3.2 > BT_GAS0) {
-      if (f.x < zn.x0 || f.x > zn.x1 || f.y < zn.y0 || f.y > zn.y1) { f.gasT = (f.gasT || 0) + dt; if (f.gasT >= 0.5) { f.gasT -= 0.5; btDamage(f, 4, f); } }
+    const zn = btZone(b.t - 3.2), GM = 8; // margem: dano só depois de passar bem da borda desenhada
+    for (const f of b.fs) if (f.alive) {
+      f.gas = (b.t - 3.2 > BT_GAS0 && (f.x < zn.x0 - GM || f.x > zn.x1 + GM || f.y < zn.y0 - GM || f.y > zn.y1 + GM)) ? 1 : 0;
+      if (f.gas) { f.gasT = (f.gasT || 0) + dt; if (f.gasT >= 0.5) { f.gasT -= 0.5; btDamage(f, 4, f); } }
+      else f.gasT = 0;
     }
     btOrbsStep(dt);
     for (const f of b.fs) if (f.alive) {
@@ -2798,9 +2826,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   // ---------- visual da arena: ilha flutuante (só desenho) ----------
   const BT_CLOUDS = [[0.08,0.10,1.0,7],[0.34,0.06,0.7,10],[0.58,0.14,1.2,6],[0.74,0.20,0.8,9],[0.18,0.82,0.9,8],[0.66,0.88,1.1,5],[0.92,0.72,0.7,11]];
+  let btSkyGrad = null, btSkyH = 0;
   function btDrawSky(b, tm_) {
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2f9df6'); g.addColorStop(0.55, '#79c9fb'); g.addColorStop(1, '#d8f3ff');
+    if (!btSkyGrad || btSkyH !== H) { btSkyH = H; btSkyGrad = ctx.createLinearGradient(0, 0, 0, H); btSkyGrad.addColorStop(0, '#2f9df6'); btSkyGrad.addColorStop(0.55, '#79c9fb'); btSkyGrad.addColorStop(1, '#d8f3ff'); }
+    const g = btSkyGrad;
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // sol com brilho
     const sx = W * 0.58, sy = H * 0.05, sr = Math.max(24, Math.min(W, H) * 0.055);
@@ -2989,7 +3018,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const c0 = Math.max(0, Math.floor(b.camX / BT_T)), c1 = Math.min(BT_C - 1, Math.floor((b.camX + vw) / BT_T)), r0 = Math.max(0, Math.floor(b.camY / BT_T)), r1 = Math.min(BT_R - 1, Math.floor((b.camY + vh) / BT_T));
     // ilha flutuante na câmera inclinada (de cima, meio lateral)
     ctx.save(); ctx.scale(vs, vs * BT_TILT); ctx.translate(-b.camX, -b.camY);
-    btDrawIslandUnder();
+    if (b.camY + vh > BT_WH - 60 || b.camX < 40 || b.camX + vw > BT_WW - 40) btDrawIslandUnder();
     // chão de terra marrom (topo da ilha)
     ctx.fillStyle = '#8a5a33'; ctx.fillRect(0, 0, BT_WW, BT_WH);
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
@@ -3014,7 +3043,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (btIsBarrel(c, r)) continue;
       btDrawBrick(c * BT_T, r * BT_T, false);
     }
-    for (const bush of BT_BUSHES) btDrawBush(bush, false);
+    for (const bush of BT_BUSHES) if (bush.x > b.camX - 110 && bush.x < b.camX + vw + 110 && bush.y > b.camY - 80 && bush.y < b.camY + vh + 80) btDrawBush(bush, false);
     // bolinhas vermelhas
     for (const o of b.orbs) {
       const pu = 1 + Math.sin(tm_ * 5 + o.x) * 0.12;
@@ -3054,7 +3083,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     for (const f of order) btDrawFighter(f, tm_, (f.x - b.camX) * vs, (f.y - b.camY) * vs * BT_TILT, vs);
     // folhagem das moitas por cima (quem tá dentro fica meio coberto)
     ctx.save(); ctx.scale(vs, vs * BT_TILT); ctx.translate(-b.camX, -b.camY);
-    for (const bush of BT_BUSHES) btDrawBush(bush, true);
+    for (const bush of BT_BUSHES) if (bush.x > b.camX - 110 && bush.x < b.camX + vw + 110 && bush.y > b.camY - 80 && bush.y < b.camY + vh + 80) btDrawBush(bush, true);
     ctx.restore();
     for (const e of b.fx) {
       const ex = (e.x - b.camX) * vs, ey = (e.y - b.camY) * vs * BT_TILT - 34 * vs;
@@ -3064,7 +3093,11 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     // HUD em DOM (só quando muda)
     const hp = Math.max(0, Math.round(pl_.hp));
     if (b.shownHp !== hp || b.shownMaxHp !== pl_.maxHp) { b.shownHp = hp; b.shownMaxHp = pl_.maxHp; $('bt-hpfill').style.width = Math.max(0, Math.min(100, hp / pl_.maxHp * 100)) + '%'; $('bt-hpnum').textContent = hp + '/' + pl_.maxHp; }
-    const wv = b.phase !== 'over' && b.t - 3.2 > BT_GAS0 - 1 && b.t - 3.2 < BT_GAS0 + 6; if (b.shownWarn !== wv) { b.shownWarn = wv; $('bt-warn').style.display = wv ? 'block' : 'none'; }
+    const inGas = b.phase === 'play' && pl_.alive && pl_.gas;
+    const wv = b.phase !== 'over' && (inGas || (b.t - 3.2 > BT_GAS0 - 1 && b.t - 3.2 < BT_GAS0 + 6));
+    const wtxt = inGas ? '☣ Sai da nuvem tóxica! Tá tomando dano!' : '☣ A nuvem tóxica está se fechando!';
+    if (b.shownWarn !== wv || b.shownWarnTxt !== wtxt) { b.shownWarn = wv; b.shownWarnTxt = wtxt; const we = $('bt-warn'); we.textContent = wtxt; we.style.display = wv ? 'block' : 'none'; }
+    if (pl_.alive && pl_.hitT > 0) { ctx.fillStyle = 'rgba(255,40,40,' + Math.min(0.28, pl_.hitT) + ')'; ctx.fillRect(0, 0, W, 10); ctx.fillRect(0, H - 10, W, 10); ctx.fillRect(0, 0, 10, H); ctx.fillRect(W - 10, 0, 10, H); }
     if (b.shownAlive !== b.alive) { b.shownAlive = b.alive; $('bt-alive-n').textContent = b.alive; $('bt-alive-t').textContent = b.alive === 1 ? 'vivo' : 'vivos'; }
     const cn = b.phase === 'count' ? Math.ceil(b.count - 0.2) : b.phase === 'play' && b.t < 3.9 ? 0 : -1;
     if (b.shownCount !== cn) { b.shownCount = cn; const ce = $('bt-count'); if (cn > 0) { ce.textContent = cn; ce.style.display = 'block'; } else if (cn === 0) { ce.textContent = 'Lutem!'; ce.style.display = 'block'; } else ce.style.display = 'none'; }
@@ -3131,8 +3164,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function blMembersOf(team) {
     const list = [];
     if (team && team.host) list.push(team.host);
-    const guests = (team && team.guests) ? Object.values(team.guests) : (team && team.guest ? [team.guest] : []);
-    guests.filter(g => g && g.code).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)).forEach(g => list.push(g));
+    // mescla formato novo (guests) com o antigo (guest): jogador em versão antiga não some
+    const byCode = {};
+    if (team && team.guest && team.guest.code) byCode[team.guest.code] = team.guest;
+    if (team && team.guests) Object.values(team.guests).forEach(g => { if (g && g.code) byCode[g.code] = g; });
+    Object.values(byCode).filter(g => !(team.host && g.code === team.host.code))
+      .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)).forEach(g => list.push(g));
     return list.slice(0, 10);
   }
   async function blRefresh() {
