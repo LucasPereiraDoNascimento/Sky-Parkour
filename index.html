@@ -229,6 +229,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .bl-char svg{display:block;width:92px;height:128px;}
 .bl-slot.empty .bl-char{opacity:.32;filter:grayscale(1);}
 .bl-cloud{position:absolute;left:50%;bottom:28px;width:min(220px,42vw);transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(255,255,255,.75)) drop-shadow(0 10px 12px rgba(70,85,105,.35));}
+.bl-owner{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#ffd23f,#ff9a2e);color:#5b3a00;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 rgba(120,80,0,.55),0 6px 14px rgba(255,255,255,.6);z-index:2;}
+#bl-play:disabled{opacity:.65;filter:grayscale(.3);}
 .bl-name{position:absolute;left:0;right:0;bottom:2px;font-size:17px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(70,85,105,.6),0 4px 12px rgba(70,85,105,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #bl-code{display:none;margin:4px auto 0;padding:8px 16px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(90,105,125,.55),0 10px 22px rgba(255,255,255,.6);font-size:15px;font-weight:800;color:#40536b;text-align:center;}
 #bl-code b{display:block;font-size:28px;letter-spacing:.12em;color:#17365f;}
@@ -377,7 +379,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <h2>Modos</h2>
     <div class="mode-list">
       <button id="mode-classic" class="mode-card" type="button"><div class="mc-ico">🏃</div><h3>Clássico</h3><p>Corra pelo céu, entre nos portais, enfrente zumbis e o Chefão Dragão.</p></button>
-      <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔫</div><h3>Batalha</h3><p>Arena pequena: você e 9 zumbis, todos de faca. Chega perto pra acertar. O último de pé vence!</p></button>
+      <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔪</div><h3>Batalha</h3><p>Arena pequena: você e 9 zumbis, todos de faca. Chega perto pra acertar. O último de pé vence!</p></button>
     </div>
   </div>
   <div id="battle-lobby">
@@ -385,8 +387,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <h2>Batalha</h2>
     <div class="bl-sub">Lobby de equipe</div>
     <div class="bl-clouds">
-      <div class="bl-slot" id="bl-slot-me"><div class="bl-char" id="bl-char-me"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-me">Você</div></div>
-      <div class="bl-slot empty" id="bl-slot-other"><div class="bl-char" id="bl-char-other"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-other">Esperando jogador…</div></div>
+      <div class="bl-slot" id="bl-slot-me"><div class="bl-owner" id="bl-owner-me">👑 Dono da equipe</div><div class="bl-char" id="bl-char-me"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-me">Você</div></div>
+      <div class="bl-slot empty" id="bl-slot-other"><div class="bl-owner" id="bl-owner-other">👑 Dono da equipe</div><div class="bl-char" id="bl-char-other"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-other">Esperando jogador…</div></div>
     </div>
     <div id="bl-code">Código da equipe<b id="bl-code-text"></b>Passa esse código pro outro jogador entrar</div>
     <div id="bl-status"></div>
@@ -2248,6 +2250,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     return { x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh, k };
   }
   let bt = null;
+  const mp = { active: false, role: '', code: '', matchId: 0, otherName: '', otherSkin: 'red', atkSeq: 0, atkAng: 0, seenAtk: 0, input: null, sendT: 0, pollT: 0, busySend: false, busyPoll: false };
   const btIn = { x: 0, y: 0, fire: false, aim: null, kFire: false, mouseDown: false, mx: 0, my: 0, mT: -1e9 };
   const btCl = (v, a, b) => Math.max(a, Math.min(b, v));
   const btIsWall = (c, r) => c < 0 || r < 0 || c >= BT_C || r >= BT_R || btWall[r][c];
@@ -2320,15 +2323,18 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function btNew() {
     const fs = [], cx = BT_WW / 2, cy = BT_WH / 2;
     for (let k = 0; k < 10; k++) {
-      const ang = Math.PI / 2 + k * Math.PI / 5;
+      const kk = (mp.active && mp.role === 'guest' && k < 2) ? 1 - k : k;
+      const ang = Math.PI / 2 + kk * Math.PI / 5;
       const p = btFreeNear(cx + Math.cos(ang) * 9.6 * BT_T, cy + Math.sin(ang) * 5.6 * BT_T);
-      const isP = k === 0;
+      const isP = k === 0, isHuman = mp.active && k === 1;
+      const otherSkin = SKINS.find(s => s.id === mp.otherSkin) || SKINS[0];
       fs.push({
-        id: k, isP, name: isP ? 'Você' : 'Zumbi ' + k, x: p.x, y: p.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - p.y, cx - p.x), face: -Math.PI / 2,
+        id: k, isP, isHuman, isHost: mp.active && ((mp.role === 'host' && k === 0) || (mp.role === 'guest' && k === 1)),
+        name: isP ? 'Você' : isHuman ? (mp.otherName || 'Jogador') : 'Zumbi ' + k, x: p.x, y: p.y, tx: p.x, ty: p.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - p.y, cx - p.x), face: -Math.PI / 2,
         hp: 100, maxHp: 100, r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1,
-        shirt: isP ? skinOf().c : BT_SHIRTS[(k - 1) % BT_SHIRTS.length], shirtD: isP ? skinOf().d : '#222',
-        skin: isP ? '#f1c9a0' : BT_SKINS[k % BT_SKINS.length], seed: k * 7.13,
-        ai: isP ? null : Object.assign({}, BT_TYPES[(k - 1) % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: p.x, chkY: p.y, stuckT: 0, stuckVec: null })
+        shirt: isP ? skinOf().c : isHuman ? otherSkin.c : BT_SHIRTS[(k - 1) % BT_SHIRTS.length], shirtD: isP ? skinOf().d : isHuman ? otherSkin.d : '#222',
+        skin: (isP || isHuman) ? '#f1c9a0' : BT_SKINS[k % BT_SKINS.length], seed: k * 7.13,
+        ai: (isP || isHuman) ? null : Object.assign({}, BT_TYPES[(k - 1) % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: p.x, chkY: p.y, stuckT: 0, stuckVec: null })
       });
     }
     return { fs, shots: new Array(10).fill(0), dealt: new Array(10).fill(0), bl: [], fx: [], noises: [], t: 0, phase: 'count', count: 3.2, alive: 10, paused: false, endT: -1, place: 0, camX: 0, camY: 0, vs: 1, feed: [], sfxT: 0, shownCount: -1, shownAlive: -1, shownHp: -1, aimShow: null };
@@ -2490,7 +2496,11 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const firing = btIn.fire || mv.f || btIn.kFire || btIn.mouseDown;
     if (firing) {
       const ang = btPlayerAim(f); f.ang = ang; bt.aimShow = ang;
-      if (f.cd <= 0) { btKnife(f, ang); f.cd = 0.42; }
+      if (f.cd <= 0) {
+        if (mp.active && mp.role === 'guest') { mp.atkSeq++; mp.atkAng = ang; f.swingT = 0.22; f.swingAng = ang; sfx('knife'); mpSendInput(true); }
+        else btKnife(f, ang);
+        f.cd = 0.42;
+      }
     } else { bt.aimShow = null; f.ang = L > 0.12 ? f.face : f.ang; }
   }
 
@@ -2510,7 +2520,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (d > 26 && Math.abs(da) > 1.15) continue;
       if (!btLos(f.x, f.y, o.x, o.y)) continue;
       btMove(o, dx / (d || 1) * 7, dy / (d || 1) * 7);
-      btDamage(o, f.isP ? BT_DMG : BT_ZDMG, f);
+      btDamage(o, (f.isP || f.isHuman) ? BT_DMG : BT_ZDMG, f);
     }
   }
   function btDamage(v, dmg, owner) {
@@ -2540,6 +2550,78 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     }
   }
 
+  // ---------- multiplayer da arena (dono simula, convidado manda posição/facada) ----------
+  function mpSendInput(force) {
+    if (!mp.active || mp.role !== 'guest' || !bt || mp.busySend) return;
+    const f = bt.fs[0];
+    mp.busySend = true;
+    fbReq('teams/' + mp.code + '/match/input', 'PUT', { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), face: +f.face.toFixed(3), atk: mp.atkSeq, atkAng: +mp.atkAng.toFixed(3), t: Date.now() })
+      .catch(() => {}).finally(() => { mp.busySend = false; });
+  }
+  function mpSendState() {
+    if (!mp.active || mp.role !== 'host' || !bt || mp.busySend) return;
+    const b = bt, fs = {};
+    b.fs.forEach((f, i) => { fs[i] = { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), hp: Math.round(f.hp), alive: f.alive, kills: f.kills, place: f.place, swing: f.swingT > 0 ? 1 : 0, swingAng: +(f.swingAng || 0).toFixed(3) }; });
+    mp.busySend = true;
+    fbReq('teams/' + mp.code + '/match/state', 'PUT', { matchId: mp.matchId, t: +b.t.toFixed(2), phase: b.phase, count: +b.count.toFixed(2), alive: b.alive, place: b.place, fs })
+      .catch(() => {}).finally(() => { mp.busySend = false; });
+  }
+  function mpPollInput() {
+    if (!mp.active || mp.role !== 'host' || mp.busyPoll) return;
+    mp.busyPoll = true;
+    fbReq('teams/' + mp.code + '/match/input', 'GET')
+      .then(inp => { if (inp && typeof inp.x === 'number') mp.input = inp; })
+      .catch(() => {}).finally(() => { mp.busyPoll = false; });
+  }
+  function mpPollState() {
+    if (!mp.active || mp.role !== 'guest' || !bt || mp.busyPoll) return;
+    mp.busyPoll = true;
+    fbReq('teams/' + mp.code + '/match/state', 'GET')
+      .then(st => {
+        if (!st || !st.fs || !bt || st.matchId !== mp.matchId) return;
+        const b = bt, prevPhase = b.phase;
+        b.t = Math.max(b.t, st.t || 0); b.phase = st.phase || b.phase; b.count = st.count; b.alive = st.alive;
+        for (let i = 0; i < 10; i++) {
+          const s = st.fs[i] || st.fs[String(i)]; if (!s) continue;
+          const li = i === 0 ? 1 : i === 1 ? 0 : i, f = b.fs[li];
+          f.hp = s.hp; f.alive = !!s.alive; f.kills = s.kills || 0; f.place = s.place || 0;
+          if (li !== 0) { f.tx = s.x; f.ty = s.y; f.ang = s.ang; if (s.swing && !(f.swingT > 0)) { f.swingT = 0.22; f.swingAng = s.swingAng; } }
+        }
+        if (b.fs[0].place && !b.place) { b.place = b.fs[0].place; if (b.endT < 0) b.endT = 1.0; }
+        if (st.phase === 'over' && prevPhase !== 'over') { b.phase = prevPhase; b.place = b.place || b.fs[0].place || b.alive; btFinish(); }
+      })
+      .catch(() => {}).finally(() => { mp.busyPoll = false; });
+  }
+  function btRemote(f, dt) {
+    const inp = mp.input;
+    if (!inp) { f.vx = f.vy = 0; return; }
+    const nx = btCl(inp.x, BT_T, BT_WW - BT_T), ny = btCl(inp.y, BT_T, BT_WH - BT_T);
+    f.vx = (nx - f.x) / Math.max(dt, 0.001); f.vy = (ny - f.y) / Math.max(dt, 0.001);
+    if (!btHitWall(nx, ny, f.r)) { f.x = nx; f.y = ny; }
+    f.ang = inp.ang; f.face = inp.face;
+    if (inp.atk > mp.seenAtk) { mp.seenAtk = inp.atk; btKnife(f, inp.atkAng); }
+  }
+  function btStepGuest(dt) {
+    const b = bt;
+    mp.sendT -= dt; mp.pollT -= dt;
+    if (mp.sendT <= 0) { mp.sendT = 0.12; mpSendInput(); }
+    if (mp.pollT <= 0) { mp.pollT = 0.18; mpPollState(); }
+    if (b.paused || b.phase === 'over') return;
+    b.t += dt;
+    for (const f of b.fs) {
+      if (f.cd > 0) f.cd -= dt;
+      if (f.hitT > 0) f.hitT -= dt;
+      if (f.swingT > 0) f.swingT -= dt;
+      if (f.alive && !f.isP && f.tx !== undefined) {
+        const dx = f.tx - f.x, dy = f.ty - f.y;
+        f.vx = dx * 8; f.vy = dy * 8;
+        f.x += dx * Math.min(1, dt * 10); f.y += dy * Math.min(1, dt * 10);
+      }
+    }
+    if (b.phase === 'play' && b.fs[0].alive) btPlayer(b.fs[0], dt);
+    if (b.endT >= 0) { b.endT -= dt; if (b.endT < 0) btFinish(); }
+  }
+
   function btStep(dt) {
     const b = bt; if (!b) return;
     b.sfxT -= dt;
@@ -2553,6 +2635,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     // efeitos
     for (const e of b.fx) { e.t += dt; if (e.k === 'pf') { e.x += e.vx * dt; e.y += e.vy * dt; e.vx *= 0.92; e.vy *= 0.92; } else e.y -= 22 * dt; }
     b.fx = b.fx.filter(e => e.t < (e.k === 'pf' ? 0.5 : 0.7));
+    if (mp.active && mp.role === 'guest') { btStepGuest(dt); return; }
+    if (mp.active && mp.role === 'host') {
+      mp.sendT -= dt; mp.pollT -= dt;
+      if (mp.sendT <= 0) { mp.sendT = 0.18; mpSendState(); }
+      if (mp.pollT <= 0) { mp.pollT = 0.15; mpPollInput(); }
+    }
     if (b.paused || b.phase === 'over') return;
     b.t += dt;
     if (b.phase === 'count') { b.count -= dt; if (b.count <= 0) b.phase = 'play'; return; }
@@ -2560,7 +2648,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     for (const f of b.fs) if (f.alive && b.t - 3.2 > BT_GAS0) {
       if (f.x < zn.x0 || f.x > zn.x1 || f.y < zn.y0 || f.y > zn.y1) { f.gasT = (f.gasT || 0) + dt; if (f.gasT >= 0.5) { f.gasT -= 0.5; btDamage(f, 4, f); } }
     }
-    for (const f of b.fs) if (f.alive) { f.cd -= dt; f.hitT -= dt; if (f.swingT > 0) f.swingT -= dt; if (f.isP) btPlayer(f, dt); else btAI(f, dt); }
+    for (const f of b.fs) if (f.alive) { f.cd -= dt; f.hitT -= dt; if (f.swingT > 0) f.swingT -= dt; if (f.isP) btPlayer(f, dt); else if (f.isHuman) btRemote(f, dt); else btAI(f, dt); }
     // empurrar quem se sobrepõe
     for (let i = 0; i < b.fs.length; i++) for (let j = i + 1; j < b.fs.length; j++) {
       const p = b.fs[i], q = b.fs[j]; if (!p.alive || !q.alive) continue;
@@ -2583,6 +2671,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     te.className = got > 0 ? 'up' : got < 0 ? 'down' : '';
     $('bt-r-kills').textContent = 'Eliminações: ' + b.fs[0].kills;
     $('bt-result').style.display = 'flex';
+    if (mp.active && mp.role === 'host') { mpSendState(); fbReq('teams/' + mp.code + '/match/status', 'PUT', 'finished').catch(() => {}); }
     $('bt-stick').style.display = 'none';
     sfx(won ? 'level' : 'over');
   }
@@ -2612,7 +2701,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (!f.isP) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-5, -28, 4, 4); ctx.fillRect(2, -19, 3, 4); }
     // cabeça
     ctx.fillStyle = f.skin; ctx.beginPath(); ctx.arc(flip * 1.5, -43, 9, 0, 6.2832); ctx.fill();
-    if (f.isP) {
+    if (f.isP || f.isHuman) {
       ctx.fillStyle = '#3a2a22'; ctx.beginPath(); ctx.arc(flip * 0.5, -46, 9, Math.PI * 0.95, Math.PI * 2.05); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(flip * 5.5, -43, 1.5, 0, 6.2832); ctx.fill();
       ctx.strokeStyle = '#b4574f'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(flip * 5, -39.5, 2.2, 0.2, 2.4); ctx.stroke();
@@ -2644,7 +2733,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const w = 36 * sc, hp = f.hp / f.maxHp, by = sy - 62 * sc;
     ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(sx - w / 2 - 1, by - 1, w + 2, 7 * sc + 2, 3);
     ctx.fillStyle = f.isP ? '#4aa3ff' : hp > 0.5 ? '#5ed35e' : hp > 0.25 ? '#ffcb2f' : '#ff4d4d'; rr(sx - w / 2, by, Math.max(2, w * hp), 5 * sc + 1, 2);
-    if (f.isP) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(12 * sc) + 'px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Você', sx, by - 5 * sc); }
+    if (f.isP || f.isHuman) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(12 * sc) + 'px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText((f.isHost ? '👑 ' : '') + f.name, sx, by - 5 * sc); }
   }
   function btDraw() {
     const b = bt; if (!b) return;
@@ -2713,7 +2802,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // ---------- telas, controles e ligação com o menu ----------
   const btUi = $('bt-ui'), modesEl = $('modes');
   function btHideUi() { $('bt-warn').style.display = 'none'; btUi.style.display = 'none'; $('bt-result').style.display = 'none'; $('bt-pause').style.display = 'none'; $('bt-stick').style.display = 'none'; $('bt-count').style.display = 'none'; $('bt-feed').innerHTML = ''; btIn.x = btIn.y = 0; btIn.fire = false; btIn.aim = null; btIn.kFire = false; btIn.mouseDown = false; }
-  function btCleanup() { bt = null; btHideUi(); }
+  function btCleanup() { bt = null; mp.active = false; btHideUi(); }
   function startBattle() {
     menu.style.display = 'none'; modesEl.style.display = 'none'; $('battle-lobby').style.display = 'none'; if (blPoll) { clearInterval(blPoll); blPoll = null; } ov.style.display = 'none'; hud.style.display = 'none'; pauseBtn.style.display = 'none'; doorBtn.style.display = 'none';
     skillWrap.style.display = 'none'; ctrl.style.display = 'none'; cHud.style.display = 'none'; pauseEl.style.display = 'none';
@@ -2736,12 +2825,18 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('mode-classic').addEventListener('click', () => { modesEl.style.display = 'none'; startGame(); });
   // lobby de batalha / equipe por código
   const battleLobbyEl = $('battle-lobby');
-  let teamCode = '', teamRole = '', blPoll = null;
+  let teamCode = '', teamRole = '', blPoll = null, teamOther = null, teamJoinedAt = 0, lastMatchSeen = 0;
   const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', updatedAt: Date.now() });
   const blSkinColor = id => (SKINS.find(s => s.id === id) || SKINS[0]).c;
   function blRender(other) {
+    if (other && other.code && other.code !== onlineProfile.code) teamOther = other;
     $('bl-char-me').innerHTML = humanPv(skinOf().c);
     $('bl-name-me').textContent = blMe().name + ' (você)';
+    $('bl-owner-me').style.display = teamRole === 'host' ? 'block' : 'none';
+    $('bl-owner-other').style.display = teamRole === 'guest' ? 'block' : 'none';
+    const playBtn = $('bl-play');
+    if (teamRole === 'guest') { playBtn.disabled = true; playBtn.textContent = 'Esperando o dono começar…'; }
+    else { playBtn.disabled = false; playBtn.textContent = 'Jogar'; }
     const slot = $('bl-slot-other');
     if (other && other.code && other.code !== onlineProfile.code) {
       slot.classList.remove('empty');
@@ -2765,21 +2860,27 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (!team) { blStatus('Essa equipe não existe mais.'); return; }
       const other = teamRole === 'host' ? team.guest : team.host;
       blRender(other);
-      if (other && other.code && other.code !== onlineProfile.code) blStatus((cleanText(other.name || 'Jogador', 16) || 'Jogador') + ' entrou na equipe! ✅');
+      if (teamRole === 'guest' && team.match && team.match.status === 'playing' && team.match.matchId && team.match.matchId !== lastMatchSeen && team.match.startedAt > teamJoinedAt - 5000) {
+        lastMatchSeen = team.match.matchId;
+        blStatus('O dono começou a partida! Entrando…');
+        startBattleMp(team.match.matchId);
+        return;
+      }
+      if (other && other.code && other.code !== onlineProfile.code) blStatus(teamRole === 'guest' ? 'Esperando o dono da equipe começar a partida…' : (cleanText(other.name || 'Jogador', 16) || 'Jogador') + ' entrou na equipe! ✅');
     } catch (e) { blStatus('Sem conexão pra atualizar a equipe…'); }
   }
   function blStartPoll() { if (blPoll) clearInterval(blPoll); blPoll = setInterval(blRefresh, 2000); blRefresh(); }
   function openBattleLobby() {
     modesEl.style.display = 'none';
     battleLobbyEl.style.display = 'flex';
-    blRender(null); blShowCode();
+    blRender(teamOther); blShowCode();
     if (teamCode) blStartPoll(); else blStatus('Cria uma equipe ou entra com um código.');
     sfx('orb');
   }
   async function blCreateTeam() {
     blStatus('Criando equipe…');
     try {
-      teamCode = genPlayerCode(); teamRole = 'host';
+      teamCode = genPlayerCode(); teamRole = 'host'; teamOther = null; teamJoinedAt = Date.now();
       await fbReq('teams/' + teamCode, 'PUT', { code: teamCode, createdAt: Date.now(), status: 'lobby', host: blMe(), guest: null });
       blShowCode(); blRender(null); blStatus('Equipe criada! Passa o código pro outro jogador.');
       blStartPoll(); sfx('gem');
@@ -2796,7 +2897,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (team.host.code === onlineProfile.code) { blStatus('Esse código é da tua própria equipe!'); return; }
       if (team.guest && team.guest.code && team.guest.code !== onlineProfile.code) { blStatus('Essa equipe já tá cheia.'); return; }
       await fbReq('teams/' + code + '/guest', 'PUT', blMe());
-      teamCode = code; teamRole = 'guest';
+      teamCode = code; teamRole = 'guest'; teamOther = team.host; teamJoinedAt = Date.now(); lastMatchSeen = team.match && team.match.matchId ? team.match.matchId : 0;
       blShowCode(); blRender(team.host); blStatus('Tu entrou na equipe! ✅');
       $('bl-join-box').style.display = 'none';
       blStartPoll(); sfx('gem');
@@ -2808,8 +2909,33 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('bl-join').addEventListener('click', () => { const box = $('bl-join-box'); box.style.display = box.style.display === 'flex' ? 'none' : 'flex'; if (box.style.display === 'flex') $('bl-join-input').focus(); });
   $('bl-join-go').addEventListener('click', blJoinTeam);
   $('bl-join-input').addEventListener('keydown', e => { if (e.key === 'Enter') blJoinTeam(); });
-  $('bl-play').addEventListener('click', startBattle);
-  $('bt-again').addEventListener('click', startBattle);
+  function startBattleMp(matchId) {
+    mp.active = true; mp.role = teamRole; mp.code = teamCode; mp.matchId = matchId || Date.now();
+    mp.otherName = teamOther ? (cleanText(teamOther.name || 'Jogador', 16) || 'Jogador') : 'Jogador';
+    mp.otherSkin = teamOther && teamOther.skin ? teamOther.skin : 'red';
+    mp.atkSeq = 0; mp.seenAtk = 0; mp.input = null; mp.sendT = 0; mp.pollT = 0;
+    startBattle();
+  }
+  async function blPlay() {
+    if (teamRole === 'guest') { blStatus('Só o dono da equipe pode começar a partida.'); return; }
+    if (teamCode && teamRole === 'host' && teamOther) {
+      const matchId = Date.now();
+      blStatus('Começando a partida pra equipe…');
+      try {
+        await fbReq('teams/' + teamCode + '/match', 'PUT', { status: 'playing', matchId, startedAt: matchId, state: null, input: null });
+      } catch (e) { blStatus('Não consegui começar. Confere a internet e tenta de novo.'); return; }
+      lastMatchSeen = matchId;
+      startBattleMp(matchId);
+      return;
+    }
+    mp.active = false;
+    startBattle();
+  }
+  $('bl-play').addEventListener('click', blPlay);
+  $('bt-again').addEventListener('click', () => {
+    if (teamCode) { btCleanup(); goMenu(); openBattleLobby(); }
+    else startBattle();
+  });
   $('bt-modes').addEventListener('click', () => { goMenu(); modesEl.style.display = 'flex'; });
   $('bt-pause-btn').addEventListener('click', btPause);
   $('bt-resume').addEventListener('click', btResume);
