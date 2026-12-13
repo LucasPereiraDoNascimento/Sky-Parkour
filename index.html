@@ -224,31 +224,36 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #bt-r-tro{font-size:26px;font-weight:800;margin:8px 0 2px;color:#5b7394;}#bt-r-tro.up{color:#1f9d4d;}#bt-r-tro.down{color:#c62828;}
 #bt-r-kills{font-size:14px;font-weight:700;color:#5b7394;}
 /* ---- Lobby de Batalha / equipe ---- */
-#battle-lobby{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:64px 16px 20px;overflow-y:auto;color:#243447;background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 84% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 36%),linear-gradient(180deg,#c7cfda 0%,#9aa7b8 58%,#7e8b9e 100%);}
-#battle-lobby h2{margin:0;font-size:clamp(36px,10vw,58px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
+#battle-lobby{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:52px 12px 14px;overflow-y:auto;color:#243447;background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 84% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 36%),linear-gradient(180deg,#c7cfda 0%,#9aa7b8 58%,#7e8b9e 100%);}
+#battle-lobby h2{margin:0;font-size:clamp(32px,9vw,46px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
 #battle-lobby .bl-sub{margin:2px 0 8px;font-size:16px;font-weight:800;color:#f4f8ff;text-shadow:0 2px 8px rgba(70,85,105,.65);}
 #bl-back{position:absolute;top:10px;left:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:800;color:#243447;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(90,105,125,.65),0 8px 18px rgba(255,255,255,.55);cursor:pointer;touch-action:manipulation;}
 #bl-back:active{transform:translateY(3px);}
-.bl-clouds{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,5vw,54px);width:100%;max-width:720px;margin-top:10px;}
-.bl-slot{position:relative;flex:0 1 240px;width:240px;height:252px;text-align:center;}
+.bl-clouds{display:flex;justify-content:center;width:100%;max-width:720px;margin-top:6px;}
+.bl-clouds.team{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 6px;max-width:430px;}
+.bl-slot{position:relative;width:240px;height:252px;text-align:center;margin:0 auto;}
+.bl-clouds.team .bl-slot{width:100%;height:112px;}
+.bl-clouds.team .bl-slot.owner{grid-column:1/-1;width:170px;height:126px;}
+.bl-clouds.team .bl-slot.owner .bl-owner{top:0;}
 .bl-char{position:absolute;left:50%;bottom:76px;width:92px;height:128px;margin-left:-46px;filter:drop-shadow(0 8px 8px rgba(70,85,105,.4));}
-.bl-char svg{display:block;width:92px;height:128px;}
-.bl-slot.empty .bl-char{opacity:.32;filter:grayscale(1);}
+.bl-char svg{display:block;width:100%;height:100%;}
+.bl-clouds.team .bl-char{bottom:40px;width:42px;height:58px;margin-left:-21px;}
+.bl-slot.empty .bl-char{opacity:.25;filter:grayscale(1);}
 .bl-cloud{position:absolute;left:50%;bottom:28px;width:min(220px,42vw);transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(255,255,255,.75)) drop-shadow(0 10px 12px rgba(70,85,105,.35));}
-.bl-owner{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#ffd23f,#ff9a2e);color:#5b3a00;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 rgba(120,80,0,.55),0 6px 14px rgba(255,255,255,.6);z-index:2;}
+.bl-clouds.team .bl-cloud{bottom:16px;width:104px;}
+.bl-owner{position:absolute;left:50%;top:-4px;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#ffd23f,#ff9a2e);color:#5b3a00;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 rgba(120,80,0,.55);z-index:2;}
 #bl-play:disabled{opacity:.65;filter:grayscale(.3);}
 .bl-name{position:absolute;left:0;right:0;bottom:2px;font-size:17px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(70,85,105,.6),0 4px 12px rgba(70,85,105,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#bl-code{display:none;margin:4px auto 0;padding:8px 16px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(90,105,125,.55),0 10px 22px rgba(255,255,255,.6);font-size:15px;font-weight:800;color:#40536b;text-align:center;}
-#bl-code b{display:block;font-size:28px;letter-spacing:.12em;color:#17365f;}
-#bl-status{min-height:22px;margin:10px 0 0;font-size:15px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(70,85,105,.7);}
-.bl-actions{position:absolute;right:14px;bottom:92px;display:flex;flex-direction:column;gap:10px;align-items:stretch;}
-.bl-actions .btn{font-size:17px;padding:11px 18px;}
+.bl-clouds.team .bl-name{font-size:12.5px;bottom:0;}
+#bl-code{display:none;margin:2px auto 0;padding:5px 14px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(90,105,125,.55),0 10px 22px rgba(255,255,255,.6);font-size:15px;font-weight:800;color:#40536b;text-align:center;}
+#bl-code b{display:inline;font-size:21px;letter-spacing:.12em;color:#17365f;}
+#bl-status{min-height:20px;margin:4px 0 0;font-size:15px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(70,85,105,.7);}
+.bl-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;margin-top:6px;}
+.bl-actions .btn{font-size:15px;padding:9px 14px;}
 #bl-join-box{display:none;gap:8px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(70,85,105,.35);}
 #bl-join-input{width:118px;box-sizing:border-box;border:2px solid #aeb9c8;border-radius:12px;padding:10px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;color:#17365f;outline:none;}
 #bl-join-go{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;}
-#bl-play{margin-top:auto;font-size:30px;padding:15px 58px;}
-@media (max-width:560px){.bl-slot{height:218px;}.bl-char{bottom:66px;width:76px;height:106px;margin-left:-38px;}.bl-char svg{width:76px;height:106px;}.bl-cloud{bottom:24px;}.bl-actions{right:10px;bottom:86px;}.bl-actions .btn{font-size:15px;padding:10px 13px;}#bl-play{font-size:26px;padding:13px 48px;}}
-@media (max-height:560px){#battle-lobby{padding-top:50px;}.bl-slot{height:190px;}.bl-char{bottom:58px;width:64px;height:90px;margin-left:-32px;}.bl-char svg{width:64px;height:90px;}.bl-actions{bottom:76px;}}
+#bl-play{margin-top:auto;font-size:26px;padding:12px 52px;}
 
 /* ---- Troféus ---- */
 #trophy-bar{margin:6px auto 0;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:5px 14px 5px 10px;background:rgba(0,40,100,.38);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;box-shadow:0 3px 0 rgba(0,60,140,.4);}
@@ -385,18 +390,15 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <h2>Modos</h2>
     <div class="mode-list">
       <button id="mode-classic" class="mode-card" type="button"><div class="mc-ico">🏃</div><h3>Clássico</h3><p>Corra pelo céu, entre nos portais, enfrente zumbis e o Chefão Dragão.</p></button>
-      <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔪</div><h3>Batalha</h3><p>Arena pequena: você e 9 zumbis, todos de faca. Chega perto pra acertar. O último de pé vence!</p></button>
+      <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔪</div><h3>Batalha</h3><p>Arena ilha flutuante pra 10 lutadores, todos de faca. Coleta bolinhas vermelhas, se esconde nas moitas. O último de pé vence!</p></button>
     </div>
   </div>
   <div id="battle-lobby">
     <button id="bl-back" type="button">◀ Voltar</button>
     <h2>Batalha</h2>
     <div class="bl-sub">Lobby de equipe</div>
-    <div class="bl-clouds">
-      <div class="bl-slot" id="bl-slot-me"><div class="bl-owner" id="bl-owner-me">👑 Dono da equipe</div><div class="bl-char" id="bl-char-me"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-me">Você</div></div>
-      <div class="bl-slot empty" id="bl-slot-other"><div class="bl-owner" id="bl-owner-other">👑 Dono da equipe</div><div class="bl-char" id="bl-char-other"></div><svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg><div class="bl-name" id="bl-name-other">Esperando jogador…</div></div>
-    </div>
-    <div id="bl-code">Código da equipe<b id="bl-code-text"></b>Passa esse código pro outro jogador entrar</div>
+    <div class="bl-clouds" id="bl-clouds"></div>
+    <div id="bl-code">Código da equipe <b id="bl-code-text"></b> — passa pros amigos entrarem (até 10)</div>
     <div id="bl-status"></div>
     <div class="bl-actions">
       <div id="bl-join-box"><input id="bl-join-input" type="text" maxlength="9" placeholder="SKY-0000" autocomplete="off"><button id="bl-join-go" type="button">Entrar</button></div>
@@ -2234,13 +2236,17 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // =====================================================================
   // ---------- MODO BATALHA: arena pequena, você + 9 zumbis armados ----------
   // =====================================================================
-  const BT_T = 40, BT_C = 24, BT_R = 16, BT_WW = BT_C * BT_T, BT_WH = BT_R * BT_T;
-  const BT_Q = ['############', '#...........', '#..##.......', '#..#....###.', '#.......#...', '#....#......', '#....#..##..', '#...........'];
+  const BT_T = 40, BT_C = 32, BT_R = 22, BT_WW = BT_C * BT_T, BT_WH = BT_R * BT_T;
+  const BT_Q = ['################', '#...............', '#..##.....#.....', '#..#......##....', '#.....#.........', '#....#....###...', '#....#..........', '#......##....#..', '#..#............', '#.....#....##...', '#...............'];
   const btWall = [];
-  for (let r = 0; r < BT_R; r++) { const q = BT_Q[r < 8 ? r : 15 - r]; const row = []; for (let c = 0; c < BT_C; c++) row.push(q[c < 12 ? c : 23 - c] === '#'); btWall.push(row); }
+  for (let r = 0; r < BT_R; r++) { const q = BT_Q[r < 11 ? r : 21 - r]; const row = []; for (let c = 0; c < BT_C; c++) row.push(q[c < 16 ? c : 31 - c] === '#'); btWall.push(row); }
+  const BT_HP = { red: 50, blue: 75, green: 90, white: 110 };
+  const BT_BUSHES = [[250,190],[1030,190],[250,690],[1030,690],[640,150],[640,730],[180,440],[1100,440],[430,300],[850,580],[850,300],[430,580]].map(p=>({x:p[0],y:p[1],rx:74,ry:46}));
+  const btBushAt = (x,y) => { for (let i=0;i<BT_BUSHES.length;i++){ const b=BT_BUSHES[i],dx=(x-b.x)/b.rx,dy=(y-b.y)/b.ry; if (dx*dx+dy*dy<=1) return i; } return -1; };
+  const btHiddenFrom = (f, viewer) => { if (!f.alive || f===viewer || f.revealT>0) return false; const bi=btBushAt(f.x,f.y); if (bi<0) return false; if (btBushAt(viewer.x,viewer.y)===bi) return false; return Math.hypot(f.x-viewer.x,f.y-viewer.y)>95; };
   const BT_DMG = 34, BT_ZDMG = 14, BT_KNIFE = 64, BT_TILT = 0.78, BT_SP_P = 140, BT_SP_Z = 118;
   const BT_PTS = { 1: 10, 2: 8, 3: 5, 4: 0, 5: 0, 6: 0, 7: -4, 8: -4, 9: -4, 10: -4 };
-  const BT_SHIRTS = ['#6b5b4b', '#4d5d73', '#7a4b4b', '#4f6b4f', '#8a7a50', '#5a4a6e', '#6e5a3f', '#3f5f6e', '#774f6a'];
+  const BT_BOTSKINS = ['blue','green','white','red','green','blue','white','red','blue'];
   const BT_SKINS = ['#9ccf8a', '#8cc08a', '#a6d296', '#94c7a0', '#a3c97f'];
   const BT_TYPES = [
     { n: 'agressivo', range: 38, flee: 0.16, spd: 1.06, skill: 0.75, acc: 0.07, rof: 0.55 },
@@ -2256,7 +2262,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     return { x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh, k };
   }
   let bt = null;
-  const mp = { active: false, role: '', code: '', matchId: 0, otherName: '', otherSkin: 'red', atkSeq: 0, atkAng: 0, seenAtk: 0, input: null, sendT: 0, pollT: 0, busySend: false, busyPoll: false };
+  const mp = { active: false, role: '', code: '', matchId: 0, roster: [], myCode: '', inputs: {}, atkSeq: 0, atkAng: 0, sendT: 0, pollT: 0, busySend: false, busyPoll: false };
   const btIn = { x: 0, y: 0, fire: false, aim: null, kFire: false, mouseDown: false, mx: 0, my: 0, mT: -1e9 };
   const btCl = (v, a, b) => Math.max(a, Math.min(b, v));
   const btIsWall = (c, r) => c < 0 || r < 0 || c >= BT_C || r >= BT_R || btWall[r][c];
@@ -2328,24 +2334,59 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function btNew() {
     const fs = [], cx = BT_WW / 2, cy = BT_WH / 2;
-    for (let k = 0; k < 10; k++) {
-      const kk = (mp.active && mp.role === 'guest' && k < 2) ? 1 - k : k;
-      const ang = Math.PI / 2 + kk * Math.PI / 5;
-      const p = btFreeNear(cx + Math.cos(ang) * 9.6 * BT_T, cy + Math.sin(ang) * 5.6 * BT_T);
-      const isP = k === 0, isHuman = mp.active && k === 1;
-      const otherSkin = SKINS.find(s => s.id === mp.otherSkin) || SKINS[0];
-      fs.push({
-        id: k, isP, isHuman, isHost: mp.active && ((mp.role === 'host' && k === 0) || (mp.role === 'guest' && k === 1)),
-        name: isP ? 'Você' : isHuman ? (mp.otherName || 'Jogador') : 'Zumbi ' + k, x: p.x, y: p.y, tx: p.x, ty: p.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - p.y, cx - p.x), face: -Math.PI / 2,
-        hp: 100, maxHp: 100, r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1,
-        shirt: isP ? skinOf().c : isHuman ? otherSkin.c : BT_SHIRTS[(k - 1) % BT_SHIRTS.length], shirtD: isP ? skinOf().d : isHuman ? otherSkin.d : '#222',
-        skin: (isP || isHuman) ? '#f1c9a0' : BT_SKINS[k % BT_SKINS.length], seed: k * 7.13,
-        ai: (isP || isHuman) ? null : Object.assign({}, BT_TYPES[(k - 1) % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: p.x, chkY: p.y, stuckT: 0, stuckVec: null })
-      });
+    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red' }];
+    const myIdx = Math.max(0, roster.findIndex(r => r.code === (mp.myCode || onlineProfile.code)));
+    // ordem local: eu primeiro (câmera/HUD), depois os outros humanos, depois bots até 10
+    const order = [myIdx];
+    roster.forEach((r, i) => { if (i !== myIdx) order.push(i); });
+    for (let gid = 0; gid < 10; gid++) {
+      const isHumanSlot = gid < roster.length;
+      const localPos = isHumanSlot ? order.indexOf(gid) : gid;
+      const ang = Math.PI / 2 + gid * Math.PI / 5;
+      const pos = btFreeNear(cx + Math.cos(ang) * 13.5 * BT_T, cy + Math.sin(ang) * 8.2 * BT_T);
+      const isP = gid === myIdx, isHuman = isHumanSlot && !isP;
+      const skinId = isHumanSlot ? (roster[gid].skin || 'red') : BT_BOTSKINS[(gid - roster.length) % BT_BOTSKINS.length];
+      const sk = SKINS.find(x => x.id === skinId) || SKINS[0];
+      const maxHp = BT_HP[sk.id] || 50;
+      fs[localPos] = {
+        id: localPos, gid, code: isHumanSlot ? roster[gid].code : '', isP, isHuman, isHost: mp.active && gid === 0,
+        name: isP ? 'Você' : isHuman ? (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador') : 'Zumbi ' + gid,
+        x: pos.x, y: pos.y, tx: pos.x, ty: pos.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - pos.y, cx - pos.x), face: -Math.PI / 2,
+        hp: maxHp, maxHp, dmg: isHumanSlot ? BT_DMG : BT_ZDMG, orbs: 0, calmT: 0, revealT: 0, seenAtk: 0,
+        r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1,
+        shirt: sk.c, shirtD: sk.d, skin: isHumanSlot ? '#f1c9a0' : BT_SKINS[gid % BT_SKINS.length], seed: gid * 7.13,
+        ai: isHumanSlot ? null : Object.assign({}, BT_TYPES[gid % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: pos.x, chkY: pos.y, stuckT: 0, stuckVec: null })
+      };
     }
-    return { fs, shots: new Array(10).fill(0), dealt: new Array(10).fill(0), bl: [], fx: [], noises: [], t: 0, phase: 'count', count: 3.2, alive: 10, paused: false, endT: -1, place: 0, camX: 0, camY: 0, vs: 1, feed: [], sfxT: 0, shownCount: -1, shownAlive: -1, shownHp: -1, aimShow: null };
+    const byGid = {}; fs.forEach(f => { byGid[f.gid] = f; });
+    return { fs, byGid, orbs: [], orbT: 1.2, shots: new Array(10).fill(0), dealt: new Array(10).fill(0), bl: [], fx: [], noises: [], t: 0, phase: 'count', count: 3.2, alive: 10, paused: false, endT: -1, place: 0, camX: 0, camY: 0, vs: 1, feed: [], sfxT: 0, shownCount: -1, shownAlive: -1, shownHp: -1, aimShow: null };
   }
-
+  function btSpawnOrb() {
+    const b = bt; if (!b || b.orbs.length >= 6) return;
+    for (let tries = 0; tries < 40; tries++) {
+      const x = BT_T * 1.6 + Math.random() * (BT_WW - BT_T * 3.2), y = BT_T * 1.6 + Math.random() * (BT_WH - BT_T * 3.2);
+      if (btHitWall(x, y, 18)) continue;
+      if (Math.hypot(x - BT_WW / 2, (y - BT_WH / 2) * 1.6) < 120) continue; // fora do lago
+      if (b.orbs.some(o => Math.hypot(o.x - x, o.y - y) < 90)) continue;
+      b.orbs.push({ x: Math.round(x), y: Math.round(y) }); return;
+    }
+  }
+  function btOrbsStep(dt) {
+    const b = bt;
+    b.orbT -= dt;
+    if (b.orbT <= 0) { b.orbT = 4; btSpawnOrb(); }
+    for (let i = b.orbs.length - 1; i >= 0; i--) {
+      const o = b.orbs[i];
+      for (const f of b.fs) {
+        if (!f.alive || Math.hypot(f.x - o.x, f.y - o.y) > 26) continue;
+        b.orbs.splice(i, 1);
+        f.orbs++; f.maxHp += 80; f.hp += 80; f.dmg += 16;
+        b.fx.push({ k: 'txt', x: f.x, y: f.y - 22, t: 0, txt: '🔴 +80 vida +16 dano', col: '#ff8a80' });
+        if (f.isP) sfx('gem');
+        break;
+      }
+    }
+  }
   // ---------- IA dos zumbis ----------
   function btSteer(f, gx, gy) {
     const a = f.ai;
@@ -2383,7 +2424,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     for (const o of b.fs) {
       if (o === f || !o.alive) continue;
       const d = Math.hypot(o.x - f.x, o.y - f.y);
-      if (d < 420 && btLos(f.x, f.y, o.x, o.y)) vis.push({ o, d });
+      if (d < 420 && !btHiddenFrom(o, f) && btLos(f.x, f.y, o.x, o.y)) vis.push({ o, d });
     }
     a.vis = vis;
     const hpF = f.hp / f.maxHp, enraged = b.t > 95;
@@ -2406,7 +2447,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (a.mode === 'hunt') {
       let g = null, gd = 1e9;
       for (const n of b.noises) { if (n.o === f.id || b.t - n.t > 4) continue; const d = Math.hypot(n.x - f.x, n.y - f.y); if (d < 700 && d < gd) { gd = d; g = n; } }
-      if (!g) for (const o of b.fs) { if (o === f || !o.alive) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < gd) { gd = d; g = o; } }
+      if (!g) for (const o of b.fs) { if (o === f || !o.alive || btHiddenFrom(o, f)) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < gd) { gd = d; g = o; } }
       a.goal = g ? { x: g.x, y: g.y } : { x: BT_WW / 2, y: BT_WH / 2 };
     }
   }
@@ -2490,7 +2531,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       return Math.atan2((ly - (f.y - bt.camY) * bt.vs * BT_TILT) / BT_TILT, lx - (f.x - bt.camX) * bt.vs);
     }
     let best = null, bd = 1e9;
-    for (const o of bt.fs) { if (o === f || !o.alive) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < 120 && d < bd && btLos(f.x, f.y, o.x, o.y)) { bd = d; best = o; } }
+    for (const o of bt.fs) { if (o === f || !o.alive || btHiddenFrom(o, f)) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < 120 && d < bd && btLos(f.x, f.y, o.x, o.y)) { bd = d; best = o; } }
     if (best) return Math.atan2(best.y - f.y, best.x - f.x);
     return f.face;
   }
@@ -2503,7 +2544,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (firing) {
       const ang = btPlayerAim(f); f.ang = ang; bt.aimShow = ang;
       if (f.cd <= 0) {
-        if (mp.active && mp.role === 'guest') { mp.atkSeq++; mp.atkAng = ang; f.swingT = 0.22; f.swingAng = ang; sfx('knife'); mpSendInput(true); }
+        if (mp.active && mp.role === 'guest') { mp.atkSeq++; mp.atkAng = ang; f.calmT = 0; if (btBushAt(f.x, f.y) >= 0) f.revealT = 1.2; f.swingT = 0.22; f.swingAng = ang; sfx('knife'); mpSendInput(true); }
         else btKnife(f, ang);
         f.cd = 0.42;
       }
@@ -2512,7 +2553,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function btKnife(f, ang) {
     bt.shots[f.id]++;
-    f.swingT = 0.22; f.swingAng = ang;
+    f.swingT = 0.22; f.swingAng = ang; f.calmT = 0; if (btBushAt(f.x, f.y) >= 0) f.revealT = 1.2;
     bt.noises.push({ x: f.x, y: f.y, t: bt.t, o: f.id });
     if (bt.noises.length > 14) bt.noises.shift();
     const pl_ = bt.fs[0];
@@ -2526,12 +2567,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (d > 26 && Math.abs(da) > 1.15) continue;
       if (!btLos(f.x, f.y, o.x, o.y)) continue;
       btMove(o, dx / (d || 1) * 7, dy / (d || 1) * 7);
-      btDamage(o, (f.isP || f.isHuman) ? BT_DMG : BT_ZDMG, f);
+      btDamage(o, f.dmg, f);
     }
   }
   function btDamage(v, dmg, owner) {
     if (!v.alive) return;
-    v.hp -= dmg; v.hitT = 0.14; bt.dealt[owner.id] += dmg;
+    v.hp -= dmg; v.hitT = 0.14; v.calmT = 0; bt.dealt[owner.id] += dmg;
     bt.fx.push({ k: 'txt', x: v.x + (Math.random() - 0.5) * 10, y: v.y - 18, t: 0, txt: '-' + dmg, col: v.isP ? '#ff6b6b' : '#fff' });
     if (v.ai) { v.ai.lastHurtBy = owner.id; v.ai.lastHurtT = 2.5; }
     if (v.isP) sfx('hurt'); else if (owner.isP) sfx('hit');
@@ -2561,22 +2602,22 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (!mp.active || mp.role !== 'guest' || !bt || mp.busySend) return;
     const f = bt.fs[0];
     mp.busySend = true;
-    fbReq('teams/' + mp.code + '/match/input', 'PUT', { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), face: +f.face.toFixed(3), atk: mp.atkSeq, atkAng: +mp.atkAng.toFixed(3), t: Date.now() })
+    fbReq('teams/' + mp.code + '/match/inputs/' + encodeURIComponent(mp.myCode), 'PUT', { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), face: +f.face.toFixed(3), atk: mp.atkSeq, atkAng: +mp.atkAng.toFixed(3), t: Date.now() })
       .catch(() => {}).finally(() => { mp.busySend = false; });
   }
   function mpSendState() {
     if (!mp.active || mp.role !== 'host' || !bt || mp.busySend) return;
     const b = bt, fs = {};
-    b.fs.forEach((f, i) => { fs[i] = { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), hp: Math.round(f.hp), alive: f.alive, kills: f.kills, place: f.place, swing: f.swingT > 0 ? 1 : 0, swingAng: +(f.swingAng || 0).toFixed(3) }; });
+    b.fs.forEach(f => { fs[f.gid] = { x: Math.round(f.x), y: Math.round(f.y), ang: +f.ang.toFixed(3), hp: Math.round(f.hp), maxHp: f.maxHp, orbs: f.orbs, alive: f.alive, kills: f.kills, place: f.place, swing: f.swingT > 0 ? 1 : 0, swingAng: +(f.swingAng || 0).toFixed(3), reveal: f.revealT > 0 ? 1 : 0 }; });
     mp.busySend = true;
-    fbReq('teams/' + mp.code + '/match/state', 'PUT', { matchId: mp.matchId, t: +b.t.toFixed(2), phase: b.phase, count: +b.count.toFixed(2), alive: b.alive, place: b.place, fs })
+    fbReq('teams/' + mp.code + '/match/state', 'PUT', { matchId: mp.matchId, t: +b.t.toFixed(2), phase: b.phase, count: +b.count.toFixed(2), alive: b.alive, orbs: b.orbs, fs })
       .catch(() => {}).finally(() => { mp.busySend = false; });
   }
   function mpPollInput() {
     if (!mp.active || mp.role !== 'host' || mp.busyPoll) return;
     mp.busyPoll = true;
-    fbReq('teams/' + mp.code + '/match/input', 'GET')
-      .then(inp => { if (inp && typeof inp.x === 'number') mp.input = inp; })
+    fbReq('teams/' + mp.code + '/match/inputs', 'GET')
+      .then(inp => { if (inp && typeof inp === 'object') mp.inputs = inp; })
       .catch(() => {}).finally(() => { mp.busyPoll = false; });
   }
   function mpPollState() {
@@ -2587,11 +2628,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         if (!st || !st.fs || !bt || st.matchId !== mp.matchId) return;
         const b = bt, prevPhase = b.phase;
         b.t = Math.max(b.t, st.t || 0); b.phase = st.phase || b.phase; b.count = st.count; b.alive = st.alive;
-        for (let i = 0; i < 10; i++) {
-          const s = st.fs[i] || st.fs[String(i)]; if (!s) continue;
-          const li = i === 0 ? 1 : i === 1 ? 0 : i, f = b.fs[li];
-          f.hp = s.hp; f.alive = !!s.alive; f.kills = s.kills || 0; f.place = s.place || 0;
-          if (li !== 0) { f.tx = s.x; f.ty = s.y; f.ang = s.ang; if (s.swing && !(f.swingT > 0)) { f.swingT = 0.22; f.swingAng = s.swingAng; } }
+        if (Array.isArray(st.orbs)) b.orbs = st.orbs;
+        for (let gid = 0; gid < 10; gid++) {
+          const s2 = st.fs[gid] || st.fs[String(gid)]; if (!s2) continue;
+          const f = b.byGid[gid]; if (!f) continue;
+          f.hp = s2.hp; f.maxHp = s2.maxHp || f.maxHp; f.orbs = s2.orbs || 0;
+          f.alive = !!s2.alive; f.kills = s2.kills || 0; f.place = s2.place || 0;
+          if (s2.reveal) f.revealT = Math.max(f.revealT, 0.6);
+          if (!f.isP) { f.tx = s2.x; f.ty = s2.y; f.ang = s2.ang; if (s2.swing && !(f.swingT > 0)) { f.swingT = 0.22; f.swingAng = s2.swingAng; } }
         }
         if (b.fs[0].place && !b.place) { b.place = b.fs[0].place; if (b.endT < 0) b.endT = 1.0; }
         if (st.phase === 'over' && prevPhase !== 'over') { b.phase = prevPhase; b.place = b.place || b.fs[0].place || b.alive; btFinish(); }
@@ -2599,13 +2643,13 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       .catch(() => {}).finally(() => { mp.busyPoll = false; });
   }
   function btRemote(f, dt) {
-    const inp = mp.input;
-    if (!inp) { f.vx = f.vy = 0; return; }
+    const inp = mp.inputs ? mp.inputs[f.code] : null;
+    if (!inp || typeof inp.x !== 'number') { f.vx = f.vy = 0; return; }
     const nx = btCl(inp.x, BT_T, BT_WW - BT_T), ny = btCl(inp.y, BT_T, BT_WH - BT_T);
     f.vx = (nx - f.x) / Math.max(dt, 0.001); f.vy = (ny - f.y) / Math.max(dt, 0.001);
     if (!btHitWall(nx, ny, f.r)) { f.x = nx; f.y = ny; }
     f.ang = inp.ang; f.face = inp.face;
-    if (inp.atk > mp.seenAtk) { mp.seenAtk = inp.atk; btKnife(f, inp.atkAng); }
+    if (inp.atk > f.seenAtk) { f.seenAtk = inp.atk; btKnife(f, inp.atkAng); }
   }
   function btStepGuest(dt) {
     const b = bt;
@@ -2618,6 +2662,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (f.cd > 0) f.cd -= dt;
       if (f.hitT > 0) f.hitT -= dt;
       if (f.swingT > 0) f.swingT -= dt;
+      if (f.revealT > 0) f.revealT -= dt;
       if (f.alive && !f.isP && f.tx !== undefined) {
         const dx = f.tx - f.x, dy = f.ty - f.y;
         f.vx = dx * 8; f.vy = dy * 8;
@@ -2654,7 +2699,13 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     for (const f of b.fs) if (f.alive && b.t - 3.2 > BT_GAS0) {
       if (f.x < zn.x0 || f.x > zn.x1 || f.y < zn.y0 || f.y > zn.y1) { f.gasT = (f.gasT || 0) + dt; if (f.gasT >= 0.5) { f.gasT -= 0.5; btDamage(f, 4, f); } }
     }
-    for (const f of b.fs) if (f.alive) { f.cd -= dt; f.hitT -= dt; if (f.swingT > 0) f.swingT -= dt; if (f.isP) btPlayer(f, dt); else if (f.isHuman) btRemote(f, dt); else btAI(f, dt); }
+    btOrbsStep(dt);
+    for (const f of b.fs) if (f.alive) {
+      f.cd -= dt; f.hitT -= dt; if (f.swingT > 0) f.swingT -= dt; if (f.revealT > 0) f.revealT -= dt;
+      f.calmT += dt;
+      if (f.calmT > 3 && f.hp < f.maxHp) f.hp = Math.min(f.maxHp, f.hp + 8 * dt);
+      if (f.isP) btPlayer(f, dt); else if (f.isHuman) btRemote(f, dt); else btAI(f, dt);
+    }
     // empurrar quem se sobrepõe
     for (let i = 0; i < b.fs.length; i++) for (let j = i + 1; j < b.fs.length; j++) {
       const p = b.fs[i], q = b.fs[j]; if (!p.alive || !q.alive) continue;
@@ -2685,6 +2736,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // ---------- desenho ----------
   function btDrawFighter(f, tm_, sx, sy, sc) {
     ctx.save(); ctx.translate(sx, sy); ctx.scale(sc, sc);
+    const baseA = (f.isP && btBushAt(f.x, f.y) >= 0 && f.revealT <= 0) ? 0.55 : 1; ctx.globalAlpha = baseA;
     const moving = Math.hypot(f.vx, f.vy) > 5;
     const bob = moving ? Math.abs(Math.sin(tm_ * 11 + f.seed)) * 2.2 : Math.sin(tm_ * 2.4 + f.seed) * 0.7;
     const leg = moving ? Math.sin(tm_ * 11 + f.seed) * 6 : 0;
@@ -2703,7 +2755,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     ctx.beginPath(); ctx.moveTo(-flip * 8, -30); ctx.lineTo(-flip * 13, -19 + leg * 0.4); ctx.stroke();
     // tronco
     ctx.fillStyle = f.shirt; rr(-9.5, -34, 19, 22, 6);
-    ctx.globalAlpha = 0.28; ctx.fillStyle = f.isP ? f.shirtD : '#000'; rr(-9.5, -34, 7, 22, 6); ctx.globalAlpha = 1;
+    ctx.globalAlpha = 0.28 * baseA; ctx.fillStyle = f.isP ? f.shirtD : '#000'; rr(-9.5, -34, 7, 22, 6); ctx.globalAlpha = baseA;
     if (!f.isP) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-5, -28, 4, 4); ctx.fillRect(2, -19, 3, 4); }
     // cabeça
     ctx.fillStyle = f.skin; ctx.beginPath(); ctx.arc(flip * 1.5, -43, 9, 0, 6.2832); ctx.fill();
@@ -2739,31 +2791,240 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const w = 36 * sc, hp = f.hp / f.maxHp, by = sy - 62 * sc;
     ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(sx - w / 2 - 1, by - 1, w + 2, 7 * sc + 2, 3);
     ctx.fillStyle = f.isP ? '#4aa3ff' : hp > 0.5 ? '#5ed35e' : hp > 0.25 ? '#ffcb2f' : '#ff4d4d'; rr(sx - w / 2, by, Math.max(2, w * hp), 5 * sc + 1, 2);
-    if (f.isP || f.isHuman) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(12 * sc) + 'px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText((f.isHost ? '👑 ' : '') + f.name, sx, by - 5 * sc); }
+    ctx.textAlign = 'center';
+    if (f.isP || f.isHuman) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(12 * sc) + 'px system-ui,sans-serif'; ctx.fillText((f.isHost ? '👑 ' : '') + f.name, sx, by - 5 * sc); }
+    if (f.orbs > 0) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(11 * sc) + 'px system-ui,sans-serif'; ctx.fillText('🔴×' + f.orbs, sx, by - ((f.isP || f.isHuman) ? 19 : 5) * sc); }
+  }
+
+  // ---------- visual da arena: ilha flutuante (só desenho) ----------
+  const BT_CLOUDS = [[0.08,0.10,1.0,7],[0.34,0.06,0.7,10],[0.58,0.14,1.2,6],[0.74,0.20,0.8,9],[0.18,0.82,0.9,8],[0.66,0.88,1.1,5],[0.92,0.72,0.7,11]];
+  function btDrawSky(b, tm_) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2f9df6'); g.addColorStop(0.55, '#79c9fb'); g.addColorStop(1, '#d8f3ff');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // sol com brilho
+    const sx = W * 0.58, sy = H * 0.05, sr = Math.max(24, Math.min(W, H) * 0.055);
+    ctx.fillStyle = 'rgba(255,236,150,.35)'; ctx.beginPath(); ctx.arc(sx, sy, sr * 2.1, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(255,240,170,.55)'; ctx.beginPath(); ctx.arc(sx, sy, sr * 1.45, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#ffe45e'; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#fff3a6'; ctx.beginPath(); ctx.arc(sx - sr * 0.25, sy - sr * 0.25, sr * 0.55, 0, 6.2832); ctx.fill();
+    // nuvens andando devagar (com um pouquinho de parallax da câmera)
+    for (const cl of BT_CLOUDS) {
+      const span = W + 320;
+      let cx = (cl[0] * span + tm_ * cl[3] - b.camX * 0.06) % span; if (cx < 0) cx += span; cx -= 160;
+      const cy = cl[1] * H - b.camY * 0.03, sc = cl[2] * Math.max(0.7, Math.min(W, H) / 520);
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 52 * sc, 20 * sc, 0, 0, 6.2832);
+      ctx.ellipse(cx - 34 * sc, cy + 6 * sc, 34 * sc, 15 * sc, 0, 0, 6.2832);
+      ctx.ellipse(cx + 36 * sc, cy + 6 * sc, 38 * sc, 16 * sc, 0, 0, 6.2832);
+      ctx.ellipse(cx + 2 * sc, cy - 13 * sc, 34 * sc, 18 * sc, 0, 0, 6.2832);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(170,215,245,.45)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 13 * sc, 46 * sc, 10 * sc, 0, 0, 6.2832); ctx.fill();
+    }
+  }
+  function btDrawIslandUnder() {
+    // parte de baixo da ilha: terra/pedra afunilando pra baixo
+    ctx.fillStyle = '#6e4525';
+    ctx.beginPath();
+    ctx.moveTo(-4, BT_WH - 2); ctx.lineTo(BT_WW + 4, BT_WH - 2);
+    ctx.lineTo(BT_WW * 0.86, BT_WH + 78); ctx.lineTo(BT_WW * 0.70, BT_WH + 128);
+    ctx.lineTo(BT_WW * 0.56, BT_WH + 205); ctx.lineTo(BT_WW * 0.47, BT_WH + 268);
+    ctx.lineTo(BT_WW * 0.38, BT_WH + 190); ctx.lineTo(BT_WW * 0.27, BT_WH + 132);
+    ctx.lineTo(BT_WW * 0.12, BT_WH + 84); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#7d5230';
+    ctx.beginPath();
+    ctx.moveTo(-4, BT_WH - 2); ctx.lineTo(BT_WW * 0.52, BT_WH - 2);
+    ctx.lineTo(BT_WW * 0.47, BT_WH + 268); ctx.lineTo(BT_WW * 0.38, BT_WH + 190);
+    ctx.lineTo(BT_WW * 0.27, BT_WH + 132); ctx.lineTo(BT_WW * 0.12, BT_WH + 84);
+    ctx.closePath(); ctx.fill();
+    // camadas de pedra/terra
+    ctx.strokeStyle = 'rgba(46,28,14,.4)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      const y = BT_WH + 34 + i * 42, inset = 44 + i * 98;
+      ctx.beginPath(); ctx.moveTo(inset, y); ctx.lineTo(BT_WW * 0.5, y + 26); ctx.lineTo(BT_WW - inset, y); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(255,220,170,.16)';
+    for (let i = 0; i < 14; i++) { const x = 60 + (i * 137) % (BT_WW - 120), y = BT_WH + 18 + (i * 53) % 150; ctx.beginPath(); ctx.ellipse(x, y, 13, 6, 0.4, 0, 6.2832); ctx.fill(); }
+    // laterais da ilha (espessura nas bordas esquerda/direita)
+    ctx.fillStyle = '#7d5230';
+    ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(-30, 46); ctx.lineTo(-22, BT_WH - 30); ctx.lineTo(0, BT_WH); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(BT_WW, 6); ctx.lineTo(BT_WW + 30, 46); ctx.lineTo(BT_WW + 22, BT_WH - 30); ctx.lineTo(BT_WW, BT_WH); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(46,28,14,.35)';
+    ctx.beginPath(); ctx.moveTo(BT_WW, 6); ctx.lineTo(BT_WW + 30, 46); ctx.lineTo(BT_WW + 22, BT_WH - 30); ctx.lineTo(BT_WW, BT_WH); ctx.closePath(); ctx.fill();
+  }
+  function btDrawBrick(x, y, border) {
+    // frente da parede (tijolo escuro)
+    ctx.fillStyle = border ? '#6e3320' : '#7e3b26'; ctx.fillRect(x, y + 14, BT_T, BT_T);
+    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(x, y + 14 + BT_T - 7, BT_T, 7);
+    ctx.strokeStyle = 'rgba(240,214,190,.4)'; ctx.lineWidth = 1.6;
+    for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x, y + 14 + i * 10); ctx.lineTo(x + BT_T, y + 14 + i * 10); ctx.stroke(); }
+    for (let i = 0; i < 4; i++) { const off = (i & 1) ? 10 : 0; for (let vx = off; vx <= BT_T; vx += 20) { ctx.beginPath(); ctx.moveTo(x + vx, y + 14 + i * 10); ctx.lineTo(x + vx, y + 24 + i * 10); ctx.stroke(); } }
+    // topo da parede (tijolo claro)
+    ctx.fillStyle = border ? '#a34d2e' : '#b65a3a'; ctx.fillRect(x, y - 14, BT_T, BT_T);
+    ctx.strokeStyle = 'rgba(250,226,200,.55)';
+    for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x, y - 14 + i * 10); ctx.lineTo(x + BT_T, y - 14 + i * 10); ctx.stroke(); }
+    for (let i = 0; i < 4; i++) { const off = (i & 1) ? 0 : 10; for (let vx = off; vx <= BT_T; vx += 20) { ctx.beginPath(); ctx.moveTo(x + vx, y - 14 + i * 10); ctx.lineTo(x + vx, y - 4 + i * 10); ctx.stroke(); } }
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(x + 2, y - 12, BT_T - 4, 4);
+    ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x, y + 14, BT_T, 3);
+  }
+  function btDrawBarrel(x, y) {
+    const cx = x + BT_T / 2;
+    ctx.fillStyle = 'rgba(40,22,8,.35)'; ctx.beginPath(); ctx.ellipse(cx, y + 40, 19, 6, 0, 0, 6.2832); ctx.fill();
+    // corpo do barril
+    ctx.fillStyle = '#9a6535';
+    ctx.beginPath();
+    ctx.moveTo(cx - 15, y - 6); ctx.quadraticCurveTo(cx - 20, y + 16, cx - 14, y + 38);
+    ctx.lineTo(cx + 14, y + 38); ctx.quadraticCurveTo(cx + 20, y + 16, cx + 15, y - 6);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,220,170,.22)';
+    ctx.beginPath(); ctx.moveTo(cx - 13, y - 5); ctx.quadraticCurveTo(cx - 17, y + 16, cx - 12, y + 37); ctx.lineTo(cx - 5, y + 37); ctx.quadraticCurveTo(cx - 8, y + 16, cx - 5, y - 5); ctx.closePath(); ctx.fill();
+    // tábuas
+    ctx.strokeStyle = 'rgba(70,42,18,.55)'; ctx.lineWidth = 1.6;
+    for (const dx of [-9, -3, 3, 9]) { ctx.beginPath(); ctx.moveTo(cx + dx, y - 5); ctx.quadraticCurveTo(cx + dx * 1.25, y + 16, cx + dx, y + 37); ctx.stroke(); }
+    // aros de metal
+    ctx.fillStyle = '#4c5563';
+    ctx.fillRect(cx - 17.5, y + 4, 35, 5); ctx.fillRect(cx - 17, y + 27, 34, 5);
+    ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(cx - 17.5, y + 4, 35, 1.6); ctx.fillRect(cx - 17, y + 27, 34, 1.6);
+    // tampa
+    ctx.fillStyle = '#b57e46'; ctx.beginPath(); ctx.ellipse(cx, y - 7, 15.5, 7, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#c99055'; ctx.beginPath(); ctx.ellipse(cx, y - 8, 11, 4.6, 0, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(70,42,18,.5)'; ctx.beginPath(); ctx.ellipse(cx, y - 7, 15.5, 7, 0, 0, 6.2832); ctx.stroke();
+  }
+  function btDrawPond(tm_) {
+    // laguinho no centro da arena (só visual, sem colisão)
+    const cx = BT_WW / 2, cy = BT_WH / 2;
+    ctx.fillStyle = '#5d3d20'; ctx.beginPath(); ctx.ellipse(cx, cy + 4, 104, 66, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#2e9fd8'; ctx.beginPath(); ctx.ellipse(cx, cy, 98, 61, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#4db9ea'; ctx.beginPath(); ctx.ellipse(cx - 12, cy - 8, 76, 44, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#8fd8f7'; ctx.beginPath(); ctx.ellipse(cx - 26, cy - 18, 42, 22, -0.25, 0, 6.2832); ctx.fill();
+    // ondinhas animadas
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const ph = (tm_ * 0.55 + i / 3) % 1, rx = 18 + ph * 62, ry = rx * 0.58;
+      ctx.globalAlpha = 0.75 * (1 - ph);
+      ctx.beginPath(); ctx.ellipse(cx, cy + 8, rx, ry, 0, 0.25, Math.PI - 0.25); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // pedrinhas na beira do lago
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * 6.2832 + 0.22, x = cx + Math.cos(a) * 102, y = cy + Math.sin(a) * 64;
+      ctx.fillStyle = i & 1 ? '#8d8578' : '#a49a88';
+      ctx.beginPath(); ctx.ellipse(x, y, 8 + (i % 3) * 2, 5.2, a, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.ellipse(x - 3, y - 2.4, 4.6, 2.2, a, 0, 6.2832); ctx.fill();
+    }
+  }
+  function btDrawWaterfall(b, tm_) {
+    // estrutura da cascata no centro, desenhada em pé (sem achatar)
+    const vs = b.vs, sx = (BT_WW / 2 - b.camX) * vs, sy = (BT_WH / 2 - b.camY) * vs * BT_TILT;
+    if (sx < -170 || sx > W + 170 || sy < -220 || sy > H + 140) return;
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(vs, vs);
+    // torre de pedras atrás da queda d'água
+    ctx.fillStyle = '#7c7264';
+    ctx.beginPath(); ctx.moveTo(-40, 16); ctx.lineTo(-34, -38); ctx.lineTo(-20, -78); ctx.lineTo(-4, -96); ctx.lineTo(16, -92); ctx.lineTo(30, -66); ctx.lineTo(38, -20); ctx.lineTo(42, 16); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#93897a';
+    ctx.beginPath(); ctx.moveTo(-40, 16); ctx.lineTo(-34, -38); ctx.lineTo(-20, -78); ctx.lineTo(-4, -96); ctx.lineTo(-2, 16); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.22)';
+    ctx.beginPath(); ctx.ellipse(-18, -62, 11, 20, 0.35, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,52,40,.4)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-33, -30); ctx.lineTo(-4, -22); ctx.lineTo(34, -34); ctx.moveTo(-24, -64); ctx.lineTo(4, -56); ctx.lineTo(28, -62); ctx.stroke();
+    // laguinho no topo da pedra
+    ctx.fillStyle = '#57c2ef'; ctx.beginPath(); ctx.ellipse(2, -93, 25, 8, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#a5e3fb'; ctx.beginPath(); ctx.ellipse(-4, -95, 14, 4.4, 0, 0, 6.2832); ctx.fill();
+    // queda d'água animada
+    const wg = ctx.createLinearGradient(0, -92, 0, 22);
+    wg.addColorStop(0, 'rgba(190,238,255,.95)'); wg.addColorStop(1, 'rgba(90,190,240,.85)');
+    ctx.fillStyle = wg;
+    ctx.beginPath(); ctx.moveTo(-15, -90); ctx.lineTo(17, -90); ctx.lineTo(21, 18); ctx.quadraticCurveTo(2, 27, -18, 18); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      const x = -10 + i * 7.5, off = (tm_ * 95 + i * 31) % 34;
+      for (let y = -88 + off; y < 12; y += 34) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 1.5, y + 17); ctx.stroke(); }
+    }
+    // espuma onde a água bate
+    const foam = 1 + Math.sin(tm_ * 6) * 0.07;
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.ellipse(1, 20, 30 * foam, 8.5, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(220,245,255,.85)';
+    ctx.beginPath(); ctx.ellipse(-16, 24, 15 * foam, 5.5, 0, 0, 6.2832); ctx.ellipse(19, 24, 16 * foam, 5.5, 0, 0, 6.2832); ctx.fill();
+    for (let i = 0; i < 6; i++) {
+      const ph = (tm_ * 1.6 + i / 6) % 1, x = -20 + i * 8, y = 16 - Math.sin(ph * Math.PI) * 15;
+      ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#e8f8ff';
+      ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  function btDrawCloudTile(x, y) {
+    ctx.fillStyle = 'rgba(160,200,235,.55)';
+    ctx.beginPath(); ctx.ellipse(x + 20, y + 30, 30, 15, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(x + 8, y + 24, 17, 12, 0, 0, 6.2832);
+    ctx.ellipse(x + 22, y + 15, 19, 15, 0, 0, 6.2832);
+    ctx.ellipse(x + 36, y + 24, 16, 12, 0, 0, 6.2832);
+    ctx.ellipse(x + 21, y + 28, 24, 11, 0, 0, 6.2832);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(190,220,245,.8)';
+    ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 15, 6, 0, 0, 6.2832); ctx.fill();
+  }
+  function btDrawBush(bush, top) {
+    const cols = top ? ['rgba(46,125,50,.82)', 'rgba(67,160,71,.85)', 'rgba(102,187,106,.8)'] : ['#2e7d32', '#388e3c', '#43a047'];
+    for (let i = 0; i < 9; i++) {
+      const a = i * 2.399, rr2 = (i % 3) / 2.4;
+      const x = bush.x + Math.cos(a) * bush.rx * 0.62 * rr2, y = bush.y + Math.sin(a) * bush.ry * 0.62 * rr2 - (top ? 7 : 0);
+      ctx.fillStyle = cols[i % 3];
+      ctx.beginPath(); ctx.ellipse(x, y, 30 - (i % 3) * 4, 19 - (i % 3) * 2.5, a, 0, 6.2832); ctx.fill();
+    }
+    ctx.fillStyle = top ? 'rgba(165,214,167,.75)' : '#66bb6a';
+    for (let i = 0; i < 6; i++) { const x = bush.x - bush.rx * 0.55 + i * bush.rx * 0.22, y = bush.y - 10 + (i % 2) * 13 - (top ? 7 : 0); ctx.beginPath(); ctx.ellipse(x, y, 9, 5.5, 0.4, 0, 6.2832); ctx.fill(); }
   }
   function btDraw() {
     const b = bt; if (!b) return;
     ctx.setTransform(K, 0, 0, K, 0, 0);
-    ctx.fillStyle = '#1d2433'; ctx.fillRect(0, 0, W, H);
+    const tm_ = performance.now() / 1000;
+    btDrawSky(b, tm_);
     const vs = b.vs, vw = W / vs, vh = H / (vs * BT_TILT);
     const c0 = Math.max(0, Math.floor(b.camX / BT_T)), c1 = Math.min(BT_C - 1, Math.floor((b.camX + vw) / BT_T)), r0 = Math.max(0, Math.floor(b.camY / BT_T)), r1 = Math.min(BT_R - 1, Math.floor((b.camY + vh) / BT_T));
-    // chão e paredes na câmera inclinada (de cima, meio lateral)
+    // ilha flutuante na câmera inclinada (de cima, meio lateral)
     ctx.save(); ctx.scale(vs, vs * BT_TILT); ctx.translate(-b.camX, -b.camY);
+    btDrawIslandUnder();
+    // chão de terra marrom (topo da ilha)
+    ctx.fillStyle = '#8a5a33'; ctx.fillRect(0, 0, BT_WW, BT_WH);
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
       const x = c * BT_T, y = r * BT_T;
-      if (btWall[r][c]) continue;
-      ctx.fillStyle = (c + r) & 1 ? '#5d6e50' : '#566749'; ctx.fillRect(x, y, BT_T, BT_T);
+      ctx.fillStyle = (c + r) & 1 ? '#96663a' : '#8a5a33'; ctx.fillRect(x, y, BT_T, BT_T);
       const h = (c * 73 + r * 151) % 11;
-      if (h < 3) { ctx.fillStyle = 'rgba(30,45,25,.28)'; ctx.beginPath(); ctx.ellipse(x + 10 + h * 6, y + 14 + h * 3, 5, 3.4, 0, 0, 6.2832); ctx.fill(); }
-      else if (h === 5) { ctx.fillStyle = 'rgba(220,225,210,.35)'; ctx.fillRect(x + 12, y + 22, 9, 2.6); ctx.fillRect(x + 22, y + 20, 2, 6); }
+      if (h < 3) { ctx.fillStyle = 'rgba(70,42,18,.35)'; ctx.beginPath(); ctx.ellipse(x + 10 + h * 6, y + 14 + h * 3, 5.5, 3.6, 0, 0, 6.2832); ctx.fill(); }
+      else if (h === 5) { ctx.fillStyle = 'rgba(226,190,145,.5)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 24, 4.4, 2.8, 0, 0, 6.2832); ctx.ellipse(x + 25, y + 19, 3, 2, 0, 0, 6.2832); ctx.fill(); }
+      else if (h === 8) { ctx.strokeStyle = 'rgba(96,150,62,.8)'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + 14, y + 28); ctx.lineTo(x + 11, y + 19); ctx.moveTo(x + 18, y + 28); ctx.lineTo(x + 18, y + 17); ctx.moveTo(x + 22, y + 28); ctx.lineTo(x + 26, y + 20); ctx.stroke(); }
     }
+    btDrawPond(tm_);
+    // barreiras: tijolo nas paredes, barril nas pontas/soltas (mesmos lugares e colisão de antes)
+    const btIsBarrel = (c, r) => {
+      if (r === 0 || c === 0 || r === BT_R - 1 || c === BT_C - 1) return false;
+      let n = 0;
+      if (btWall[r - 1][c]) n++; if (btWall[r + 1][c]) n++; if (btWall[r][c - 1]) n++; if (btWall[r][c + 1]) n++;
+      return n <= 1;
+    };
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
       if (!btWall[r][c]) continue;
-      const x = c * BT_T, y = r * BT_T, border = r === 0 || c === 0 || r === BT_R - 1 || c === BT_C - 1;
-      ctx.fillStyle = border ? '#333b4a' : '#4d5769'; ctx.fillRect(x, y + 14, BT_T, BT_T);
-      ctx.fillStyle = border ? '#505869' : '#9aa3b5'; ctx.fillRect(x, y - 14, BT_T, BT_T);
-      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x + 3, y - 11, BT_T - 6, 5);
-      ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(x + BT_T / 2 - 1, y - 14, 2, BT_T);
+      if (r === 0 || c === 0 || r === BT_R - 1 || c === BT_C - 1) { btDrawCloudTile(c * BT_T, r * BT_T); continue; }
+      if (btIsBarrel(c, r)) continue;
+      btDrawBrick(c * BT_T, r * BT_T, false);
+    }
+    for (const bush of BT_BUSHES) btDrawBush(bush, false);
+    // bolinhas vermelhas
+    for (const o of b.orbs) {
+      const pu = 1 + Math.sin(tm_ * 5 + o.x) * 0.12;
+      ctx.fillStyle = 'rgba(255,60,60,.35)'; ctx.beginPath(); ctx.arc(o.x, o.y, 17 * pu, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(o.x, o.y, 10 * pu, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#ffcdd2'; ctx.beginPath(); ctx.arc(o.x - 3.5, o.y - 3.5, 3.6, 0, 6.2832); ctx.fill();
+    }
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+      if (!btWall[r][c] || !btIsBarrel(c, r)) continue;
+      btDrawBarrel(c * BT_T, r * BT_T);
     }
     const pl_ = b.fs[0];
     // alcance da faca do jogador
@@ -2779,7 +3040,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, BT_KNIFE - 6, f.swingAng - 0.95, f.swingAng + 0.95); ctx.closePath(); ctx.fill();
       ctx.globalAlpha = 1;
     }
-    const tm_ = performance.now() / 1000;
     if (b.phase !== 'count' && b.t - 3.2 > BT_GAS0 - 8) {
       const z = btZone(b.t - 3.2), X0 = b.camX - 20, Y0 = b.camY - 20, X1 = b.camX + vw + 20, Y1 = b.camY + vh + 20;
       ctx.fillStyle = 'rgba(120,40,170,.38)';
@@ -2788,9 +3048,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       ctx.strokeStyle = 'rgba(210,120,255,.9)'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.strokeRect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0); ctx.setLineDash([]);
     }
     ctx.restore();
+    btDrawWaterfall(b, tm_);
     // personagens em pé, sem achatar
-    const order = b.fs.filter(f => f.alive).sort((p, q) => p.y - q.y);
+    const order = b.fs.filter(f => f.alive && !btHiddenFrom(f, pl_)).sort((p, q) => p.y - q.y);
     for (const f of order) btDrawFighter(f, tm_, (f.x - b.camX) * vs, (f.y - b.camY) * vs * BT_TILT, vs);
+    // folhagem das moitas por cima (quem tá dentro fica meio coberto)
+    ctx.save(); ctx.scale(vs, vs * BT_TILT); ctx.translate(-b.camX, -b.camY);
+    for (const bush of BT_BUSHES) btDrawBush(bush, true);
+    ctx.restore();
     for (const e of b.fx) {
       const ex = (e.x - b.camX) * vs, ey = (e.y - b.camY) * vs * BT_TILT - 34 * vs;
       if (e.k === 'pf') { ctx.globalAlpha = Math.max(0, 1 - e.t / 0.5); ctx.fillStyle = e.col; ctx.beginPath(); ctx.arc(ex, ey + 30 * vs, 3.4 * vs, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1; }
@@ -2798,7 +3063,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     }
     // HUD em DOM (só quando muda)
     const hp = Math.max(0, Math.round(pl_.hp));
-    if (b.shownHp !== hp) { b.shownHp = hp; $('bt-hpfill').style.width = hp + '%'; $('bt-hpnum').textContent = hp; }
+    if (b.shownHp !== hp || b.shownMaxHp !== pl_.maxHp) { b.shownHp = hp; b.shownMaxHp = pl_.maxHp; $('bt-hpfill').style.width = Math.max(0, Math.min(100, hp / pl_.maxHp * 100)) + '%'; $('bt-hpnum').textContent = hp + '/' + pl_.maxHp; }
     const wv = b.phase !== 'over' && b.t - 3.2 > BT_GAS0 - 1 && b.t - 3.2 < BT_GAS0 + 6; if (b.shownWarn !== wv) { b.shownWarn = wv; $('bt-warn').style.display = wv ? 'block' : 'none'; }
     if (b.shownAlive !== b.alive) { b.shownAlive = b.alive; $('bt-alive-n').textContent = b.alive; $('bt-alive-t').textContent = b.alive === 1 ? 'vivo' : 'vivos'; }
     const cn = b.phase === 'count' ? Math.ceil(b.count - 0.2) : b.phase === 'play' && b.t < 3.9 ? 0 : -1;
@@ -2816,7 +3081,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     mv.l = mv.r = mv.f = mv.u = mv.d = false;
     btHideUi();
     state = 'battle'; bt = btNew(); btUi.style.display = 'block';
-    $('bt-hpfill').style.width = '100%'; $('bt-hpnum').textContent = 100; $('bt-alive-n').textContent = 10;
+    $('bt-hpfill').style.width = '100%'; $('bt-hpnum').textContent = bt.fs[0].hp + '/' + bt.fs[0].maxHp; $('bt-alive-n').textContent = 10;
     btStep(0.0001);
   }
   function btPause() { if (state !== 'battle' || !bt || bt.phase === 'over' || bt.paused) return; bt.paused = true; btIn.fire = false; btIn.x = btIn.y = 0; btIn.aim = null; mv.l = mv.r = mv.f = mv.u = mv.d = false; $('bt-stick').style.display = 'none'; $('bt-pause').style.display = 'flex'; }
@@ -2831,66 +3096,78 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('mode-classic').addEventListener('click', () => { modesEl.style.display = 'none'; startGame(); });
   // lobby de batalha / equipe por código
   const battleLobbyEl = $('battle-lobby');
-  let teamCode = '', teamRole = '', blPoll = null, teamOther = null, teamJoinedAt = 0, lastMatchSeen = 0;
+  let teamCode = '', teamRole = '', blPoll = null, teamMembers = [], teamJoinedAt = 0, lastMatchSeen = 0;
   const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', updatedAt: Date.now() });
   const blSkinColor = id => (SKINS.find(s => s.id === id) || SKINS[0]).c;
-  function blRender(other) {
-    if (other && other.code && other.code !== onlineProfile.code) teamOther = other;
-    $('bl-char-me').innerHTML = humanPv(skinOf().c);
-    $('bl-name-me').textContent = blMe().name + ' (você)';
-    $('bl-owner-me').style.display = teamRole === 'host' ? 'block' : 'none';
-    $('bl-owner-other').style.display = teamRole === 'guest' ? 'block' : 'none';
+  const BL_CLOUD_SVG = '<svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg>';
+  function blSlotHtml(member, isOwner) {
+    if (!member) return '<div class="bl-slot empty"><div class="bl-char">' + humanPv('#9aa7b5') + '</div>' + BL_CLOUD_SVG + '<div class="bl-name">Esperando…</div></div>';
+    const nm = cleanText(member.name || 'Jogador', 16) || 'Jogador';
+    const mine = member.code === onlineProfile.code;
+    return '<div class="bl-slot' + (isOwner ? ' owner' : '') + '">' + (isOwner ? '<div class="bl-owner">👑 Dono da equipe</div>' : '') +
+      '<div class="bl-char">' + humanPv(blSkinColor(member.skin)) + '</div>' + BL_CLOUD_SVG +
+      '<div class="bl-name">' + nm.replace(/</g, '&lt;') + (mine ? ' (você)' : '') + '</div></div>';
+  }
+  function blRender() {
+    const box = $('bl-clouds');
+    if (!teamCode) {
+      box.className = 'bl-clouds';
+      box.innerHTML = blSlotHtml(blMe(), false);
+    } else {
+      box.className = 'bl-clouds team';
+      let html = '';
+      for (let i = 0; i < 10; i++) html += blSlotHtml(teamMembers[i] || null, i === 0);
+      box.innerHTML = html;
+    }
     const playBtn = $('bl-play');
     if (teamRole === 'guest') { playBtn.disabled = true; playBtn.textContent = 'Esperando o dono começar…'; }
     else { playBtn.disabled = false; playBtn.textContent = 'Jogar'; }
-    const slot = $('bl-slot-other');
-    if (other && other.code && other.code !== onlineProfile.code) {
-      slot.classList.remove('empty');
-      $('bl-char-other').innerHTML = humanPv(blSkinColor(other.skin));
-      $('bl-name-other').textContent = cleanText(other.name || 'Jogador', 16) || 'Jogador';
-    } else {
-      slot.classList.add('empty');
-      $('bl-char-other').innerHTML = humanPv('#9aa7b5');
-      $('bl-name-other').textContent = 'Esperando jogador…';
-    }
   }
   function blStatus(msg) { $('bl-status').textContent = msg || ''; }
   function blShowCode() {
     $('bl-code').style.display = teamCode ? 'block' : 'none';
     $('bl-code-text').textContent = teamCode;
   }
+  function blMembersOf(team) {
+    const list = [];
+    if (team && team.host) list.push(team.host);
+    const guests = (team && team.guests) ? Object.values(team.guests) : (team && team.guest ? [team.guest] : []);
+    guests.filter(g => g && g.code).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)).forEach(g => list.push(g));
+    return list.slice(0, 10);
+  }
   async function blRefresh() {
     if (!teamCode) return;
     try {
       const team = await fbReq('teams/' + teamCode, 'GET');
       if (!team) { blStatus('Essa equipe não existe mais.'); return; }
-      const other = teamRole === 'host' ? team.guest : team.host;
-      blRender(other);
+      teamMembers = blMembersOf(team);
+      blRender();
       if (teamRole === 'guest' && team.match && team.match.status === 'playing' && team.match.matchId && team.match.matchId !== lastMatchSeen && team.match.startedAt > teamJoinedAt - 5000) {
         lastMatchSeen = team.match.matchId;
+        if (Array.isArray(team.match.roster) && team.match.roster.length) teamMembers = team.match.roster;
         blStatus('O dono começou a partida! Entrando…');
         startBattleMp(team.match.matchId);
         return;
       }
-      if (other && other.code && other.code !== onlineProfile.code) blStatus(teamRole === 'guest' ? 'Esperando o dono da equipe começar a partida…' : (cleanText(other.name || 'Jogador', 16) || 'Jogador') + ' entrou na equipe! ✅');
+      blStatus(teamRole === 'guest' ? 'Esperando o dono da equipe começar… (' + teamMembers.length + '/10)' : 'Equipe: ' + teamMembers.length + '/10 jogadores. Aperta Jogar quando quiser!');
     } catch (e) { blStatus('Sem conexão pra atualizar a equipe…'); }
   }
   function blStartPoll() { if (blPoll) clearInterval(blPoll); blPoll = setInterval(blRefresh, 2000); blRefresh(); }
   function openBattleLobby() {
     modesEl.style.display = 'none';
     battleLobbyEl.style.display = 'flex';
-    blRender(teamOther); blShowCode();
-    if (teamCode) blStartPoll(); else blStatus('Cria uma equipe ou entra com um código.');
+    blRender(); blShowCode();
+    if (teamCode) blStartPoll(); else blStatus('Cria uma equipe ou entra com um código — ou aperta Jogar pra ir sozinho.');
     sfx('orb');
   }
   async function blCreateTeam() {
     blStatus('Criando equipe…');
     try {
-      teamCode = genPlayerCode(); teamRole = 'host'; teamOther = null; teamJoinedAt = Date.now();
-      await fbReq('teams/' + teamCode, 'PUT', { code: teamCode, createdAt: Date.now(), status: 'lobby', host: blMe(), guest: null });
-      blShowCode(); blRender(null); blStatus('Equipe criada! Passa o código pro outro jogador.');
+      teamCode = genPlayerCode(); teamRole = 'host'; teamJoinedAt = Date.now(); teamMembers = [blMe()];
+      await fbReq('teams/' + teamCode, 'PUT', { code: teamCode, createdAt: Date.now(), status: 'lobby', host: blMe(), guests: null });
+      blShowCode(); blRender(); blStatus('Equipe criada! Passa o código pros amigos (até 10).');
       blStartPoll(); sfx('gem');
-    } catch (e) { teamCode = ''; teamRole = ''; blShowCode(); blStatus('Não consegui criar a equipe. Confere a internet e tenta de novo.'); }
+    } catch (e) { teamCode = ''; teamRole = ''; teamMembers = []; blShowCode(); blRender(); blStatus('Não consegui criar a equipe. Confere a internet e tenta de novo.'); }
   }
   async function blJoinTeam() {
     let code = String($('bl-join-input').value || '').trim().toUpperCase().replace(/\s+/g, '');
@@ -2901,10 +3178,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const team = await fbReq('teams/' + code, 'GET');
       if (!team || !team.host) { blStatus('Não achei essa equipe. Confere o código.'); return; }
       if (team.host.code === onlineProfile.code) { blStatus('Esse código é da tua própria equipe!'); return; }
-      if (team.guest && team.guest.code && team.guest.code !== onlineProfile.code) { blStatus('Essa equipe já tá cheia.'); return; }
-      await fbReq('teams/' + code + '/guest', 'PUT', blMe());
-      teamCode = code; teamRole = 'guest'; teamOther = team.host; teamJoinedAt = Date.now(); lastMatchSeen = team.match && team.match.matchId ? team.match.matchId : 0;
-      blShowCode(); blRender(team.host); blStatus('Tu entrou na equipe! ✅');
+      const members = blMembersOf(team);
+      if (members.length >= 10 && !members.some(m => m.code === onlineProfile.code)) { blStatus('Essa equipe já tá cheia (10/10).'); return; }
+      const me = blMe(); me.joinedAt = Date.now();
+      await fbReq('teams/' + code + '/guests/' + encodeURIComponent(onlineProfile.code), 'PUT', me);
+      teamCode = code; teamRole = 'guest'; teamJoinedAt = Date.now();
+      teamMembers = members.some(m => m.code === onlineProfile.code) ? members : members.concat([me]);
+      lastMatchSeen = team.match && team.match.matchId ? team.match.matchId : 0;
+      blShowCode(); blRender(); blStatus('Tu entrou na equipe! ✅');
       $('bl-join-box').style.display = 'none';
       blStartPoll(); sfx('gem');
     } catch (e) { blStatus('Não consegui entrar. Confere a internet e o código.'); }
@@ -2917,18 +3198,17 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('bl-join-input').addEventListener('keydown', e => { if (e.key === 'Enter') blJoinTeam(); });
   function startBattleMp(matchId) {
     mp.active = true; mp.role = teamRole; mp.code = teamCode; mp.matchId = matchId || Date.now();
-    mp.otherName = teamOther ? (cleanText(teamOther.name || 'Jogador', 16) || 'Jogador') : 'Jogador';
-    mp.otherSkin = teamOther && teamOther.skin ? teamOther.skin : 'red';
-    mp.atkSeq = 0; mp.seenAtk = 0; mp.input = null; mp.sendT = 0; mp.pollT = 0;
+    mp.roster = teamMembers.slice(0, 10); mp.myCode = onlineProfile.code;
+    mp.atkSeq = 0; mp.inputs = {}; mp.sendT = 0; mp.pollT = 0;
     startBattle();
   }
   async function blPlay() {
     if (teamRole === 'guest') { blStatus('Só o dono da equipe pode começar a partida.'); return; }
-    if (teamCode && teamRole === 'host' && teamOther) {
+    if (teamCode && teamRole === 'host' && teamMembers.length > 1) {
       const matchId = Date.now();
       blStatus('Começando a partida pra equipe…');
       try {
-        await fbReq('teams/' + teamCode + '/match', 'PUT', { status: 'playing', matchId, startedAt: matchId, state: null, input: null });
+        await fbReq('teams/' + teamCode + '/match', 'PUT', { status: 'playing', matchId, startedAt: matchId, roster: teamMembers.slice(0, 10), state: null, inputs: null });
       } catch (e) { blStatus('Não consegui começar. Confere a internet e tenta de novo.'); return; }
       lastMatchSeen = matchId;
       startBattleMp(matchId);
