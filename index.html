@@ -1632,6 +1632,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     } catch (e) {}
   }
   function renderShop() {
+    ensureOwnerVip();
     $('shop-bal').textContent = totalGems;
     $('tab-skins').classList.toggle('on', shopTab === 'skins'); $('tab-weapons').classList.toggle('on', shopTab === 'weapons'); $('tab-compras').classList.toggle('on', shopTab === 'compras');
     if (shopTab === 'weapons') { shopList.innerHTML = WEAPONS.filter(w => !w.exclusive).map(shopWeaponRow).join(''); return; }
@@ -1645,6 +1646,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     }).join('');
   }
   function renderChars() {
+    ensureOwnerVip();
     charsList.innerHTML = SKINS.filter(s => owned.includes(s.id) || s.vip).map(s => {
       if (!owned.includes(s.id)) return rowHtml(s, '<span class="lock">🔒 VIP</span><div class="price">R$ 10</div>');
       return rowHtml(s, equipped === s.id ? '<span class="own">✓ Equipado</span>' : '<button class="btn mini" type="button" data-id="' + s.id + '">Equipar</button>');
@@ -1675,6 +1677,22 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   try { const v = JSON.parse(localStorage.getItem('skyparkour-vip') || 'null'); if (v) vip = { name: !!v.name, gold: !!v.gold, daily: String(v.daily || '') }; } catch (e) {}
   if (vip.gold && !owned.includes('gold')) owned.push('gold');
   function saveVip() { try { localStorage.setItem('skyparkour-vip', JSON.stringify(vip)); } catch (e) {} }
+  // Dono do jogo: itens VIP de graça na conta dele (identificação só pelo código de perfil, proteção fraca).
+  const OWNER_CODE = 'SKY-U76M';
+  function isOwner() { try { return !!(onlineProfile && onlineProfile.code === OWNER_CODE); } catch (e) { return false; } }
+  let ownerVipSynced = false;
+  function ensureOwnerVip() {
+    if (!isOwner()) return;
+    let changed = false;
+    if (!vip.name) { vip.name = true; changed = true; }
+    if (!vip.gold) { vip.gold = true; changed = true; }
+    if (!owned.includes('gold')) { owned.push('gold'); changed = true; }
+    if (changed) { saveVip(); saveSkins(); }
+    if (!ownerVipSynced) { // sincroniza vipName/vipGold no perfil pros outros verem
+      ownerVipSynced = true;
+      if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
+    }
+  }
   const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const VIP_ITEMS = [
     { id: 'name', icon: '⭐', title: 'Nome exclusivo', desc: 'Selo ⭐ e nome dourado no ranking, no lobby, na arena e no clã', price: 'R$ 5' },
@@ -1687,6 +1705,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     setTimeout(() => t.classList.remove('pop'), 1700);
   }
   function renderCompras() {
+    ensureOwnerVip();
+    const owner = isOwner();
     const got = vip.daily === todayStr();
     let html = '<div class="srow"><div class="gift-ico">🎁</div><div class="si"><b>Presente diário</b><span class="dm">50 diamantes grátis, todo dia!</span></div><div class="sr">' +
       (got ? '<span class="own">✓ Coletado</span><span class="lock">Volta amanhã!</span>'
@@ -1694,19 +1714,22 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       '</div></div>';
     html += VIP_ITEMS.map(it => {
       const has = (it.id === 'name' && vip.name) || (it.id === 'gold' && vip.gold);
-      const right = has ? '<span class="own">✓ Adquirido</span>'
+      const right = (owner && it.id === 'gems') ? '<button class="btn mini" type="button" data-owner-gems="1">👑 Pegar 1.000 diamantes (dono)</button>'
+        : has ? '<span class="own">✓ Adquirido' + (owner ? ' (dono)' : '') + '</span>'
         : (myPendingOrders[it.id] ? '<span class="lock">⏳ Pedido enviado</span><span class="lock">aguardando liberação</span>'
         : '<div class="price">' + it.price + '</div><button class="btn mini" type="button" data-vip="' + it.id + '">Comprar</button>');
       const ico = it.id === 'gold' ? pvHtml(SKINS.find(x => x.id === 'gold')) : '<div class="gift-ico">' + it.icon + '</div>';
       return '<div class="srow">' + ico + '<div class="si"><b>' + it.title + '</b><span class="rar r-gold">VIP ⭐</span><span class="dm">' + it.desc + '</span></div><div class="sr">' + right + '</div></div>';
     }).join('');
-    html += '<div class="hint">Pra comprar, aperta Comprar e envia o pedido aqui mesmo no jogo, sem precisar de clã. O pagamento é no Pix combinado com o dono; depois que ele confirmar, o item libera sozinho aqui.</div>';
-    if (onlineProfile.code === OWNER_CODE) html += '<div id="orders-panel"><div class="hint">📥 Pedidos: carregando...</div></div>';
+    html += owner
+      ? '<div class="hint">👑 Tu é o dono: nome VIP e Dourado já são teus de graça, e diamantes tu pega no botão acima quantas vezes quiser.</div>'
+      : '<div class="hint">Pra comprar, aperta Comprar e envia o pedido aqui mesmo no jogo, sem precisar de clã. O pagamento é no Pix combinado com o dono; depois que ele confirmar, o item libera sozinho aqui.</div>';
+    if (owner) html += '<div id="orders-panel"><div class="hint">📥 Pedidos: carregando...</div></div>';
     shopList.innerHTML = html;
     checkDailyFromCloud();
     checkGrants();
     refreshMyPending();
-    if (onlineProfile.code === OWNER_CODE) loadOrdersPanel();
+    if (owner) loadOrdersPanel();
   }
   let dailyCloudChecked = '';
   async function checkDailyFromCloud() {
@@ -1791,7 +1814,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // ---------- Pedidos de compra (sem clã, sem expor telefone) ----------
   // Comprador envia pedido -> dono vê no painel e libera -> concessão cai no perfil do comprador.
   // Identificação do dono é só pelo código de perfil no aparelho (proteção fraca, igual aos códigos VIP).
-  const OWNER_CODE = 'SKY-U76M';
   let myPendingOrders = {};
   let ordersCache = {};
   const escHtml = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1953,6 +1975,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (okB) { decideOrder(okB.dataset.orderOk, true); return; }
     const noB = e.target.closest('button[data-order-no]');
     if (noB) { decideOrder(noB.dataset.orderNo, false); return; }
+    if (e.target.closest('button[data-owner-gems]')) {
+      if (!isOwner()) return;
+      totalGems += 1000; saveSkins();
+      menuGems.textContent = 'Diamantes: ' + totalGems;
+      sfx('gem'); shopToast('+1.000 💎');
+      renderShop();
+      return;
+    }
     if (e.target.closest('button[data-gift]')) { claimDailyGift(); return; }
     const vb = e.target.closest('button[data-vip]');
     if (vb) { openVipModal(vb.dataset.vip); return; }
@@ -2120,6 +2150,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     onlineProfile = { code: genPlayerCode(), name: 'Jogador', clanId: '' };
     try { localStorage.setItem('skyparkour-online-profile', JSON.stringify(onlineProfile)); } catch (e) {}
   }
+  ensureOwnerVip(); // dono já entra com VIP liberado e sincronizado
   try {
     const fl = JSON.parse(localStorage.getItem('skyparkour-friends') || '[]');
     if (Array.isArray(fl)) friendsList = fl.map(x => cleanText(x, 12).toUpperCase()).filter(Boolean);
