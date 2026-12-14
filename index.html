@@ -124,8 +124,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #vip-modal .pcard{max-width:330px;}
 #vip-modal p{font-size:15px;font-weight:700;color:#40536b;line-height:1.45;}
 #vip-code-inp{width:100%;box-sizing:border-box;border:2px solid #cbd9eb;border-radius:12px;padding:11px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;text-align:center;color:#12315a;outline:none;}
-#vip-modal .vip-pix-hint{font-size:13px;margin:10px 0 6px;}
-#vip-pix-inp{width:100%;box-sizing:border-box;border:2px solid #cbd9eb;border-radius:12px;padding:11px;font:inherit;font-size:16px;font-weight:800;text-align:center;color:#12315a;outline:none;margin-bottom:10px;}
 #vip-status{min-height:20px;margin-top:8px;font-size:14px;font-weight:800;color:#2f7be0;}
 #shop-toast{position:absolute;left:50%;top:18%;transform:translate(-50%,0);z-index:9;display:none;padding:10px 20px;border-radius:99px;background:linear-gradient(180deg,#ffd54a,#f5a623);color:#5a3a00;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;}
 #shop-toast.pop{display:block;animation:toast-pop 1.6s ease forwards;}
@@ -432,9 +430,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   <div id="vip-modal">
     <div class="pcard">
       <h2 id="vip-title">Item VIP</h2>
-      <p>Aperta <b>Enviar pedido</b> que o dono do jogo recebe aqui mesmo, sem precisar de clã. Aí tu paga no Pix combinado com ele e aguarda a liberação. Se tu já tiver um código, digita ele aqui embaixo.</p>
-      <p class="vip-pix-hint"><b>Nome que vai aparecer no Pix</b> (opcional). Se quem vai pagar é outra pessoa, escreve o nome dela aqui pra o dono reconhecer o Pix.</p>
-      <input id="vip-pix-inp" type="text" maxlength="60" placeholder="Ex.: nome do pai ou da mãe" autocomplete="off">
+      <p>Envia o pedido e espera o dono aceitar. Quando ele aceitar, o item cai na tua conta sozinho.</p>
       <input id="vip-code-inp" type="text" maxlength="12" placeholder="Teu código aqui" autocomplete="off">
       <div id="vip-status"></div>
       <button id="vip-order" class="btn" type="button">Enviar pedido</button>
@@ -1691,14 +1687,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const price = '<div class="price"><span class="gem-ico"></span>' + s.price + '</div>';
       if (s.id === 'red') return rowHtml(s, '<div class="price" style="opacity:.45"><span class="gem-ico"></span>' + s.price + '</div><span class="own">Já desbloqueado</span>');
       if (owned.includes(s.id)) return rowHtml(s, '<span class="own">Adquirido</span>');
-      if (s.vip) return rowHtml(s, '<span class="lock">🔒 VIP</span><div class="price">R$ 10</div><button class="btn mini" type="button" data-goto-compras="1">Comprar</button>');
+      if (s.vip) return rowHtml(s, '<span class="lock">🔒 VIP</span><button class="btn mini" type="button" data-goto-compras="1">Pedir</button>');
       return rowHtml(s, price + '<button class="btn mini" type="button" data-id="' + s.id + '"' + (totalGems < s.price ? ' disabled' : '') + '>Comprar</button>');
     }).join('');
   }
   function renderChars() {
     ensureOwnerVip();
     charsList.innerHTML = SKINS.filter(s => owned.includes(s.id) || s.vip).map(s => {
-      if (!owned.includes(s.id)) return rowHtml(s, '<span class="lock">🔒 VIP</span><div class="price">R$ 10</div>');
+      if (!owned.includes(s.id)) return rowHtml(s, '<span class="lock">🔒 VIP</span><span class="lock">Pede na aba Compras</span>');
       return rowHtml(s, equipped === s.id ? '<span class="own">✓ Equipado</span>' : '<button class="btn mini" type="button" data-id="' + s.id + '">Equipar</button>');
     }).join('');
   }
@@ -1745,9 +1741,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
   const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const VIP_ITEMS = [
-    { id: 'name', icon: '⭐', title: 'Nome exclusivo', desc: 'Selo ⭐ e nome dourado no ranking, no lobby, na arena e no clã', price: 'R$ 5' },
-    { id: 'gold', icon: '✨', title: 'Personagem Dourado VIP', desc: 'Brilhante, habilidade Pulo Triplo e 100 de vida na batalha', price: 'R$ 10' },
-    { id: 'gems', icon: '💎', title: '1.000 diamantes', desc: 'Cai na hora na tua conta pra gastar na lojinha', price: 'R$ 10' }
+    { id: 'name', icon: '⭐', title: 'Nome exclusivo', desc: 'Selo ⭐ e nome dourado no ranking, no lobby, na arena e no clã' },
+    { id: 'gold', icon: '✨', title: 'Personagem Dourado VIP', desc: 'Brilhante, habilidade Pulo Triplo e 100 de vida na batalha' },
+    { id: 'gems', icon: '💎', title: '1.000 diamantes', desc: 'Pra gastar na lojinha, quando o dono aceitar teu pedido' }
   ];
   function shopToast(txt) {
     const t = $('shop-toast'); t.textContent = txt;
@@ -1766,14 +1762,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const has = (it.id === 'name' && vip.name) || (it.id === 'gold' && vip.gold);
       const right = (owner && it.id === 'gems') ? '<button class="btn mini" type="button" data-owner-gems="1">👑 Pegar 1.000 diamantes (dono)</button>'
         : has ? '<span class="own">✓ Adquirido' + (owner ? ' (dono)' : '') + '</span>'
-        : (myPendingOrders[it.id] ? '<span class="lock">⏳ Pedido enviado</span><span class="lock">aguardando liberação</span>'
-        : '<div class="price">' + it.price + '</div><button class="btn mini" type="button" data-vip="' + it.id + '">Comprar</button>');
+        : (myPendingOrders[it.id] ? '<span class="lock">⏳ Pedido enviado</span><span class="lock">esperando o dono aceitar</span>'
+        : '<span class="lock" style="max-width:140px;text-align:right">Grátis com aprovação do dono</span><button class="btn mini" type="button" data-vip="' + it.id + '">Pedir pro dono</button>');
       const ico = it.id === 'gold' ? pvHtml(SKINS.find(x => x.id === 'gold')) : '<div class="gift-ico">' + it.icon + '</div>';
       return '<div class="srow">' + ico + '<div class="si"><b>' + it.title + '</b><span class="rar r-gold">VIP ⭐</span><span class="dm">' + it.desc + '</span></div><div class="sr">' + right + '</div></div>';
     }).join('');
     html += owner
       ? '<div class="hint">👑 Tu é o dono: nome VIP e Dourado já são teus de graça, e diamantes tu pega no botão acima quantas vezes quiser.</div>'
-      : '<div class="hint">Pra comprar, aperta Comprar e envia o pedido aqui mesmo no jogo, sem precisar de clã. O pagamento é no Pix combinado com o dono; depois que ele confirmar, o item libera sozinho aqui.</div>';
+      : '<div class="hint">É só apertar Pedir pro dono e enviar o pedido aqui mesmo no jogo. Quando o dono aceitar, o item cai na tua conta sozinho.</div>';
     if (owner) html += '<div id="orders-panel"><div class="hint">📥 Pedidos: carregando...</div></div>';
     shopList.innerHTML = html;
     checkDailyFromCloud();
@@ -1799,7 +1795,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
   async function claimDailyGift() {
     if (vip.daily === todayStr()) { renderCompras(); return; }
-    try { // confere na nuvem antes de pagar (mesmo perfil em outro navegador)
+    try { // confere na nuvem antes de entregar (mesmo perfil em outro navegador)
       const prof = await fbReq('players/' + onlineProfile.code, 'GET');
       if (prof && prof.dailyGift === todayStr()) { vip.daily = todayStr(); saveVip(); renderCompras(); shopToast('Já coletado hoje!'); return; }
     } catch (e) {}
@@ -1829,9 +1825,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function openVipModal(itemId) {
     vipModalItem = itemId;
     const it = VIP_ITEMS.find(x => x.id === itemId);
-    $('vip-title').textContent = it.title + ' — ' + it.price;
+    $('vip-title').textContent = it.title;
     $('vip-code-inp').value = '';
-    $('vip-pix-inp').value = '';
     $('vip-status').textContent = '';
     $('vip-modal').style.display = 'flex';
   }
@@ -1861,8 +1856,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
   }
 
-  // ---------- Pedidos de compra (sem clã, sem expor telefone) ----------
-  // Comprador envia pedido -> dono vê no painel e libera -> concessão cai no perfil do comprador.
+  // ---------- Pedidos de itens (sem clã, sem expor telefone) ----------
+  // Jogador envia pedido -> dono vê no painel e aceita -> concessão cai no perfil do jogador.
   // Identificação do dono é só pelo código de perfil no aparelho (proteção fraca, igual aos códigos VIP).
   let myPendingOrders = {};
   let ordersCache = {};
@@ -1902,18 +1897,15 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         return;
       }
       const id = onlineProfile.code.replace(/[^A-Z0-9]/gi, '') + '-' + it.id + '-' + Date.now().toString(36);
-      const pixName = String(($('vip-pix-inp') || {}).value || '').trim().slice(0, 60);
       await fbReq('orders/' + id, 'PUT', {
         buyerCode: onlineProfile.code,
         buyerName: onlineProfile.name || 'Jogador',
-        pixName: pixName,
         item: it.id,
-        price: it.price,
         ts: Date.now(),
         status: 'pendente'
       });
       myPendingOrders[it.id] = true;
-      st.textContent = '✅ Pedido enviado! Paga no Pix combinado com o dono e aguarda: quando ele confirmar, o item libera sozinho aqui no jogo. Se puder, escreve teu nome do jogo na descrição do Pix.';
+      st.textContent = '✅ Pedido enviado! Agora é só esperar o dono aceitar: quando ele aceitar, o item cai na tua conta sozinho.';
       st.style.color = '#1b7a3d';
       sfx('gem');
       renderShop();
@@ -1934,14 +1926,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         .filter(o => o.status === 'pendente')
         .sort((a, b) => (a.ts || 0) - (b.ts || 0));
       let html = '<div class="hint" style="font-weight:bold">📥 Pedidos aguardando (' + pend.length + ')</div>';
-      html += '<div class="hint">⚠️ Só libera depois de conferir o Pix: valor certo e nome batendo com o pedido.</div>';
-      if (!pend.length) html += '<div class="hint">Nenhum pedido por enquanto. Quando alguém quiser comprar, aparece aqui.</div>';
+      if (!pend.length) html += '<div class="hint">Nenhum pedido por enquanto. Quando alguém pedir um item, aparece aqui.</div>';
       html += pend.map(o => {
         const when = o.ts ? new Date(o.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
         return '<div class="srow"><div class="gift-ico">🛒</div><div class="si"><b>' + escHtml(o.buyerName || 'Jogador') + '</b>' +
-          '<span class="dm">' + escHtml(itemTitle(o.item)) + ' — ' + escHtml(o.price || '') + (when ? ' • ' + when : '') + '</span>' +
-          '<span class="dm">Pix em nome de: ' + escHtml(o.pixName || 'não informado') + '</span></div>' +
-          '<div class="sr"><button class="btn mini" type="button" data-order-ok="' + escHtml(o.id) + '">Liberar</button>' +
+          '<span class="dm">' + escHtml(itemTitle(o.item)) + (when ? ' • ' + when : '') + '</span></div>' +
+          '<div class="sr"><button class="btn mini" type="button" data-order-ok="' + escHtml(o.id) + '">Aceitar</button>' +
           '<button class="btn mini alt" type="button" data-order-no="' + escHtml(o.id) + '">Recusar</button></div></div>';
       }).join('');
       panel.innerHTML = html;
