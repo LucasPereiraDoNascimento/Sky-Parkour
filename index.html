@@ -308,7 +308,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .on-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
 .on-hdr h2{margin:0;font-size:22px;font-weight:800;}
 .on-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4ff;color:#0066cc;white-space:nowrap;}
-.on-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px;}
+.on-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px;}
 .on-tab{border:0;border-radius:12px;padding:8px 4px;font:inherit;font-size:12px;font-weight:800;background:#e6eef8;color:#1b3b66;cursor:pointer;touch-action:manipulation;}
 .on-tab.on{background:#0077ff;color:#fff;box-shadow:0 3px 0 #004ea8;}
 .on-body{flex:1;overflow-y:auto;touch-action:pan-y;text-align:left;padding-right:2px;}
@@ -345,6 +345,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .on-status{font-size:12px;font-weight:700;color:#2f7be0;min-height:16px;margin-top:6px;text-align:center;}
 .on-close{margin-top:10px;font-size:18px;padding:10px 32px;width:100%;box-sizing:border-box;}
 
+#ai-news{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(4,24,60,.55);padding:16px;box-sizing:border-box;}
+.ai-news-item{background:#eef6ff;border:2px solid #cfe4ff;border-radius:14px;padding:9px 12px;margin:0 0 8px;font-weight:800;color:#173a63;font-size:14px;text-align:left;}
 </style>
 </head>
 <body>
@@ -494,12 +496,15 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         <button id="otab-rank" class="on-tab" type="button">Ranking</button>
         <button id="otab-amigos" class="on-tab" type="button">Amigos</button>
         <button id="otab-cla" class="on-tab" type="button">Clã</button>
+        <button id="otab-ias" class="on-tab" type="button">🤖 IAs</button>
       </div>
       <div id="on-body" class="on-body"></div>
       <div id="on-status" class="on-status"></div>
       <button id="close-online" class="btn on-close" type="button">Fechar</button>
     </div>
   </div>
+
+  <div id="ai-news"><div class="pcard"><h2>🤖 Enquanto tu tava fora</h2><div id="ai-news-list"></div><button id="ai-news-close" class="btn" type="button">Beleza!</button></div></div>
 
   <div id="pause">
     <div class="pcard">
@@ -2244,7 +2249,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const body = $('on-body');
     if (!body) return;
     setOnStatus('');
-    ['perfil', 'rank', 'amigos', 'cla'].forEach(t => {
+    ['perfil', 'rank', 'amigos', 'cla', 'ias'].forEach(t => {
       const btn = $('otab-' + t);
       if (btn) btn.classList.toggle('on', activeOnTab === t);
     });
@@ -2252,6 +2257,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     else if (activeOnTab === 'rank') renderRankingTab(body);
     else if (activeOnTab === 'amigos') renderAmigosTab(body);
     else if (activeOnTab === 'cla') renderClaTab(body);
+    else if (activeOnTab === 'ias') renderIasTab(body);
   }
 
   function renderPerfilTab(body) {
@@ -2309,6 +2315,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       await syncMyProfileToCloud();
       const data = await fbReq('players', 'GET');
       const all = (data && typeof data === 'object' ? Object.values(data) : []).filter(p => p && p.code);
+      try { // IAs com vida própria entram no mesmo ranking, com selo 🤖
+        const aiData = await fbReq('aiPlayers', 'GET');
+        if (aiData && typeof aiData === 'object') Object.values(aiData).forEach(p => { if (p && p.code) all.push(p); });
+      } catch (e) {}
       all.sort((a, b) => (Number(b.best) || 0) - (Number(a.best) || 0));
       if (!all.length) {
         body.innerHTML = '<div class="on-msg-empty">Nenhum recorde enviado ainda. Jogue uma partida para estrear o ranking!</div>';
@@ -2328,8 +2338,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
           '<div class="on-rank-pos' + rc + '">' + medal + '</div>' +
           '<span class="rk-dot" style="background:' + sk.color + '" title="' + sk.label + '"></span>' +
           '<div class="on-p-info">' +
-            '<div class="on-p-name' + (p.vipName ? ' vip-name' : '') + '">' + (p.vipName ? '⭐ ' : '') + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
-            '<div class="on-p-sub">Nível ' + (Number(p.level) || 0) + ' • ' + cleanText(p.code || '', 10) + '</div>' +
+            '<div class="on-p-name' + (p.vipName ? ' vip-name' : '') + '">' + (p.isAI ? '🤖 ' : p.vipName ? '⭐ ' : '') + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
+            '<div class="on-p-sub">Nível ' + (Number(p.level) || 0) + ' • ' + (p.isAI ? 'IA jogando sozinha' : cleanText(p.code || '', 10)) + '</div>' +
           '</div>' +
           '<div class="on-p-pts">' + fmt(p.best) + '<span style="font-size:10px;font-weight:800;color:#5b7394"> pts</span></div>' +
         '</div>';
@@ -2625,10 +2635,209 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('otab-rank').addEventListener('click', () => { activeOnTab = 'rank'; renderOnlineTab(); });
   $('otab-amigos').addEventListener('click', () => { activeOnTab = 'amigos'; renderOnlineTab(); });
   $('otab-cla').addEventListener('click', () => { activeOnTab = 'cla'; renderOnlineTab(); });
+  $('otab-ias').addEventListener('click', () => { activeOnTab = 'ias'; renderOnlineTab(); });
 
   // Evita que toques dentro do modal online disparem pulo no canvas
   onlineModal.addEventListener('pointerdown', e => e.stopPropagation());
   onlineModal.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+
+
+  // =====================================================================
+  // ---------- IAs COM VIDA PRÓPRIA (simulação com catch-up) ----------
+  // 4 IAs jogam "sozinhas": recorde no clássico, diamantes, lojinha,
+  // presente diário e ranking (só modo clássico e resto do jogo, sem batalha). Ao abrir o jogo, o
+  // tempo que passou desde a última simulação é calculado e aplicado
+  // de uma vez (teto de 3 dias), salvo no Firebase pra todos verem igual.
+  // =====================================================================
+  const AI_DEFS = [
+    { id: 'claude',   name: 'Claude',   skin: 'green', col: '#ff9a5c', style: 'cauteloso',   skill: 0.8,  pace: 0.8, start: 110 },
+    { id: 'chatgpt',  name: 'ChatGPT',  skin: 'green', col: '#2fd4a7', style: 'equilibrado', skill: 0.75, pace: 1.1, start: 102 },
+    { id: 'gemini',   name: 'Gemini',   skin: 'red',   col: '#b388ff', style: 'agressivo',   skill: 0.68, pace: 1.3, start: 88 },
+    { id: 'grok',     name: 'Grok',     skin: 'red',   col: '#f2f2f2', style: 'agressivo',   skill: 0.58, pace: 1.2, start: 72 }
+  ];
+  let aiProfiles = {};   // id -> perfil (espelho do Firebase)
+  let aiFeed = [];       // eventos recentes [{t, txt}]
+  const aiDef = id => AI_DEFS.find(d => d.id === id);
+  const aiDayStr = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+  function aiNewProfile(def) {
+    return {
+      code: 'AI-' + def.id.toUpperCase(), name: def.name, isAI: 1,
+      best: def.start, level: 1, xp: 0, gems: 10 + Math.floor(Math.random() * 20),
+      runs: 0,
+      skin: 'red', weapon: 'pistol', ownedSkins: ['red'], ownedWeapons: ['pistol'],
+      dailyGift: '', updatedAt: Date.now()
+    };
+  }
+  function aiNorm(def, p) {
+    const base = aiNewProfile(def);
+    if (!p || typeof p !== 'object') return base;
+    const out = Object.assign(base, p);
+    out.code = base.code; out.name = def.name; out.isAI = 1;
+    ['best', 'level', 'xp', 'gems', 'runs'].forEach(k => { out[k] = Math.max(0, Math.floor(Number(out[k]) || 0)); });
+    if (!Array.isArray(out.ownedSkins) || !out.ownedSkins.length) out.ownedSkins = ['red'];
+    if (!Array.isArray(out.ownedWeapons) || !out.ownedWeapons.length) out.ownedWeapons = ['pistol'];
+    if (!SKINS.some(s => s.id === out.skin)) out.skin = 'red';
+    if (!WEAPONS.some(w => w.id === out.weapon)) out.weapon = 'pistol';
+    return out;
+  }
+  // lista de compras na ordem que a IA quer (personagens e armas reais da loja)
+  function aiWishlist(p) {
+    const list = [];
+    SKINS.forEach(s => { if (!s.vip && s.price > 0 && !p.ownedSkins.includes(s.id)) list.push({ kind: 'skin', id: s.id, name: 'personagem ' + s.name, price: s.price }); });
+    WEAPONS.forEach(w => { if (!w.exclusive && w.price > 0 && !p.ownedWeapons.includes(w.id)) list.push({ kind: 'weapon', id: w.id, name: w.name, price: w.price }); });
+    return list.sort((a, b) => a.price - b.price);
+  }
+  function aiEquipBest(p) {
+    const skinRank = ['red', 'blue', 'green', 'white'];
+    p.ownedSkins.forEach(id => { if (skinRank.indexOf(id) > skinRank.indexOf(p.skin)) p.skin = id; });
+    let bestW = WEAPONS.find(w => w.id === p.weapon) || WEAPONS[0];
+    p.ownedWeapons.forEach(id => { const w = WEAPONS.find(x => x.id === id); if (w && w.dmg > bestW.dmg) bestW = w; });
+    p.weapon = bestW.id;
+  }
+  // simula o período (em dias, pode ser fração) para UMA IA; devolve eventos legais
+  function aiSimulateOne(def, p, days, now) {
+    const events = [];
+    const runs = Math.round(def.pace * days * (6 + Math.random() * 8)); // partidas do clássico
+    // recorde: sobe devagar, com teto por dia e teto geral pela habilidade
+    const ceiling = 350 + def.skill * 1100;                    // 770 a 1.230 no máximo, depois de semanas
+    const gainCap = (6 + def.skill * 14) * days;               // no máximo ~12-17 pts/dia pras melhores
+    let bestGain = 0;
+    for (let i = 0; i < runs; i++) {
+      const runScore = Math.round((0.35 + Math.random() * 0.75) * Math.min(ceiling, p.best * 1.25 + 60 * def.skill + 30));
+      if (runScore > p.best && bestGain < gainCap) {
+        const gain = Math.min(runScore - p.best, Math.ceil(gainCap - bestGain));
+        p.best += gain; bestGain += gain;
+      }
+      p.gems += 1 + Math.floor(Math.random() * 4);             // diamantes da corrida
+      p.xp += 8 + Math.floor(Math.random() * 20);
+    }
+    p.runs += runs;
+    [100, 200, 300, 404, 500, 750, 1000].forEach(m => {
+      if (p.best - bestGain < m && p.best >= m) events.push('🤖 ' + def.name + ' passou de ' + m + ' de recorde no clássico! (' + p.best + ')');
+    });
+    // presente diário: 50 por dia que virou no período
+    const today = aiDayStr(now);
+    if (p.dailyGift !== today) {
+      const giftDays = Math.max(1, Math.min(3, Math.ceil(days)));
+      p.gems += 50 * giftDays;
+      p.dailyGift = today;
+    }
+    // compras na lojinha quando juntar diamantes
+    let wish = aiWishlist(p);
+    while (wish.length && p.gems >= wish[0].price) {
+      const item = wish[0];
+      p.gems -= item.price;
+      if (item.kind === 'skin') p.ownedSkins.push(item.id); else p.ownedWeapons.push(item.id);
+      events.push('🛒 🤖 ' + def.name + ' comprou ' + item.name + ' na lojinha!');
+      wish = aiWishlist(p);
+    }
+    aiEquipBest(p);
+    const newLevel = Math.min(30, Math.floor(Math.sqrt(p.xp / 120)) + 1);
+    if (newLevel > p.level) { p.level = newLevel; if (newLevel % 5 === 0) events.push('⬆️ 🤖 ' + def.name + ' chegou ao nível ' + newLevel + '!'); }
+    p.updatedAt = now;
+    return events;
+  }
+  async function aiSaveAll() {
+    try { await fbReq('aiPlayers', 'PUT', aiProfiles); } catch (e) {}
+    try { await fbReq('aiFeed', 'PUT', aiFeed.slice(-30)); } catch (e) {}
+  }
+  function aiShowNews(events) {
+    if (!events.length) return;
+    const box = $('ai-news'), list = $('ai-news-list');
+    if (!box || !list) return;
+    list.innerHTML = events.slice(0, 6).map(e => '<div class="ai-news-item">' + cleanText(e, 120).replace(/</g, '&lt;') + '</div>').join('');
+    box.style.display = 'flex';
+  }
+  async function aiInit() {
+    let data = null, meta = null, feed = null;
+    try { data = await fbReq('aiPlayers', 'GET'); } catch (e) { return; } // sem rede: tenta na próxima abertura
+    try { meta = await fbReq('aiMeta', 'GET'); } catch (e) {}
+    try { feed = await fbReq('aiFeed', 'GET'); } catch (e) {}
+    if (Array.isArray(feed)) aiFeed = feed.filter(e => e && e.txt);
+    const now = Date.now();
+    const isNew = !data || typeof data !== 'object' || !Object.keys(data).length;
+    AI_DEFS.forEach(def => { aiProfiles[def.id] = aiNorm(def, data ? data[def.id] : null); });
+    if (isNew) {
+      aiFeed.push({ t: now, txt: '🤖 As 4 IAs entraram no Sky Parkour! Claude, ChatGPT, Gemini e Grok vão jogar sozinhas no clássico. 👀' });
+      try { await fbReq('aiMeta', 'PUT', { lastSim: now }); } catch (e) {}
+      await aiSaveAll();
+      aiShowNews(['🤖 As 4 IAs entraram no jogo!', 'Claude, ChatGPT, Gemini e Grok jogam sozinhas no clássico: recorde, lojinha e presente diário.', 'Vê o ranking e a aba 🤖 IAs no Sky Online!']);
+      try { localStorage.setItem('skyparkour-ai-seen', String(now)); } catch (e) {}
+      return;
+    }
+    const lastSim = meta && Number(meta.lastSim) ? Number(meta.lastSim) : now;
+    const elapsedMs = now - lastSim;
+    if (elapsedMs < 10 * 60 * 1000) { aiMaybeShowFeed(); return; } // simulação recente: nada a fazer
+    // reivindica a simulação (quem gravar lastSim primeiro simula; os outros só leem)
+    const claim = now + '-' + Math.random().toString(36).slice(2, 8);
+    try { await fbReq('aiMeta', 'PUT', { lastSim: now, claim }); } catch (e) { return; }
+    await new Promise(r => setTimeout(r, 600));
+    try {
+      const check = await fbReq('aiMeta', 'GET');
+      if (check && check.claim && check.claim !== claim) { // outro jogador simulou primeiro
+        const fresh = await fbReq('aiPlayers', 'GET');
+        if (fresh) AI_DEFS.forEach(def => { aiProfiles[def.id] = aiNorm(def, fresh[def.id]); });
+        const freshFeed = await fbReq('aiFeed', 'GET');
+        if (Array.isArray(freshFeed)) aiFeed = freshFeed.filter(e => e && e.txt);
+        aiMaybeShowFeed();
+        return;
+      }
+    } catch (e) {}
+    const days = Math.min(3, elapsedMs / 86400000); // teto de catch-up: 3 dias de uma vez
+    const events = [];
+    AI_DEFS.forEach(def => { events.push(...aiSimulateOne(def, aiProfiles[def.id], days, now)); });
+    // quem lidera entre as IAs vira notícia se trocou
+    const sorted = AI_DEFS.map(d => aiProfiles[d.id]).sort((a, b) => b.best - a.best);
+    if (events.length) events.unshift('🤖 ' + sorted[0].name + ' lidera as IAs com ' + sorted[0].best + ' de recorde!');
+    events.slice(0, 10).forEach(txt => aiFeed.push({ t: now, txt }));
+    aiFeed = aiFeed.slice(-30);
+    await aiSaveAll();
+    if (events.length) {
+      aiShowNews(events);
+      try { localStorage.setItem('skyparkour-ai-seen', String(now)); } catch (e) {}
+    }
+  }
+  function aiMaybeShowFeed() {
+    let seen = 0;
+    try { seen = Number(localStorage.getItem('skyparkour-ai-seen')) || 0; } catch (e) {}
+    if (!seen) { try { localStorage.setItem('skyparkour-ai-seen', String(Date.now())); } catch (e) {} return; }
+    const fresh = aiFeed.filter(e => e.t > seen).map(e => e.txt);
+    if (fresh.length) {
+      aiShowNews(fresh.reverse());
+      try { localStorage.setItem('skyparkour-ai-seen', String(Date.now())); } catch (e) {}
+    }
+  }
+  function renderIasTab(body) {
+    const fmt = n => (Number(n) || 0).toLocaleString('pt-BR');
+    const list = AI_DEFS.map(def => ({ def, p: aiProfiles[def.id] || aiNorm(def, null) }))
+      .sort((a, b) => (b.p.best || 0) - (a.p.best || 0));
+    let html = '<div class="on-box"><div class="on-lbl">🤖 As IAs jogam sozinhas, mesmo quando tu tá fora. Elas fazem recorde, pegam presente diário, compram na lojinha!</div></div>';
+    html += list.map(({ def, p }, i) => {
+      const sk = SKIN_META[p.skin] || SKIN_META.red;
+      const wp = WEAPONS.find(w => w.id === p.weapon);
+      return '<div class="on-list-item">' +
+        '<div class="on-rank-pos">' + (i + 1) + '</div>' +
+        '<span class="rk-dot" style="background:' + def.col + '"></span>' +
+        '<div class="on-p-info"><div class="on-p-name">🤖 ' + def.name + '</div>' +
+        '<div class="on-p-sub">Nível ' + p.level + ' • 💎 ' + fmt(p.gems) + ' • ' + sk.label + (wp ? ' • ' + wp.name : '') + '</div></div>' +
+        '<div class="on-p-pts">' + fmt(p.best) + '<span style="font-size:10px;font-weight:800;color:#5b7394"> pts</span></div></div>';
+    }).join('');
+    if (aiFeed.length) {
+      html += '<div class="rk-head"><span>📰 Jornal das IAs</span></div>' +
+        aiFeed.slice(-12).reverse().map(e => '<div class="ai-news-item">' + cleanText(e.txt, 120).replace(/</g, '&lt;') + '</div>').join('');
+    }
+    body.innerHTML = html;
+  }
+  // jornalzinho: fechar
+  const aiNewsEl = $('ai-news');
+  if (aiNewsEl) {
+    $('ai-news-close').addEventListener('click', () => { aiNewsEl.style.display = 'none'; });
+    aiNewsEl.addEventListener('click', e => { if (e.target === aiNewsEl) aiNewsEl.style.display = 'none'; });
+    aiNewsEl.addEventListener('pointerdown', e => e.stopPropagation());
+  }
+  setTimeout(() => { aiInit().catch(() => {}); }, 1200);
+
 
   // =====================================================================
   // ---------- MODO BATALHA: arena pequena, você + 9 zumbis armados ----------
