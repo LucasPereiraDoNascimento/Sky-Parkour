@@ -4185,7 +4185,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       let dy = Math.max(l.dy + rndD(-70, 60), l.dy - 70);
       dy = Math.max(-90, Math.min(70, dy));
       if (l.dy - dy > 30) gap = Math.min(gap, 120);
-      const np = { x: l.x + l.w + gap, dy, y: baseY + dy, w };
+      const np = { x: l.x + l.w + gap, dy, y: baseY + dy, w, idx: (l.idx || 0) + 1 };
       if (duo.rng() < 0.4) np.gem = { ox: rndD(w * 0.3, w * 0.7), got: false };
       platforms.push(np);
     }
@@ -4208,12 +4208,18 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     duo = {
       active: true, code: clCode, role: clRole, matchId: match.matchId, seed: match.seed >>> 0,
       startAt: match.startAt || Date.now(), partnerInfo: roster.find(r => r.code !== onlineProfile.code) || {},
-      rng: duoRng(match.seed), meDead: false, partnerDead: false, hearts: 0, heartList: [], reviveReady: false,
+      rng: duoRng(match.seed), meDead: false, partnerDead: false, hearts: 0, heartList: [], reviveReady: false, nextHeartIdx: null, partnerRxAt: 0,
       invT: 0, sendT: 0, pollT: 0, seq: 0, partner: null, partnerSeen: 0, partnerGone: false,
       ended: false, endT: 0, gemsBanked: false, rx: null, ry: null, busySend: false, busyPoll: false
     };
     reset();
-    platforms = [{ x: -80, dy: 0, y: baseY, w: 560 }];
+    platforms = [{ x: -80, dy: 0, y: baseY, w: 560, idx: 0 }];
+    // largada juntinhos: dono 48px (~1-2 cm na tela) na frente, convidado logo atrás
+    const myIdx = roster.findIndex(r => r.code === onlineProfile.code);
+    duo.startOffset = (myIdx === 0 || (myIdx < 0 && clRole === 'host')) ? 48 : 0;
+    dist = duo.startOffset; score = Math.floor(dist / 20);
+    const partnerOffset = duo.startOffset ? 0 : 48;
+    duo.rx = partnerOffset + PX; duo.ry = baseY - PH; // parceiro já aparece do lado na contagem
     duoGen();
     // entrou atrasado (ex.: convidado demorou): compensa a distância pra correr junto
     const late = (Date.now() - duo.startAt) / 1000;
@@ -4263,27 +4269,72 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     duoSync(true); duoUi();
     if (duo.partnerDead) duoEnd();
   }
+  function duoCurrentPlatIdx() {
+    const cx = dist + PX + PW / 2;
+    let idx = 0;
+    for (const p of platforms) { if (p.x <= cx) idx = Math.max(idx, p.idx || 0); }
+    return idx;
+  }
   function duoSpawnHearts() {
+    // coração a cada 5 plataformas, sem parar, até coletar 3 (perder um não trava o revive)
     duo.hearts = 0; duo.heartList = []; duo.reviveReady = false;
-    let wx = dist + PX + 540;
-    for (let i = 0; i < 3; i++) {
-      duoGenUntil(wx + 500);
-      const p = platforms.find(q => q.x + q.w > wx + 60 && q.w > 90) || platforms[platforms.length - 1];
-      const hx = Math.max(p.x + 42, Math.min(p.x + p.w - 42, wx));
-      duo.heartList.push({ x: Math.round(hx), dy: p.dy, got: false });
-      wx = hx + 680;
+    duo.nextHeartIdx = duoCurrentPlatIdx() + 5;
+    duoHeartTick();
+  }
+  function duoHeartTick() {
+    if (!duo || !duo.partnerDead || duo.meDead || duo.ended || duo.reviveReady) return;
+    if (duo.nextHeartIdx === null || duo.nextHeartIdx === undefined) duo.nextHeartIdx = duoCurrentPlatIdx() + 5;
+    // limpa corações que ficaram pra trás (perdidos ou já coletados)
+    duo.heartList = duo.heartList.filter(h => !h.got && h.x > dist + PX - 90);
+    // gera plataformas até existir a do próximo coração
+    let guard = 0;
+    while (platforms.length && (platforms[platforms.length - 1].idx || 0) < duo.nextHeartIdx && guard++ < 60) {
+      const l = platforms[platforms.length - 1];
+      duoGenUntil(l.x + l.w + 900);
     }
+    // nasce quando a plataforma do coração está chegando (perto de entrar na tela)
+    while (true) {
+      const p = platforms.find(q => (q.idx || 0) === duo.nextHeartIdx);
+      if (!p) break;
+      if (p.x + p.w < dist + PX - 40) { duo.nextHeartIdx += 5; continue; } // já passou: próximo daqui a 5
+      if (p.x > dist + W + 650) break; // ainda longe: nasce quando aproximar
+      if (!duo.heartList.some(h => h.plat === p.idx)) {
+        duo.heartList.push({ x: Math.round(p.x + p.w / 2), dy: p.dy, got: false, plat: p.idx });
+      }
+      duo.nextHeartIdx += 5;
+    }
+  }
+  function duoPlaceNearPartner() {
+    // nasce pertinho do parceiro vivo (~48px atrás), em plataforma segura
+    // projeta onde o parceiro já está de verdade (a posição recebida vem atrasada da rede)
+    const age = duo.partner && !duo.partner.dead ? Math.min(0.38, 0.16 + Math.max(0, (Date.now() - (duo.partnerRxAt || Date.now())) / 1000)) : 0;
+    const pd = duo.partner ? duo.partner.d + speed * age : dist;
+    duoGenUntil(pd + W + 700);
+    const pcx = pd + PX + PW / 2;
+    let p = platforms.find(q => pcx >= q.x && pcx <= q.x + q.w) || null;
+    if (!p) { // parceiro no ar/sobre o vão: plataforma mais perto dele
+      let bestD = 1e9;
+      for (const q of platforms) {
+        const d = pcx < q.x ? q.x - pcx : (pcx > q.x + q.w ? pcx - (q.x + q.w) : 0);
+        if (d < bestD) { bestD = d; p = q; }
+      }
+    }
+    if (p) {
+      const cx = Math.max(p.x + 24, Math.min(p.x + p.w - 24, pcx - 48));
+      dist = Math.max(0, cx - PX - PW / 2);
+      player.y = baseY + p.dy - PH; player.ground = true;
+    } else {
+      dist = Math.max(0, pd - 48);
+      player.y = baseY + (duo.partner ? duo.partner.y : 0); player.ground = false;
+    }
+    score = Math.max(0, Math.floor(dist / 20));
+    player.vy = 0; player.jumps = 0;
+    duo.rx = pd + PX; duo.ry = baseY + (duo.partner ? duo.partner.y : 0);
   }
   function duoRevive() {
     if (!duo || !duo.meDead || !duo.reviveReady || duo.ended) return;
-    const pd = duo.partner ? duo.partner.d : dist;
-    dist = Math.max(0, pd - 56); // revive logo atrás do parceiro
-    score = Math.floor(dist / 20);
-    duoGen();
-    const p = duoPlatformAt(dist + PX + PW / 2) || duoPlatformAt(pd + PX + PW / 2);
-    player.y = p ? baseY + p.dy - PH : baseY + (duo.partner ? duo.partner.y : 0);
-    player.vy = 0; player.jumps = 0; player.ground = !!p;
-    duo.meDead = false; duo.reviveReady = false; duo.hearts = 0; duo.heartList = [];
+    duoPlaceNearPartner();
+    duo.meDead = false; duo.reviveReady = false; duo.hearts = 0; duo.heartList = []; duo.nextHeartIdx = null;
     duo.invT = 2.5; // invencível um pouquinho pra não cair na hora
     skillWrap.style.display = '';
     sfx('skill');
@@ -4309,10 +4360,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function duoApplyPartner(p) {
     if (!duo || !p) return;
     const wasDead = duo.partnerDead;
-    duo.partner = p; duo.partnerSeen = Date.now(); duo.partnerGone = false;
+    duo.partner = p; duo.partnerSeen = Date.now(); duo.partnerRxAt = Date.now(); duo.partnerGone = false;
     duo.partnerDead = !!p.dead;
     if (duo.partnerDead && !wasDead && !duo.meDead && !duo.ended) duoSpawnHearts();
-    if (!duo.partnerDead && wasDead) { duo.hearts = 0; duo.heartList = []; duo.reviveReady = false; } // parceiro reviveu
+    if (!duo.partnerDead && wasDead) { duo.hearts = 0; duo.heartList = []; duo.reviveReady = false; duo.nextHeartIdx = null; } // parceiro reviveu: para de nascer coração
     if (duo.meDead && p.reviveReady) duo.reviveReady = true;
     if (duo.meDead && duo.partnerDead) duoEnd();
     duoUi();
@@ -4336,7 +4387,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (duo.partner && !duo.partnerGone && Date.now() - duo.partnerSeen > 8000 && !duo.ended) {
       duo.partnerGone = true;
       if (duo.meDead) duoEnd(); // parceiro saiu e eu tô morto: acabou
-      else if (duo.partnerDead) { duo.partnerDead = false; duo.hearts = 0; duo.heartList = []; duo.reviveReady = false; }
+      else if (duo.partnerDead) { duo.partnerDead = false; duo.hearts = 0; duo.heartList = []; duo.reviveReady = false; duo.nextHeartIdx = null; }
       duoUi();
     }
   }
@@ -4359,26 +4410,30 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     banner.style.display = msg ? 'block' : 'none';
     reviveBtn.style.display = (duo.meDead && duo.reviveReady && !duo.ended) ? 'block' : 'none';
   }
+  function duoUpdatePartnerPos(dt) {
+    if (!duo.partner) return;
+    // compensa o atraso da rede: projeta o parceiro pra onde ele já está de verdade,
+    // senão ele aparece sempre bem atrás de quem tá olhando
+    const age = (duo.partner.dead || Date.now() < duo.startAt) ? 0 : Math.min(0.38, 0.16 + Math.max(0, (Date.now() - (duo.partnerRxAt || Date.now())) / 1000));
+    const tx = duo.partner.d + PX + speed * age, ty = baseY + duo.partner.y;
+    if (duo.rx === null || Math.abs(tx - duo.rx) > 320) { duo.rx = tx; duo.ry = ty; return; }
+    const k = Math.min(1, dt * 16);
+    duo.rx += (tx - duo.rx) * k; duo.ry += (ty - duo.ry) * k;
+  }
   function stepDuo(dt) {
     if (duo.ended) {
       duo.endT -= dt; duoNet(dt);
       if (duo.endT <= 0) exitDuoToLobby();
       return;
     }
-    if (Date.now() < duo.startAt) { duoNet(dt); duoUi(); return; }
+    if (Date.now() < duo.startAt) { duoUpdatePartnerPos(dt); duoNet(dt); duoUi(); return; }
     speed = Math.min(480, 260 + score * 0.8);
     const tgt = Math.floor(score / 350) % 2;
     dn = tgt > dn ? Math.min(tgt, dn + dt / 2) : Math.max(tgt, dn - dt / 2);
     nt = dn * dn * (3 - 2 * dn);
     if (nt !== ntShown) { ntShown = nt; document.documentElement.style.background = mix(colors.top, NIGHT_TOP, nt); }
     if (duo.invT > 0) duo.invT -= dt;
-    // parceiro: suaviza a posição recebida
-    if (duo.partner) {
-      const tx = duo.partner.d + PX, ty = baseY + duo.partner.y;
-      if (duo.rx === null) { duo.rx = tx; duo.ry = ty; }
-      const k = Math.min(1, dt * 10);
-      duo.rx += (tx - duo.rx) * k; duo.ry += (ty - duo.ry) * k;
-    }
+    duoUpdatePartnerPos(dt);
     if (!duo.meDead) {
       tickSkill(dt); updateSkill();
       dist += speed * dt;
@@ -4410,23 +4465,22 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
           sfx('gem'); burst(gx, gy, ab('red') ? 2 : 1);
         }
       }
-      if (duo.partnerDead) { // corações de resgate
+      if (duo.partnerDead) { // corações de resgate: nasce um a cada 5 plataformas até juntar 3
+        duoHeartTick();
         for (const h of duo.heartList) {
           if (h.got) continue;
           const hx = h.x - dist, hy = baseY + h.dy - 36 + Math.sin(tm * 4 + h.x) * 3;
           if (hx + 20 > PX && hx - 20 < PX + PW && hy + 22 > pl.y && hy - 22 < pl.y + PH) {
             h.got = true; duo.hearts++;
             sfx('orb'); burst(hx, hy, 0);
-            if (duo.hearts >= 3) duo.reviveReady = true;
+            if (duo.hearts >= 3) { duo.reviveReady = true; duo.heartList = []; duo.nextHeartIdx = null; } // pegou 3: para de nascer coração
             duoSync(true); duoUi();
           }
         }
       }
       if (((crashed && !ab('white') && duo.invT <= 0)) || pl.y > H + 80) {
-        if (duo.invT > 0 && pl.y > H + 80 && duo.partner) { // invencível caindo no buraco: volta pro parceiro
-          dist = Math.max(0, duo.partner.d - 40); duoGen();
-          const p = duoPlatformAt(dist + PX + PW / 2);
-          pl.y = p ? baseY + p.dy - PH : baseY + duo.partner.y; pl.vy = 0; pl.jumps = 0;
+        if (duo.invT > 0 && pl.y > H + 80 && duo.partner) { // invencível caindo no buraco: volta pra perto do parceiro
+          duoPlaceNearPartner();
         } else duoDie();
       }
     } else {
@@ -4564,7 +4618,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     window.__duoTest = {
       duo: () => duo, state: () => state, dist: () => dist, player: () => player,
       cl: () => ({ code: clCode, role: clRole, members: clMembers }),
-      die: () => duoDie(), revive: () => duoRevive()
+      die: () => duoDie(), revive: () => duoRevive(), platforms: () => platforms, heartTick: () => duoHeartTick()
     };
   }
 
