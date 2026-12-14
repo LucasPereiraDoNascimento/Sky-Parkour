@@ -271,6 +271,30 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #bl-join-input{width:118px;box-sizing:border-box;border:2px solid #aeb9c8;border-radius:12px;padding:10px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;color:#17365f;outline:none;}
 #bl-join-go{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;}
 #bl-play{margin-top:auto;font-size:26px;padding:12px 52px;}
+/* ---- Lobby do Clássico 2 jogadores (mesma cor do lobby da batalha) ---- */
+#classic-lobby{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:52px 12px 14px;overflow-y:auto;color:#243447;background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 84% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 36%),linear-gradient(180deg,#c7cfda 0%,#9aa7b8 58%,#7e8b9e 100%);}
+#classic-lobby h2{margin:0;font-size:clamp(32px,9vw,46px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
+#classic-lobby .cl-sub{margin:2px 0 8px;font-size:16px;font-weight:800;color:#f4f8ff;text-shadow:0 2px 8px rgba(70,85,105,.65);text-align:center;}
+#cl-back{position:absolute;top:10px;left:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:800;color:#243447;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(90,105,125,.65),0 8px 18px rgba(255,255,255,.55);cursor:pointer;touch-action:manipulation;}
+#cl-back:active{transform:translateY(3px);}
+.cl-clouds{display:flex;justify-content:center;gap:6px;width:100%;max-width:560px;margin-top:6px;}
+.cl-clouds .bl-slot{width:46%;max-width:230px;height:252px;margin:0;}
+.cl-clouds .bl-cloud{width:min(200px,40vw);}
+#cl-code{display:none;margin:2px auto 0;padding:5px 14px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(90,105,125,.55),0 10px 22px rgba(255,255,255,.6);font-size:15px;font-weight:800;color:#40536b;text-align:center;}
+#cl-code b{display:inline;font-size:21px;letter-spacing:.12em;color:#17365f;}
+#cl-status{min-height:20px;margin:4px 0 0;font-size:15px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(70,85,105,.7);}
+#cl-join-box{display:none;gap:8px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(70,85,105,.35);}
+#cl-join-input{width:118px;box-sizing:border-box;border:2px solid #aeb9c8;border-radius:12px;padding:10px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;color:#17365f;outline:none;}
+#cl-join-go{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;}
+#cl-play{margin-top:auto;font-size:26px;padding:12px 52px;}
+#cl-play:disabled{opacity:.65;filter:grayscale(.3);font-size:17px;padding:12px 22px;}
+/* ---- HUD da dupla (clássico 2 jogadores) ---- */
+#duo-ui{position:absolute;inset:0;z-index:4;display:none;pointer-events:none;color:#fff;}
+#duo-top{position:absolute;left:50%;top:94px;transform:translateX(-50%);padding:6px 16px;border-radius:99px;background:rgba(0,20,55,.55);font-weight:900;font-size:16px;white-space:nowrap;text-shadow:0 1px 3px #000;}
+#duo-banner{position:absolute;left:50%;bottom:max(198px,calc(env(safe-area-inset-bottom) + 178px));transform:translateX(-50%);display:none;max-width:92vw;box-sizing:border-box;padding:9px 18px;border-radius:999px;background:rgba(0,20,55,.72);font-weight:800;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#duo-revive{position:absolute;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 64px));transform:translateX(-50%);display:none;pointer-events:auto;font-size:26px;padding:14px 44px;white-space:nowrap;background:linear-gradient(180deg,#ff5a76,#e91e3f);box-shadow:0 6px 0 #9c0f2b,0 0 34px rgba(255,30,70,.85);animation:duo-pulse .7s ease-in-out infinite alternate;}
+#duo-revive:active{transform:translateX(-50%) translateY(4px);box-shadow:0 2px 0 #9c0f2b,0 0 34px rgba(255,30,70,.85);}
+@keyframes duo-pulse{from{scale:1;}to{scale:1.07;}}
 
 /* ---- Troféus ---- */
 #trophy-bar{margin:6px auto 0;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:5px 14px 5px 10px;background:rgba(0,40,100,.38);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;box-shadow:0 3px 0 rgba(0,60,140,.4);}
@@ -422,7 +446,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <button id="modes-back" type="button">◀ Voltar</button>
     <h2>Modos</h2>
     <div class="mode-list">
-      <button id="mode-classic" class="mode-card" type="button"><div class="mc-ico">🏃</div><h3>Clássico</h3><p>Corra pelo céu, entre nos portais, enfrente zumbis e o Chefão Dragão.</p></button>
+      <button id="mode-classic" class="mode-card" type="button"><div class="mc-ico">🏃</div><h3>Clássico</h3><p>Corra pelo céu sozinho ou em dupla com código: se um cair, o outro coleta 3 corações pra reviver! Solo tem portais, zumbis e o Chefão Dragão.</p></button>
       <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔪</div><h3>Batalha</h3><p>Arena ilha flutuante pra 10 lutadores, todos de faca. Coleta bolinhas vermelhas, se esconde nas moitas. O último de pé vence!</p></button>
     </div>
   </div>
@@ -439,6 +463,25 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       <button id="bl-create" class="btn" type="button">Criar equipe</button>
     </div>
     <button id="bl-play" class="btn" type="button">Jogar</button>
+  </div>
+  <div id="classic-lobby">
+    <button id="cl-back" type="button">◀ Voltar</button>
+    <h2>Clássico</h2>
+    <div class="cl-sub">Joga sozinho ou em dupla: se um cair,<br>o outro coleta 3 ❤️ pra reviver!</div>
+    <div class="cl-clouds" id="cl-clouds"></div>
+    <div id="cl-code">Código da equipe <b id="cl-code-text"></b> — passa pro teu parceiro entrar (2 jogadores)</div>
+    <div id="cl-status"></div>
+    <div class="bl-actions">
+      <div id="cl-join-box"><input id="cl-join-input" type="text" maxlength="9" placeholder="SKY-0000" autocomplete="off"><button id="cl-join-go" type="button">Entrar</button></div>
+      <button id="cl-join" class="btn alt" type="button">Entrar na equipe</button>
+      <button id="cl-create" class="btn" type="button">Criar equipe</button>
+    </div>
+    <button id="cl-play" class="btn" type="button">Jogar</button>
+  </div>
+  <div id="duo-ui">
+    <div id="duo-top"></div>
+    <div id="duo-banner"></div>
+    <button id="duo-revive" class="btn" type="button">❤️ Reviver</button>
   </div>
   <div id="bt-ui">
     <div id="bt-zone"><div id="bt-stick"><i id="bt-knob"></i></div></div>
@@ -543,6 +586,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   const NIGHT_TOP = '#070d2b', NIGHT_BOT = '#1c3262';
   const stars = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: 0.7 + Math.random() * 1.3, ph: Math.random() * 6.28 }));
   let state = 'menu', platforms = [], clouds = [], player, dist = 0, speed = 260, score = 0, best = 0, shown = -1, lastOver = 0, last = 0;
+  let duo = null; // clássico 2 jogadores (null = solo)
   const colors = { top: '#3d9bff', bot: '#c6e9ff' };
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -748,6 +792,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
 
   function gameOver() {
+    if (duo && duo.active) { duoDie(); return; } // em dupla, morrer vira espectador
     const tLost = phase === 'combat' ? addTrophies(dim === 'dragon' ? -25 : -5) : 0;
     state = 'over'; lastOver = performance.now();
     skillWrap.style.display = 'none';
@@ -2094,6 +2139,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   // ---------- Pausa ----------
   function pauseGame() {
+    if (duo && duo.active) return; // em dupla não pausa (congelaria só um dos dois)
     if (state !== 'playing') return;
     state = 'paused'; mv.l = mv.r = mv.f = mv.u = mv.d = false;
     pauseEl.style.display = 'flex';
@@ -3878,7 +3924,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // modos
   $('modes-btn').addEventListener('click', () => { modesEl.style.display = 'flex'; });
   $('modes-back').addEventListener('click', () => { modesEl.style.display = 'none'; });
-  $('mode-classic').addEventListener('click', () => { modesEl.style.display = 'none'; startGame(); });
+  $('mode-classic').addEventListener('click', openClassicLobby);
   // lobby de batalha / equipe por código
   const battleLobbyEl = $('battle-lobby');
   let teamCode = '', teamRole = '', blPoll = null, teamMembers = [], teamJoinedAt = 0, lastMatchSeen = 0;
@@ -4015,6 +4061,513 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('bt-pause-btn').addEventListener('click', btPause);
   $('bt-resume').addEventListener('click', btResume);
   $('bt-quit').addEventListener('click', btQuit);
+  // ---------- Clássico 2 jogadores (lobby de 2 nuvens + dupla) ----------
+  const classicLobbyEl = $('classic-lobby');
+  let clCode = '', clRole = '', clPoll = null, clMembers = [], clJoinedAt = 0, clLastMatch = 0;
+  function clStatus(msg) { $('cl-status').textContent = msg || ''; }
+  function clShowCode() {
+    $('cl-code').style.display = clCode ? 'block' : 'none';
+    $('cl-code-text').textContent = clCode;
+  }
+  function clRender() {
+    const members = clCode && clMembers.length ? clMembers : [blMe()];
+    $('cl-clouds').innerHTML = blSlotHtml(members[0] || null, !!clCode) + blSlotHtml(members[1] || null, false);
+    const playBtn = $('cl-play');
+    if (clRole === 'guest') { playBtn.disabled = true; playBtn.textContent = 'Esperando o dono começar…'; }
+    else { playBtn.disabled = false; playBtn.textContent = 'Jogar'; }
+  }
+  function clMembersOf(team) {
+    const list = [];
+    if (team && team.host) list.push(team.host);
+    if (team && team.guest && team.guest.code && !(team.host && team.guest.code === team.host.code)) list.push(team.guest);
+    return list.slice(0, 2);
+  }
+  async function clRefresh() {
+    if (!clCode) return;
+    try {
+      const team = await fbReq('classicTeams/' + clCode, 'GET');
+      if (!team) { clStatus('Essa equipe não existe mais.'); return; }
+      clMembers = clMembersOf(team);
+      clRender();
+      if (clRole === 'guest' && team.match && team.match.status === 'playing' && team.match.matchId && team.match.matchId !== clLastMatch && team.match.startedAt > clJoinedAt - 5000) {
+        clLastMatch = team.match.matchId;
+        if (Array.isArray(team.match.roster) && team.match.roster.length) clMembers = team.match.roster;
+        clStatus('O dono começou a partida! Entrando…');
+        startDuo(team.match);
+        return;
+      }
+      clStatus(clRole === 'guest' ? 'Esperando o dono da equipe começar… (' + clMembers.length + '/2)' : 'Equipe: ' + clMembers.length + '/2 jogadores. Aperta Jogar quando quiser!');
+    } catch (e) { clStatus('Sem conexão pra atualizar a equipe…'); }
+  }
+  function clStartPoll() { if (clPoll) clearInterval(clPoll); clPoll = setInterval(clRefresh, 900); clRefresh(); }
+  function openClassicLobby() {
+    modesEl.style.display = 'none';
+    classicLobbyEl.style.display = 'flex';
+    clRender(); clShowCode();
+    if (clCode) clStartPoll(); else clStatus('Cria uma equipe e passa o código pro teu parceiro — ou aperta Jogar pra ir sozinho.');
+    sfx('orb');
+  }
+  async function clCreateTeam() {
+    clStatus('Criando equipe…');
+    try {
+      clCode = genPlayerCode(); clRole = 'host'; clJoinedAt = Date.now(); clMembers = [blMe()]; clLastMatch = 0;
+      await fbReq('classicTeams/' + clCode, 'PUT', { code: clCode, createdAt: Date.now(), status: 'lobby', host: blMe(), guest: null, match: null, state: null });
+      clShowCode(); clRender(); clStatus('Equipe criada! Passa o código pro teu parceiro (2 jogadores).');
+      clStartPoll(); sfx('gem');
+    } catch (e) { clCode = ''; clRole = ''; clMembers = []; clShowCode(); clRender(); clStatus('Não consegui criar a equipe. Confere a internet e tenta de novo.'); }
+  }
+  async function clJoinTeam() {
+    let code = String($('cl-join-input').value || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (/^[A-Z0-9]{4}$/.test(code)) code = 'SKY-' + code;
+    if (!/^SKY-[A-Z0-9]{4}$/.test(code)) { clStatus('Digita o código certinho, tipo SKY-4821.'); return; }
+    clStatus('Entrando na equipe…');
+    try {
+      const team = await fbReq('classicTeams/' + code, 'GET');
+      if (!team || !team.host) { clStatus('Não achei essa equipe. Confere o código.'); return; }
+      if (team.host.code === onlineProfile.code) { clStatus('Esse código é da tua própria equipe!'); return; }
+      const members = clMembersOf(team);
+      if (members.length >= 2 && !members.some(m => m.code === onlineProfile.code)) { clStatus('Essa equipe já tá cheia (2/2).'); return; }
+      const me = blMe(); me.joinedAt = Date.now();
+      await fbReq('classicTeams/' + code + '/guest', 'PUT', me);
+      clCode = code; clRole = 'guest'; clJoinedAt = Date.now();
+      clMembers = members.some(m => m.code === onlineProfile.code) ? members : members.concat([me]);
+      clLastMatch = team.match && team.match.matchId ? team.match.matchId : 0;
+      clShowCode(); clRender(); clStatus('Tu entrou na equipe! ✅');
+      $('cl-join-box').style.display = 'none';
+      clStartPoll(); sfx('gem');
+    } catch (e) { clStatus('Não consegui entrar. Confere a internet e o código.'); }
+  }
+  async function clPlay() {
+    if (clRole === 'guest') { clStatus('Só o dono da equipe pode começar a partida.'); return; }
+    if (clCode && clRole === 'host' && clMembers.length > 1) {
+      const matchId = Date.now();
+      const match = { status: 'playing', matchId, startedAt: matchId, startAt: matchId + 3000, seed: (Math.random() * 2147483647) | 0, roster: clMembers.slice(0, 2) };
+      clStatus('Começando a partida pra dupla…');
+      try {
+        await fbReq('classicTeams/' + clCode + '/match', 'PUT', match);
+        await fbReq('classicTeams/' + clCode + '/state', 'PUT', null);
+      } catch (e) { clStatus('Não consegui começar. Confere a internet e tenta de novo.'); return; }
+      clLastMatch = matchId;
+      startDuo(match);
+      return;
+    }
+    startGame(); // sozinho: clássico normal, igual antes
+  }
+  $('cl-back').addEventListener('click', () => {
+    classicLobbyEl.style.display = 'none';
+    if (clPoll) { clearInterval(clPoll); clPoll = null; }
+    if (clCode) { // sair da equipe ao voltar pros Modos
+      const code = clCode, role = clRole;
+      clCode = ''; clRole = ''; clMembers = []; clShowCode();
+      fbReq('classicTeams/' + code + (role === 'guest' ? '/guest' : ''), role === 'guest' ? 'PUT' : 'DELETE', role === 'guest' ? null : undefined).catch(() => {});
+    }
+    modesEl.style.display = 'flex';
+  });
+  $('cl-create').addEventListener('click', clCreateTeam);
+  $('cl-join').addEventListener('click', () => { const box = $('cl-join-box'); box.style.display = box.style.display === 'flex' ? 'none' : 'flex'; if (box.style.display === 'flex') $('cl-join-input').focus(); });
+  $('cl-join-go').addEventListener('click', clJoinTeam);
+  $('cl-join-input').addEventListener('keydown', e => { if (e.key === 'Enter') clJoinTeam(); });
+  $('cl-play').addEventListener('click', clPlay);
+  $('duo-revive').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); duoRevive(); });
+
+  // mundo igual pros dois: plataformas geradas por seed (determinístico)
+  function duoRng(seed) {
+    let a = seed >>> 0;
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  const duoCam = () => (duo && duo.meDead && duo.partner) ? duo.partner.d : dist;
+  function duoGenUntil(targetX) {
+    const rndD = (a, b) => a + duo.rng() * (b - a);
+    while (platforms.length && platforms[platforms.length - 1].x + platforms[platforms.length - 1].w < targetX) {
+      const l = platforms[platforms.length - 1];
+      let gap = rndD(75, 165 + (speed - 260) * 0.3);
+      const w = rndD(130, 320 - (speed - 260) * 0.25);
+      let dy = Math.max(l.dy + rndD(-70, 60), l.dy - 70);
+      dy = Math.max(-90, Math.min(70, dy));
+      if (l.dy - dy > 30) gap = Math.min(gap, 120);
+      const np = { x: l.x + l.w + gap, dy, y: baseY + dy, w };
+      if (duo.rng() < 0.4) np.gem = { ox: rndD(w * 0.3, w * 0.7), got: false };
+      platforms.push(np);
+    }
+    while (platforms.length > 1 && platforms[0].x + platforms[0].w < duoCam() - 320) platforms.shift();
+  }
+  const duoGen = () => duoGenUntil(duoCam() + W + 700);
+  function duoPlatformAt(wx) {
+    duoGenUntil(wx + 500);
+    return platforms.find(p => wx >= p.x && wx <= p.x + p.w) || null;
+  }
+  const duoScore = () => Math.max(score, duo && duo.partner ? (duo.partner.score || 0) : 0);
+  const duoPartnerName = () => cleanText((duo.partner && duo.partner.name) || (duo.partnerInfo && duo.partnerInfo.name) || 'Parceiro', 16) || 'Parceiro';
+
+  function startDuo(match) {
+    if (clPoll) { clearInterval(clPoll); clPoll = null; }
+    classicLobbyEl.style.display = 'none'; modesEl.style.display = 'none'; menu.style.display = 'none'; ov.style.display = 'none';
+    hud.style.display = ''; pauseBtn.style.display = 'none'; pauseEl.style.display = 'none'; doorBtn.style.display = 'none';
+    document.documentElement.classList.remove('in-menu');
+    const roster = (match.roster && match.roster.length) ? match.roster : clMembers;
+    duo = {
+      active: true, code: clCode, role: clRole, matchId: match.matchId, seed: match.seed >>> 0,
+      startAt: match.startAt || Date.now(), partnerInfo: roster.find(r => r.code !== onlineProfile.code) || {},
+      rng: duoRng(match.seed), meDead: false, partnerDead: false, hearts: 0, heartList: [], reviveReady: false,
+      invT: 0, sendT: 0, pollT: 0, seq: 0, partner: null, partnerSeen: 0, partnerGone: false,
+      ended: false, endT: 0, gemsBanked: false, rx: null, ry: null, busySend: false, busyPoll: false
+    };
+    reset();
+    platforms = [{ x: -80, dy: 0, y: baseY, w: 560 }];
+    duoGen();
+    // entrou atrasado (ex.: convidado demorou): compensa a distância pra correr junto
+    const late = (Date.now() - duo.startAt) / 1000;
+    if (late > 0.2) {
+      let t = Math.min(late, 12);
+      while (t > 0) { const dt = Math.min(0.05, t); speed = Math.min(480, 260 + Math.floor(dist / 20) * 0.8); dist += speed * dt; t -= dt; }
+      score = Math.floor(dist / 20);
+      duoGen();
+      const p = duoPlatformAt(dist + PX + PW / 2);
+      if (p) { player.y = p.y - PH; player.ground = true; player.jumps = 0; }
+      duo.invT = 1.2;
+    }
+    state = 'playing';
+    skillWrap.style.display = '';
+    $('duo-ui').style.display = 'block';
+    duoUi();
+    duoSync(true); duoPoll();
+  }
+  function exitDuoToLobby() {
+    duo = null;
+    $('duo-ui').style.display = 'none'; ov.style.display = 'none'; hud.style.display = 'none';
+    skillWrap.style.display = 'none'; flyEl.style.display = 'none'; mv.u = mv.d = false;
+    state = 'menu';
+    reset();
+    openClassicLobby();
+  }
+  function duoEnd() {
+    if (!duo || duo.ended) return;
+    duo.ended = true; duo.endT = 3.2; lastOver = performance.now();
+    state = 'over';
+    skillWrap.style.display = 'none'; flyEl.style.display = 'none'; mv.u = mv.d = false;
+    $('duo-revive').style.display = 'none';
+    if (!duo.gemsBanked) { // diamantes coletados ficam; recorde solo não muda em dupla
+      duo.gemsBanked = true;
+      totalGems += gemsRun;
+      try { localStorage.setItem('skyparkour-gems', totalGems); } catch (e) {}
+    }
+    sfx('over');
+    showOverlay('Os dois caíram! 💔', 'Pontos da dupla: ' + duoScore() + '\nDiamantes: +' + gemsRun + '\nVoltando pro lobby…', 'Voltar ao lobby');
+    duoSync(true);
+  }
+  function duoDie() {
+    if (!duo || duo.meDead || duo.ended) return;
+    duo.meDead = true; duo.reviveReady = false;
+    skillWrap.style.display = 'none'; flyEl.style.display = 'none'; mv.u = mv.d = false;
+    sfx('over');
+    duoSync(true); duoUi();
+    if (duo.partnerDead) duoEnd();
+  }
+  function duoSpawnHearts() {
+    duo.hearts = 0; duo.heartList = []; duo.reviveReady = false;
+    let wx = dist + PX + 540;
+    for (let i = 0; i < 3; i++) {
+      duoGenUntil(wx + 500);
+      const p = platforms.find(q => q.x + q.w > wx + 60 && q.w > 90) || platforms[platforms.length - 1];
+      const hx = Math.max(p.x + 42, Math.min(p.x + p.w - 42, wx));
+      duo.heartList.push({ x: Math.round(hx), dy: p.dy, got: false });
+      wx = hx + 680;
+    }
+  }
+  function duoRevive() {
+    if (!duo || !duo.meDead || !duo.reviveReady || duo.ended) return;
+    const pd = duo.partner ? duo.partner.d : dist;
+    dist = Math.max(0, pd - 56); // revive logo atrás do parceiro
+    score = Math.floor(dist / 20);
+    duoGen();
+    const p = duoPlatformAt(dist + PX + PW / 2) || duoPlatformAt(pd + PX + PW / 2);
+    player.y = p ? baseY + p.dy - PH : baseY + (duo.partner ? duo.partner.y : 0);
+    player.vy = 0; player.jumps = 0; player.ground = !!p;
+    duo.meDead = false; duo.reviveReady = false; duo.hearts = 0; duo.heartList = [];
+    duo.invT = 2.5; // invencível um pouquinho pra não cair na hora
+    skillWrap.style.display = '';
+    sfx('skill');
+    burst(PX + PW / 2, player.y + PH / 2, 0);
+    duoSync(true); duoUi();
+  }
+  function duoSync(force) {
+    if (!duo || !duo.code || duo.busySend) return;
+    duo.busySend = true;
+    const payload = {
+      code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador',
+      skin: equipped || 'red', vip: vip.name ? 1 : 0,
+      d: Math.round(dist), y: Math.round(player.y - baseY), vy: Math.round(player.vy), ground: player.ground ? 1 : 0,
+      dead: duo.meDead ? 1 : 0, ended: duo.ended ? 1 : 0, score, gems: gemsRun,
+      hearts: duo.partnerDead ? duo.hearts : 0,
+      heartList: duo.partnerDead ? duo.heartList.map(h => ({ x: h.x, dy: h.dy, got: h.got ? 1 : 0 })) : [],
+      reviveReady: (duo.partnerDead && duo.reviveReady) ? 1 : 0,
+      seq: ++duo.seq, t: Date.now()
+    };
+    fbReq('classicTeams/' + duo.code + '/state/' + encodeURIComponent(onlineProfile.code), 'PUT', payload)
+      .catch(() => {}).then(() => { if (duo) duo.busySend = false; });
+  }
+  function duoApplyPartner(p) {
+    if (!duo || !p) return;
+    const wasDead = duo.partnerDead;
+    duo.partner = p; duo.partnerSeen = Date.now(); duo.partnerGone = false;
+    duo.partnerDead = !!p.dead;
+    if (duo.partnerDead && !wasDead && !duo.meDead && !duo.ended) duoSpawnHearts();
+    if (!duo.partnerDead && wasDead) { duo.hearts = 0; duo.heartList = []; duo.reviveReady = false; } // parceiro reviveu
+    if (duo.meDead && p.reviveReady) duo.reviveReady = true;
+    if (duo.meDead && duo.partnerDead) duoEnd();
+    duoUi();
+  }
+  function duoPoll() {
+    if (!duo || !duo.code || duo.busyPoll) return;
+    duo.busyPoll = true;
+    fbReq('classicTeams/' + duo.code + '/state', 'GET').then(all => {
+      if (!duo) return;
+      if (all) {
+        const other = Object.values(all).find(v => v && v.code && v.code !== onlineProfile.code);
+        if (other && (!duo.partner || (other.seq || 0) !== (duo.partner.seq || 0))) duoApplyPartner(other);
+        else if (other) duo.partnerSeen = Date.now();
+      }
+    }).catch(() => {}).then(() => { if (duo) duo.busyPoll = false; });
+  }
+  function duoNet(dt) {
+    duo.sendT -= dt; duo.pollT -= dt;
+    if (duo.sendT <= 0) { duo.sendT = 0.15; duoSync(); }
+    if (duo.pollT <= 0) { duo.pollT = 0.18; duoPoll(); }
+    if (duo.partner && !duo.partnerGone && Date.now() - duo.partnerSeen > 8000 && !duo.ended) {
+      duo.partnerGone = true;
+      if (duo.meDead) duoEnd(); // parceiro saiu e eu tô morto: acabou
+      else if (duo.partnerDead) { duo.partnerDead = false; duo.hearts = 0; duo.heartList = []; duo.reviveReady = false; }
+      duoUi();
+    }
+  }
+  function duoUi() {
+    if (!duo) return;
+    const top = $('duo-top'), banner = $('duo-banner'), reviveBtn = $('duo-revive');
+    const heartsShown = duo.meDead ? (duo.partner ? (duo.partner.hearts || 0) : 0) : duo.hearts;
+    if (duo.meDead || duo.partnerDead) top.textContent = '❤️ ' + heartsShown + '/3 pra reviver';
+    else top.textContent = '👥 Dupla: ' + duoScore() + ' pts';
+    let msg = '';
+    if (duo.ended) msg = '';
+    else if (Date.now() < duo.startAt) msg = 'Prepare-se… ' + Math.ceil((duo.startAt - Date.now()) / 1000);
+    else if (duo.meDead && duo.reviveReady) msg = 'Teu parceiro pegou os 3 corações! ❤️';
+    else if (duo.meDead) msg = '💀 Tu caiu! Assistindo ' + duoPartnerName() + ' pegar os corações…';
+    else if (duo.partnerDead && duo.reviveReady) msg = '❤️❤️❤️ Pegou os 3! ' + duoPartnerName() + ' já pode reviver!';
+    else if (duo.partnerDead) msg = duoPartnerName() + ' caiu! Coleta os 3 corações ❤️ pra salvar!';
+    else if (duo.partnerGone) msg = 'Teu parceiro saiu da partida… continua sozinho!';
+    else if (!duo.partner) msg = 'Esperando teu parceiro entrar…';
+    banner.textContent = msg;
+    banner.style.display = msg ? 'block' : 'none';
+    reviveBtn.style.display = (duo.meDead && duo.reviveReady && !duo.ended) ? 'block' : 'none';
+  }
+  function stepDuo(dt) {
+    if (duo.ended) {
+      duo.endT -= dt; duoNet(dt);
+      if (duo.endT <= 0) exitDuoToLobby();
+      return;
+    }
+    if (Date.now() < duo.startAt) { duoNet(dt); duoUi(); return; }
+    speed = Math.min(480, 260 + score * 0.8);
+    const tgt = Math.floor(score / 350) % 2;
+    dn = tgt > dn ? Math.min(tgt, dn + dt / 2) : Math.max(tgt, dn - dt / 2);
+    nt = dn * dn * (3 - 2 * dn);
+    if (nt !== ntShown) { ntShown = nt; document.documentElement.style.background = mix(colors.top, NIGHT_TOP, nt); }
+    if (duo.invT > 0) duo.invT -= dt;
+    // parceiro: suaviza a posição recebida
+    if (duo.partner) {
+      const tx = duo.partner.d + PX, ty = baseY + duo.partner.y;
+      if (duo.rx === null) { duo.rx = tx; duo.ry = ty; }
+      const k = Math.min(1, dt * 10);
+      duo.rx += (tx - duo.rx) * k; duo.ry += (ty - duo.ry) * k;
+    }
+    if (!duo.meDead) {
+      tickSkill(dt); updateSkill();
+      dist += speed * dt;
+      score = Math.floor(dist / 20);
+      duoGen();
+      const pl = player, pb = pl.y + PH;
+      grav(pl, dt);
+      const nb = pl.y + PH, left = PX + 4, right = PX + PW - 4;
+      let landed = false, crashed = false;
+      for (const p of platforms) {
+        const sx = p.x - dist, sy = baseY + p.dy;
+        if (!(right > sx && left < sx + p.w)) continue;
+        if (pl.vy >= 0 && pb <= sy + 10 && nb >= sy) { pl.y = sy - PH; pl.vy = 0; landed = true; }
+        else if (pb > sy + 10 && pl.y < sy + TH) crashed = true;
+      }
+      pl.ground = landed;
+      if (landed) pl.jumps = 0;
+      for (const p of platforms) { // diamantes (cada um pega os seus)
+        const g = p.gem;
+        if (!g || g.got) continue;
+        g.mx = g.mx || 0; g.my = g.my || 0;
+        let gx = p.x + g.ox + g.mx - dist, gy = baseY + p.dy - 32 + Math.sin(tm * 4 + g.ox) * 3 + g.my;
+        if (ab('green') && gx > -20 && gx < W + 30) {
+          const ax = PX + PW / 2 - gx, ay = pl.y + PH / 2 - gy, ad = Math.hypot(ax, ay) || 1, am = Math.min(ad, 700 * dt);
+          g.mx += ax / ad * am; g.my += ay / ad * am; gx += ax / ad * am; gy += ay / ad * am;
+        }
+        if (gx + 9 > PX && gx - 9 < PX + PW && gy + 12 > pl.y && gy - 12 < pl.y + PH) {
+          g.got = true; gemsRun += ab('red') ? 2 : 1;
+          sfx('gem'); burst(gx, gy, ab('red') ? 2 : 1);
+        }
+      }
+      if (duo.partnerDead) { // corações de resgate
+        for (const h of duo.heartList) {
+          if (h.got) continue;
+          const hx = h.x - dist, hy = baseY + h.dy - 36 + Math.sin(tm * 4 + h.x) * 3;
+          if (hx + 20 > PX && hx - 20 < PX + PW && hy + 22 > pl.y && hy - 22 < pl.y + PH) {
+            h.got = true; duo.hearts++;
+            sfx('orb'); burst(hx, hy, 0);
+            if (duo.hearts >= 3) duo.reviveReady = true;
+            duoSync(true); duoUi();
+          }
+        }
+      }
+      if (((crashed && !ab('white') && duo.invT <= 0)) || pl.y > H + 80) {
+        if (duo.invT > 0 && pl.y > H + 80 && duo.partner) { // invencível caindo no buraco: volta pro parceiro
+          dist = Math.max(0, duo.partner.d - 40); duoGen();
+          const p = duoPlatformAt(dist + PX + PW / 2);
+          pl.y = p ? baseY + p.dy - PH : baseY + duo.partner.y; pl.vy = 0; pl.jumps = 0;
+        } else duoDie();
+      }
+    } else {
+      // espectador: a câmera segue o parceiro
+      if (duo.partner) { dist = duo.partner.d; score = duo.partner.score || score; }
+      duoGen();
+    }
+    if (shown !== duoScore()) { scoreEl.textContent = duoScore(); shown = duoScore(); }
+    bestEl.textContent = 'Recorde: ' + best;
+    if (gemsEl.textContent !== String(gemsRun)) gemsEl.textContent = gemsRun;
+    duoNet(dt);
+    duoUi();
+  }
+  function drawDuoName(x, y, name, vipFlag) {
+    ctx.font = '800 13px "Trebuchet MS", system-ui, sans-serif'; ctx.textAlign = 'center';
+    const label = (vipFlag ? '⭐ ' : '') + name;
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,30,70,.75)'; ctx.strokeText(label, x, y);
+    ctx.fillStyle = vipFlag ? '#ffe45e' : '#fff'; ctx.fillText(label, x, y);
+  }
+  function drawDuoHeart(x, y) {
+    const s = 1 + 0.16 * Math.sin(tm * 6 + x * 0.05);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(255,20,60,.95)'; ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.moveTo(0, 13);
+    ctx.bezierCurveTo(-20, -2, -15, -18, -6.5, -18);
+    ctx.bezierCurveTo(-2, -18, 0, -14, 0, -10);
+    ctx.bezierCurveTo(0, -14, 2, -18, 6.5, -18);
+    ctx.bezierCurveTo(15, -18, 20, -2, 0, 13);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, -18, 0, 14);
+    g.addColorStop(0, '#ff6b81'); g.addColorStop(0.45, '#ff1744'); g.addColorStop(1, '#c4002e');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.ellipse(-6, -10, 3.4, 2.1, -0.6, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '11px system-ui,sans-serif'; ctx.textAlign = 'center';
+    for (let i = 0; i < 4; i++) {
+      const a = tm * 3 + i * 1.57;
+      ctx.globalAlpha = 0.5 + 0.5 * Math.sin(tm * 7 + i * 2);
+      ctx.fillText('✦', Math.cos(a) * 24, Math.sin(a) * 18 - 2);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  function drawDuoChar(sx, sy, skinId, ground, vy, ph) {
+    const keep = equipped;
+    equipped = SKINS.some(s => s.id === skinId) ? skinId : 'red';
+    ctx.save();
+    ctx.translate(sx + PW / 2, sy + PH);
+    drawHuman({ mode: !ground ? 'air' : 'run', ph, vy: vy || 0, t: tm, gun: null });
+    ctx.restore();
+    equipped = keep;
+  }
+  function drawDuo() {
+    const cam = duoCam();
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, mix(colors.top, NIGHT_TOP, nt)); g.addColorStop(1, mix(colors.bot, NIGHT_BOT, nt));
+    const pBody = mix('#8b5a3c', '#5a4350', nt), pGrass = mix('#5fcf55', '#3f9f7c', nt);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    drawStars(); drawMoon();
+    ctx.globalAlpha = 1 - nt;
+    ctx.fillStyle = 'rgba(255,246,200,.35)';
+    ctx.beginPath(); ctx.arc(W * 0.8, H * 0.12 + 20 + nt * 70, 52, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(255,244,190,.95)';
+    ctx.beginPath(); ctx.arc(W * 0.8, H * 0.12 + 20 + nt * 70, 32, 0, 6.2832); ctx.fill();
+    ctx.globalAlpha = 1;
+    for (const c of clouds) cloud(c.x, 20 + c.fy * H * 0.9, c.s, c.a);
+    for (const p of platforms) {
+      const sx = p.x - cam, sy = baseY + p.dy;
+      if (sx > W || sx + p.w < 0) continue;
+      ctx.fillStyle = pBody; rr(sx, sy, p.w, TH, 8);
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; rr(sx, sy + 28, p.w, 12, [0, 0, 8, 8]);
+      ctx.fillStyle = pGrass; rr(sx, sy, p.w, 10, [8, 8, 0, 0]);
+    }
+    for (const p of platforms) {
+      const gm = p.gem;
+      if (!gm || gm.got) continue;
+      const gx = p.x + gm.ox + (gm.mx || 0) - cam;
+      if (gx > W + 20 || gx < -20) continue;
+      gem(gx, baseY + p.dy - 32 + Math.sin(tm * 4 + gm.ox) * 3 + (gm.my || 0));
+    }
+    // corações: quem tá vivo vê os dele; espectador vê os que o parceiro tá caçando
+    const heartsToDraw = duo.partnerDead ? duo.heartList : (duo.meDead && duo.partner ? (duo.partner.heartList || []) : []);
+    for (const h of heartsToDraw) {
+      if (h.got) continue;
+      const hx = h.x - cam;
+      if (hx < -50 || hx > W + 50) continue;
+      drawDuoHeart(hx, baseY + h.dy - 36 + Math.sin(tm * 4 + h.x) * 3);
+    }
+    for (const f of fx) {
+      const k = 1 - f.age / f.life;
+      ctx.globalAlpha = k;
+      if (f.txt) {
+        ctx.font = '800 18px "Trebuchet MS", system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.lineWidth = 3; ctx.strokeStyle = '#1b6fb5'; ctx.strokeText(f.txt, f.x, f.y);
+        ctx.fillStyle = '#fff'; ctx.fillText(f.txt, f.x, f.y);
+      } else {
+        ctx.fillStyle = '#ffd7de'; ctx.beginPath(); ctx.arc(f.x, f.y, 3 * k + 1, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    // parceiro (um à frente, outro atrás, conforme a distância de cada um)
+    if (duo.partner && !duo.partnerDead && duo.rx !== null) {
+      const sx = duo.rx - cam, sy = duo.ry;
+      if (sx > -60 && sx < W + 60) {
+        drawDuoChar(sx, sy, duo.partner.skin, !!duo.partner.ground, duo.partner.vy, (duo.partner.d || 0) * 0.065);
+        drawDuoName(sx + PW / 2, sy - 10, duoPartnerName(), duo.partner.vip);
+      } else { // fora da tela: setinha com o nome na borda
+        const ex = sx < 0 ? 26 : W - 26, ey = Math.max(70, Math.min(H - 90, sy));
+        ctx.fillStyle = 'rgba(0,20,55,.65)';
+        ctx.beginPath(); ctx.arc(ex, ey, 20, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 17px system-ui,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(sx < 0 ? '◀' : '▶', ex, ey + 6);
+        drawDuoName(ex, ey + 36, duoPartnerName(), duo.partner.vip);
+      }
+    }
+    if (!duo.meDead) {
+      const pl = player;
+      if (!(duo.invT > 0 && Math.floor(tm * 14) % 2)) {
+        const bob = pl.ground ? Math.sin(dist * 0.09) * 1.5 : 0;
+        drawDuoChar(PX, pl.y + bob, equipped, pl.ground, pl.vy, dist * 0.065);
+      }
+      drawDuoName(PX + PW / 2, pl.y - 10, cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', vip.name);
+    }
+    if (Date.now() < duo.startAt) {
+      ctx.font = '900 54px "Trebuchet MS", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(0,30,70,.7)';
+      const txt = String(Math.ceil((duo.startAt - Date.now()) / 1000));
+      ctx.strokeText(txt, W / 2, H * 0.4); ctx.fillStyle = '#fff'; ctx.fillText(txt, W / 2, H * 0.4);
+    }
+  }
+  if (/[?&]teste=1/.test(location.search)) { // gancho só pra teste local (?teste=1)
+    window.__duoTest = {
+      duo: () => duo, state: () => state, dist: () => dist, player: () => player,
+      cl: () => ({ code: clCode, role: clRole, members: clMembers }),
+      die: () => duoDie(), revive: () => duoRevive()
+    };
+  }
+
   // joystick (toque)
   (function () {
     const zone = $('bt-zone'), base = $('bt-stick'), knob = $('bt-knob'); let pid = null, ox = 0, oy = 0;
@@ -4061,6 +4614,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
 
   function startGame() {
+    duo = null; $('duo-ui').style.display = 'none'; $('classic-lobby').style.display = 'none';
     reset(); state = 'playing'; pauseBtn.style.display = 'flex'; pauseEl.style.display = 'none';
     menu.style.display = 'none'; ov.style.display = 'none'; hud.style.display = '';
     document.documentElement.classList.remove('in-menu');
@@ -4069,6 +4623,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function goMenu() {
     btCleanup();
+    duo = null; $('duo-ui').style.display = 'none'; $('classic-lobby').style.display = 'none';
     state = 'menu'; pauseBtn.style.display = 'none'; doorBtn.style.display = 'none'; pauseEl.style.display = 'none'; hud.classList.remove('boss', 'won');
     ov.style.display = 'none'; hud.style.display = 'none';
     menuBest.textContent = 'Recorde: ' + best;
@@ -4083,6 +4638,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function jump() {
     if (state !== 'playing') return;
+    if (duo && (duo.meDead || duo.ended || Date.now() < duo.startAt)) return;
     const maxJumps = ab('gold') ? 3 : 2;
     if (player.jumps < maxJumps && !ab('white')) {
       sfx(player.jumps === 0 ? 'jump' : 'djump');
@@ -4093,6 +4649,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function activate() {
     if (state !== 'playing' || skillT > 0 || cdT > 0) return;
+    if (duo && (duo.meDead || duo.ended || Date.now() < duo.startAt)) return;
     if (equipped === 'white' && flyEnergy <= 0.25) return; // sem energia: pousa numa plataforma pra recarregar
     sfx('skill');
     skillT = equipped === 'white' ? flyEnergy : SKILL_DUR; onSkill(true); updateSkill(); updateFlyBar();
@@ -4124,6 +4681,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       c.x -= (14 + (state === 'playing' ? speed : 0) * c.p) * dt;
       if (c.x < -140 * c.s) { c.x = W + rnd(20, 200); c.fy = rnd(0.03, 0.9); }
     }
+    if (duo && duo.active && (state === 'playing' || duo.ended)) { stepDuo(dt); return; }
     if (state !== 'playing') return;
 
     if (phase === 'combat') { if (dim === 'dragon') stepDragon(dt); else stepCombat(dt); return; }
@@ -4238,6 +4796,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function draw() {
     ctx.setTransform(K, 0, 0, K, 0, 0);
+    if (duo && duo.active) { drawDuo(); return; }
     if (phase === 'combat') { ctx.save(); if (dim === 'dragon') drawDragon(); else drawCombat(); ctx.restore(); return; }
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, mix(colors.top, NIGHT_TOP, nt)); g.addColorStop(1, mix(colors.bot, NIGHT_BOT, nt));
@@ -4334,7 +4893,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (e.code === 'Escape' || e.code === 'KeyP') { if (state === 'playing') pauseGame(); else if (state === 'paused') resumeGame(); }
   });
   skillBtn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); activate(); });
-  ovC.addEventListener('click', () => { if (performance.now() - lastOver > 450) goMenu(); });
+  ovC.addEventListener('click', () => { if (performance.now() - lastOver <= 450) return; if (duo && duo.ended) exitDuoToLobby(); else goMenu(); });
   window.addEventListener('keydown', e => {
     if (isTyping(e)) return;
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); if (!e.repeat) jump(); }
