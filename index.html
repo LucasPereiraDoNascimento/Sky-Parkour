@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="1Pu0vMFedNxwD4p3yPvHjPbl0scu2RvFQDW7NvrH8iQ" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Sky Parkour - Jogo de Parkour Online Grátis</title>
-<meta name="description" content="Jogue Sky Parkour grátis no navegador: parkour nas nuvens, chefão dragão, lojinha de personagens, ranking global, clãs e modo batalha online para jogar com amigos.">
-<meta property="og:title" content="Sky Parkour - Jogo de Parkour Online Grátis">
+<title>Skyloft - Jogo de Parkour Online Grátis</title>
+<meta name="description" content="Jogue Skyloft grátis no navegador: parkour nas nuvens, chefão dragão, lojinha de personagens, ranking global, clãs e modo batalha online para jogar com amigos.">
+<meta property="og:title" content="Skyloft - Jogo de Parkour Online Grátis">
 <meta property="og:description" content="Parkour nas nuvens, chefão dragão, ranking global, clãs e batalha online com amigos. Jogue grátis no celular ou computador!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucaspereiradonascimento.github.io/Sky-Parkour/">
@@ -381,7 +381,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <div id="menu-gems"><span class="gem-ico"></span><span id="menu-gems-text">Diamantes: 0</span></div>
     <button id="gear" type="button" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" aria-hidden="true"><circle cx="12" cy="12" r="6" stroke-width="3"/><circle cx="12" cy="12" r="8.6" stroke-width="2.6" pathLength="16" stroke-dasharray="1 1"/></svg></button>
     <div id="menu-best">Recorde: 0</div>
-    <h1 id="menu-title">Sky Parkour</h1>
+    <h1 id="menu-title">Skyloft</h1>
     <button id="trophy-bar" type="button" aria-label="Troféus"><span>🏆</span><span class="tb-track"><i id="tb-fill"></i></span><b id="tb-num">0</b></button>
     <div id="menu-hero" aria-label="Personagem escolhido na nuvem. Arraste para girar.">
       <svg id="menu-hero-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg>
@@ -488,7 +488,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   <div id="online-modal">
     <div class="on-card">
       <div class="on-hdr">
-        <h2>🌐 Sky Online</h2>
+        <h2>🌐 Skyloft Online</h2>
         <span id="on-conn-badge" class="on-badge">● Conectado</span>
       </div>
       <div class="on-tabs">
@@ -2759,10 +2759,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const isNew = !data || typeof data !== 'object' || !Object.keys(data).length;
     AI_DEFS.forEach(def => { aiProfiles[def.id] = aiNorm(def, data ? data[def.id] : null); });
     if (isNew) {
-      aiFeed.push({ t: now, txt: '🤖 As 4 IAs entraram no Sky Parkour! Claude, ChatGPT, Gemini e Grok vão jogar sozinhas no clássico. 👀' });
+      aiFeed.push({ t: now, txt: '🤖 As 4 IAs entraram no Skyloft! Claude, ChatGPT, Gemini e Grok vão jogar sozinhas no clássico. 👀' });
       try { await fbReq('aiMeta', 'PUT', { lastSim: now }); } catch (e) {}
       await aiSaveAll();
-      aiShowNews(['🤖 As 4 IAs entraram no jogo!', 'Claude, ChatGPT, Gemini e Grok jogam sozinhas no clássico: recorde, lojinha e presente diário.', 'Vê o ranking e a aba 🤖 IAs no Sky Online!']);
+      aiShowNews(['🤖 As 4 IAs entraram no jogo!', 'Claude, ChatGPT, Gemini e Grok jogam sozinhas no clássico: recorde, lojinha e presente diário.', 'Vê o ranking e a aba 🤖 IAs no Skyloft Online!']);
       try { localStorage.setItem('skyparkour-ai-seen', String(now)); } catch (e) {}
       return;
     }
