@@ -115,7 +115,21 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .pv::after{content:"";position:absolute;left:16px;top:7px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 70% 50%,#222 0 2.6px,#fff 2.7px);box-shadow:0 0 0 1px rgba(0,0,0,.2);}
 .si{flex:1;display:flex;flex-direction:column;gap:3px;font-size:17px;}
 .rar{align-self:flex-start;font-size:11px;font-weight:800;color:#fff;padding:2px 8px;border-radius:99px;}
-.r-red{background:#8a93a3;}.r-blue{background:#1e88e5;}.r-green{background:#8e44ad;}.r-white{background:#e0a200;}
+.r-red{background:#8a93a3;}.r-blue{background:#1e88e5;}.r-green{background:#8e44ad;}.r-white{background:#e0a200;}.r-gold{background:linear-gradient(90deg,#d98200,#ffb700);}
+.vip-name{color:#d98200!important;}
+.bl-name.vip-name{color:#ffe45e!important;text-shadow:0 2px 0 rgba(120,80,0,.75),0 4px 12px rgba(217,130,0,.8);}
+#fly-energy{display:none;width:130px;height:12px;border-radius:99px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85);overflow:hidden;}
+#fly-energy i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#fff3b0,#ffd23f);transition:width .1s;}
+#vip-modal{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,22,55,.65);}
+#vip-modal .pcard{max-width:330px;}
+#vip-modal p{font-size:15px;font-weight:700;color:#40536b;line-height:1.45;}
+#vip-code-inp{width:100%;box-sizing:border-box;border:2px solid #cbd9eb;border-radius:12px;padding:11px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;text-align:center;color:#12315a;outline:none;}
+#vip-status{min-height:20px;margin-top:8px;font-size:14px;font-weight:800;color:#2f7be0;}
+#shop-toast{position:absolute;left:50%;top:18%;transform:translate(-50%,0);z-index:9;display:none;padding:10px 20px;border-radius:99px;background:linear-gradient(180deg,#ffd54a,#f5a623);color:#5a3a00;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;}
+#shop-toast.pop{display:block;animation:toast-pop 1.6s ease forwards;}
+@keyframes toast-pop{0%{opacity:0;transform:translate(-50%,16px) scale(.8);}18%{opacity:1;transform:translate(-50%,0) scale(1.08);}30%{transform:translate(-50%,0) scale(1);}75%{opacity:1;}100%{opacity:0;transform:translate(-50%,-26px);}}
+.gift-ico{flex:none;width:56px;height:40px;border-radius:10px;background:linear-gradient(160deg,#ffe9a8,#ffd54a);display:flex;align-items:center;justify-content:center;font-size:24px;}
+#menu-hero.gold #menu-hero-char{filter:drop-shadow(0 0 10px rgba(255,183,0,.95)) drop-shadow(0 8px 8px rgba(0,60,140,.35));}
 .sr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-weight:800;font-size:15px;}
 .price{display:flex;align-items:center;}
 .own{font-size:14px;color:#2fb35a;font-weight:800;}
@@ -336,7 +350,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   <canvas id="c"></canvas>
   <div id="hud"><div id="boss"><div id="boss-name">🐉 Chefão Dragão</div><div class="bossbar"><div id="boss-fill"></div><i style="left:75%"></i><i style="left:50%"></i><i style="left:25%"></i><span id="boss-hp"></span></div></div><div id="gems"><span class="gem-ico"></span><span id="gemcount">0</span></div><div id="score">0</div><div id="best"></div><div id="chud"><div id="hp"></div><div id="kc"></div><div id="zc"></div><div id="xp"><div id="xp-label"></div><div class="xpbar"><div id="xp-fill"></div></div></div></div></div>
   <div id="skill-wrap">
-    <div id="skill-label">2x Diamantes</div>
+    <div id="skill-label">2x Diamantes</div><div id="fly-energy" aria-label="Energia de voo"><i id="fly-energy-fill"></i></div>
     <button id="skill" class="ready" type="button" aria-label="Habilidade: 2x Diamantes">
       <span id="skill-ring"></span><span id="skill-icon">💎</span><span id="skill-time"></span>
     </button>
@@ -381,9 +395,20 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <div class="pcard">
       <h2>Lojinha</h2>
       <div class="bal"><span class="gem-ico"></span><span id="shop-bal">0</span></div>
-      <div class="tabs"><button id="tab-skins" class="tab on" type="button">Personagens</button><button id="tab-weapons" class="tab" type="button">Armas</button></div>
+      <div class="tabs"><button id="tab-skins" class="tab on" type="button">Personagens</button><button id="tab-weapons" class="tab" type="button">Armas</button><button id="tab-compras" class="tab" type="button">Compras</button></div>
       <div id="shop-list"></div>
       <button id="close-shop" class="btn" type="button">Fechar</button>
+    </div>
+  </div>
+  <div id="shop-toast"></div>
+  <div id="vip-modal">
+    <div class="pcard">
+      <h2 id="vip-title">Item VIP</h2>
+      <p>Pra comprar, fala com o dono do jogo no clã <b>DONOS DO JOGO</b>. Depois do pagamento tu recebe um código pra liberar aqui.</p>
+      <input id="vip-code-inp" type="text" maxlength="12" placeholder="Teu código aqui" autocomplete="off">
+      <div id="vip-status"></div>
+      <button id="vip-redeem" class="btn" type="button">Tenho um código</button>
+      <button id="vip-close" class="btn alt" type="button">Voltar</button>
     </div>
   </div>
   <div id="modes">
@@ -491,6 +516,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   const G = 1900, J1 = 640, J2 = 560, PW = 28, PH = 40, PX = 90, TH = 40;
   let W = 560, H = 340, K = 1, baseY = 0;
   let totalGems = 0, gemsRun = 0, tm = 0, fx = [], dn = 0, nt = 0, ntShown = -1, skillT = 0, cdT = 0;
+  const FLY_MAX = 10; let flyEnergy = FLY_MAX; // energia de voo do branco (segundos)
   let SKILL_DUR = 20, SKILL_CD = 25;
   const flyEl = document.getElementById('fly');
   let phase = 'sky', nextPortal = 300, portalReq = false, flash = 0, level = 0, xp = 0, gy = 0, kills = 0, spawned = 0, spawnT = 0, hp = 3, gunT = 0, inv = 0, retPortal = false;
@@ -516,7 +542,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     { id: 'red', name: 'Vermelho', rar: 'Comum', price: 20, c: '#e53935', d: '#b71c1c' },
     { id: 'blue', name: 'Azul', rar: 'Raro', price: 50, c: '#1e88e5', d: '#0d47a1' },
     { id: 'green', name: 'Verde', rar: 'Épico', price: 100, c: '#43a047', d: '#1b5e20' },
-    { id: 'white', name: 'Branco', rar: 'Lendário', price: 500, c: '#f4f6fa', d: '#aab4c4' }
+    { id: 'white', name: 'Branco', rar: 'Lendário', price: 500, c: '#f4f6fa', d: '#aab4c4' },
+    { id: 'gold', name: 'Dourado VIP', rar: 'VIP ⭐', price: 0, vip: true, c: '#ffcf3f', d: '#d98200' }
   ];
   let owned = ['red'], equipped = 'red';
   try {
@@ -527,7 +554,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   } catch (e) {}
   const skinOf = () => SKINS.find(s => s.id === equipped) || SKINS[0];
   const menuHero = document.getElementById('menu-hero'), menuHeroChar = document.getElementById('menu-hero-char');
-  function updateMenuHero() { if (!menuHero) return; const s = skinOf(); menuHero.style.setProperty('--hero-c', s.c); menuHero.style.setProperty('--hero-d', s.d); }
+  function updateMenuHero() { if (!menuHero) return; const s = skinOf(); menuHero.style.setProperty('--hero-c', s.c); menuHero.style.setProperty('--hero-d', s.d); menuHero.classList.toggle('gold', s.id === 'gold'); }
   updateMenuHero();
   if (menuHero && menuHeroChar) {
     let heroAngle = 0, heroDrag = null;
@@ -580,7 +607,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     red: { name: '2x Diamantes', icon: '💎', dur: 20, cd: 25, c: '#5fdcff' },
     blue: { name: 'Super Pulo', icon: '⚡', dur: 10, cd: 20, c: '#ffd23f' },
     green: { name: '\u00cdm\u00e3 Supremo', icon: '🧲', dur: 15, cd: 22, c: '#4cd964' },
-    white: { name: 'Voo Livre', icon: '🦅', dur: 15, cd: 25, c: '#fff3b0' }
+    white: { name: 'Voo (energia)', icon: '🦅', dur: 10, cd: 2, c: '#fff3b0' },
+    gold: { name: 'Pulo Triplo', icon: '✨', dur: 10, cd: 20, c: '#ffd23f' }
   };
   const ab = id => skillT > 0 && equipped === id;
   function applySkill() {
@@ -619,9 +647,26 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (!on) { mv.u = mv.d = false; endFlight(); }
   }
   function tickSkill(dt) {
-    if (skillT > 0) { skillT -= dt; if (skillT <= 0) { skillT = 0; cdT = SKILL_CD; onSkill(false); } }
+    if (skillT > 0) {
+      skillT -= dt;
+      if (equipped === 'white') flyEnergy = Math.max(0, skillT);
+      if (skillT <= 0) { skillT = 0; cdT = SKILL_CD; onSkill(false); }
+    }
     else if (cdT > 0) cdT = Math.max(0, cdT - dt);
+    // energia de voo recarrega com o pé numa plataforma (ou no chão do combate)
+    if (equipped === 'white' && player && player.ground) {
+      flyEnergy = Math.min(FLY_MAX, flyEnergy + dt * 1.5);
+      if (skillT > 0) skillT = flyEnergy;
+    }
     updateSkill();
+    updateFlyBar();
+  }
+  function updateFlyBar() {
+    const bar = document.getElementById('fly-energy');
+    if (!bar) return;
+    const show = equipped === 'white' && state === 'playing';
+    bar.style.display = show ? 'block' : 'none';
+    if (show) document.getElementById('fly-energy-fill').style.width = (flyEnergy / FLY_MAX * 100).toFixed(1) + '%';
   }
   try { level = +localStorage.getItem('skyparkour-level') || 0; xp = +localStorage.getItem('skyparkour-xp') || 0; } catch (e) {}
 
@@ -681,7 +726,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
 
   function reset() {
-    dist = 0; speed = 260; score = 0; shown = -1; gemsRun = 0; fx = []; dn = 0; nt = 0; skillT = 0; cdT = 0; applySkill(); flyEl.style.display = 'none'; mv.u = mv.d = false;
+    dist = 0; speed = 260; score = 0; shown = -1; gemsRun = 0; fx = []; dn = 0; nt = 0; skillT = 0; cdT = 0; flyEnergy = FLY_MAX; applySkill(); flyEl.style.display = 'none'; mv.u = mv.d = false; updateFlyBar();
     phase = 'sky'; nextPortal = 300; portalReq = false; flash = 0; ctrl.style.display = 'none'; cHud.style.display = 'none';
     dragonReq = false; nextDragon = DRAGON_AT; dim = 'zombie'; boss = null; fbs = []; kitems = []; keys = 0;
     hud.classList.remove('boss', 'won'); doorBtn.style.display = 'none';
@@ -1450,6 +1495,11 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (ground) dy = cl(-(Math.max(pN.ay, pF.ay) + 2), 0, 3.5);
 
     ctx.save();
+    if (equipped === 'gold') { // brilhos do personagem dourado VIP
+      ctx.fillStyle = '#ffe45e'; ctx.font = '10px system-ui,sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i < 5; i++) { const a = tm * 3 + i * 1.257; ctx.globalAlpha = 0.55 + 0.45 * Math.sin(tm * 6 + i * 2); ctx.fillText('✦', Math.cos(a) * 15, -20 + Math.sin(a) * 15); }
+      ctx.globalAlpha = 1;
+    }
     ctx.translate(0, dy);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const seg = (x0, y0, x1, y1, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
@@ -1578,22 +1628,26 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
   function renderShop() {
     $('shop-bal').textContent = totalGems;
-    $('tab-skins').classList.toggle('on', shopTab === 'skins'); $('tab-weapons').classList.toggle('on', shopTab === 'weapons');
+    $('tab-skins').classList.toggle('on', shopTab === 'skins'); $('tab-weapons').classList.toggle('on', shopTab === 'weapons'); $('tab-compras').classList.toggle('on', shopTab === 'compras');
     if (shopTab === 'weapons') { shopList.innerHTML = WEAPONS.filter(w => !w.exclusive).map(shopWeaponRow).join(''); return; }
+    if (shopTab === 'compras') { renderCompras(); return; }
     shopList.innerHTML = SKINS.map(s => {
       const price = '<div class="price"><span class="gem-ico"></span>' + s.price + '</div>';
       if (s.id === 'red') return rowHtml(s, '<div class="price" style="opacity:.45"><span class="gem-ico"></span>' + s.price + '</div><span class="own">Já desbloqueado</span>');
       if (owned.includes(s.id)) return rowHtml(s, '<span class="own">Adquirido</span>');
+      if (s.vip) return rowHtml(s, '<span class="lock">🔒 VIP</span><div class="price">R$ 10</div><button class="btn mini" type="button" data-goto-compras="1">Comprar</button>');
       return rowHtml(s, price + '<button class="btn mini" type="button" data-id="' + s.id + '"' + (totalGems < s.price ? ' disabled' : '') + '>Comprar</button>');
     }).join('');
   }
   function renderChars() {
-    charsList.innerHTML = SKINS.filter(s => owned.includes(s.id)).map(s =>
-      rowHtml(s, equipped === s.id ? '<span class="own">✓ Equipado</span>' : '<button class="btn mini" type="button" data-id="' + s.id + '">Equipar</button>')).join('');
+    charsList.innerHTML = SKINS.filter(s => owned.includes(s.id) || s.vip).map(s => {
+      if (!owned.includes(s.id)) return rowHtml(s, '<span class="lock">🔒 VIP</span><div class="price">R$ 10</div>');
+      return rowHtml(s, equipped === s.id ? '<span class="own">✓ Equipado</span>' : '<button class="btn mini" type="button" data-id="' + s.id + '">Equipar</button>');
+    }).join('');
   }
   function buy(id) {
     const s = SKINS.find(x => x.id === id);
-    if (!s || owned.includes(id) || totalGems < s.price) return;
+    if (!s || s.vip || owned.includes(id) || totalGems < s.price) return;
     totalGems -= s.price; owned.push(id); saveSkins(); sfx('gem');
     menuGems.textContent = 'Diamantes: ' + totalGems;
     renderShop();
@@ -1609,6 +1663,129 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('close-shop').addEventListener('click', () => { shopP.style.display = 'none'; });
   $('close-chars').addEventListener('click', () => { charsP.style.display = 'none'; });
   [shopP, charsP, weaponsP].forEach(p => p.addEventListener('click', e => { if (e.target === p) p.style.display = 'none'; }));
+
+  // ---------- Aba Compras: presente diário + itens VIP ----------
+  // Estado VIP/dia salvo no aparelho e sincronizado no perfil (Firebase).
+  let vip = { name: false, gold: false, daily: '' };
+  try { const v = JSON.parse(localStorage.getItem('skyparkour-vip') || 'null'); if (v) vip = { name: !!v.name, gold: !!v.gold, daily: String(v.daily || '') }; } catch (e) {}
+  if (vip.gold && !owned.includes('gold')) owned.push('gold');
+  function saveVip() { try { localStorage.setItem('skyparkour-vip', JSON.stringify(vip)); } catch (e) {} }
+  const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const VIP_ITEMS = [
+    { id: 'name', icon: '⭐', title: 'Nome exclusivo', desc: 'Selo ⭐ e nome dourado no ranking, no lobby, na arena e no clã', price: 'R$ 5' },
+    { id: 'gold', icon: '✨', title: 'Personagem Dourado VIP', desc: 'Brilhante, habilidade Pulo Triplo e 100 de vida na batalha', price: 'R$ 10' },
+    { id: 'gems', icon: '💎', title: '1.000 diamantes', desc: 'Cai na hora na tua conta pra gastar na lojinha', price: 'R$ 10' }
+  ];
+  function shopToast(txt) {
+    const t = $('shop-toast'); t.textContent = txt;
+    t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
+    setTimeout(() => t.classList.remove('pop'), 1700);
+  }
+  function renderCompras() {
+    const got = vip.daily === todayStr();
+    let html = '<div class="srow"><div class="gift-ico">🎁</div><div class="si"><b>Presente diário</b><span class="dm">50 diamantes grátis, todo dia!</span></div><div class="sr">' +
+      (got ? '<span class="own">✓ Coletado</span><span class="lock">Volta amanhã!</span>'
+           : '<div class="price"><span class="gem-ico"></span>+50</div><button class="btn mini" type="button" data-gift="1">Resgatar</button>') +
+      '</div></div>';
+    html += VIP_ITEMS.map(it => {
+      const has = (it.id === 'name' && vip.name) || (it.id === 'gold' && vip.gold);
+      const right = has ? '<span class="own">✓ Adquirido</span>'
+        : '<div class="price">' + it.price + '</div><button class="btn mini" type="button" data-vip="' + it.id + '">Comprar</button>';
+      const ico = it.id === 'gold' ? pvHtml(SKINS.find(x => x.id === 'gold')) : '<div class="gift-ico">' + it.icon + '</div>';
+      return '<div class="srow">' + ico + '<div class="si"><b>' + it.title + '</b><span class="rar r-gold">VIP ⭐</span><span class="dm">' + it.desc + '</span></div><div class="sr">' + right + '</div></div>';
+    }).join('');
+    html += '<div class="hint">Pagamento combinado com o dono do jogo no clã DONOS DO JOGO. Depois de pagar, tu recebe um código pra liberar o item aqui.</div>';
+    shopList.innerHTML = html;
+    checkDailyFromCloud();
+  }
+  let dailyCloudChecked = '';
+  async function checkDailyFromCloud() {
+    // se o presente de hoje já foi pego em outro navegador com o mesmo perfil, bloqueia aqui também
+    if (dailyCloudChecked === todayStr() || vip.daily === todayStr()) return;
+    dailyCloudChecked = todayStr();
+    try {
+      const prof = await fbReq('players/' + onlineProfile.code, 'GET');
+      if (prof && prof.dailyGift === todayStr()) { vip.daily = todayStr(); saveVip(); if (shopTab === 'compras') renderCompras(); }
+      if (prof && (prof.vipName || prof.vipGold)) {
+        let changed = false;
+        if (prof.vipName && !vip.name) { vip.name = true; changed = true; }
+        if (prof.vipGold && !vip.gold) { vip.gold = true; if (!owned.includes('gold')) owned.push('gold'); changed = true; }
+        if (changed) { saveVip(); saveSkins(); if (shopTab === 'compras') renderCompras(); }
+      }
+    } catch (e) {}
+  }
+  async function claimDailyGift() {
+    if (vip.daily === todayStr()) { renderCompras(); return; }
+    try { // confere na nuvem antes de pagar (mesmo perfil em outro navegador)
+      const prof = await fbReq('players/' + onlineProfile.code, 'GET');
+      if (prof && prof.dailyGift === todayStr()) { vip.daily = todayStr(); saveVip(); renderCompras(); shopToast('Já coletado hoje!'); return; }
+    } catch (e) {}
+    vip.daily = todayStr(); saveVip();
+    totalGems += 50; saveSkins();
+    menuGems.textContent = 'Diamantes: ' + totalGems;
+    sfx('gem'); shopToast('+50 💎');
+    renderShop();
+    try { await fbReq('players/' + onlineProfile.code + '/dailyGift', 'PUT', vip.daily); } catch (e) {}
+    if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
+  }
+  // Códigos VIP: PREFIXO-XXXXXX, último caractere é verificação (hash ofuscado).
+  // Proteção fraca (roda no aparelho): o registro no Firebase impede reusar o mesmo código.
+  const VIP_PREFIX = { name: 'NOME', gold: 'OURO', gems: 'GEMA' };
+  const VIP_AL = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function vipHash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = (((h * 33) ^ str.charCodeAt(i)) >>> 0); return h; }
+  function vipCodeItem(code) {
+    const m = /^([A-Z]+)-([A-Z0-9]{6})$/.exec(String(code || '').trim().toUpperCase());
+    if (!m) return null;
+    const item = Object.keys(VIP_PREFIX).find(k => VIP_PREFIX[k] === m[1]);
+    if (!item) return null;
+    const salt = 'sky' + 'vip' + '2026' + 'dono';
+    const check = VIP_AL[vipHash(salt + item + m[2].slice(0, 5)) % VIP_AL.length];
+    return check === m[2][5] ? item : null;
+  }
+  let vipModalItem = null;
+  function openVipModal(itemId) {
+    vipModalItem = itemId;
+    const it = VIP_ITEMS.find(x => x.id === itemId);
+    $('vip-title').textContent = it.title + ' — ' + it.price;
+    $('vip-code-inp').value = '';
+    $('vip-status').textContent = '';
+    $('vip-modal').style.display = 'flex';
+  }
+  async function redeemVipCode() {
+    const inp = $('vip-code-inp'), st = $('vip-status');
+    const code = String(inp.value || '').trim().toUpperCase();
+    const item = vipCodeItem(code);
+    if (!item) { st.textContent = 'Código inválido. Confere e tenta de novo.'; st.style.color = '#d92d20'; return; }
+    if (item !== vipModalItem) { st.textContent = 'Esse código é de outro item!'; st.style.color = '#d92d20'; return; }
+    if ((item === 'name' && vip.name) || (item === 'gold' && vip.gold)) { st.textContent = 'Tu já tem esse item!'; st.style.color = '#2f7be0'; return; }
+    st.textContent = 'Conferindo código...'; st.style.color = '#2f7be0';
+    const key = 'vip' + vipHash(code).toString(36);
+    try {
+      const used = await fbReq('redeemed/' + key, 'GET');
+      if (used) { st.textContent = 'Esse código já foi usado.'; st.style.color = '#d92d20'; return; }
+      await fbReq('redeemed/' + key, 'PUT', { by: onlineProfile.code, item: item, ts: Date.now() });
+    } catch (e) { st.textContent = 'Sem internet pra conferir o código. Tenta de novo.'; st.style.color = '#d92d20'; return; }
+    if (item === 'name') vip.name = true;
+    if (item === 'gold') { vip.gold = true; if (!owned.includes('gold')) owned.push('gold'); }
+    if (item === 'gems') totalGems += 1000;
+    saveVip(); saveSkins();
+    menuGems.textContent = 'Diamantes: ' + totalGems;
+    sfx('gem');
+    $('vip-modal').style.display = 'none';
+    shopToast(item === 'gems' ? '+1.000 💎' : 'VIP liberado! ⭐');
+    renderShop();
+    if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
+  }
+  $('vip-redeem').addEventListener('click', redeemVipCode);
+  $('vip-close').addEventListener('click', () => { $('vip-modal').style.display = 'none'; });
+  $('vip-modal').addEventListener('click', e => { if (e.target === $('vip-modal')) $('vip-modal').style.display = 'none'; });
+  shopList.addEventListener('click', e => {
+    if (e.target.closest('button[data-gift]')) { claimDailyGift(); return; }
+    const vb = e.target.closest('button[data-vip]');
+    if (vb) { openVipModal(vb.dataset.vip); return; }
+    if (e.target.closest('button[data-goto-compras]')) { shopTab = 'compras'; renderShop(); }
+  });
+  $('tab-compras').addEventListener('click', () => { shopTab = 'compras'; renderShop(); });
 
   // ---------- Armas: lojinha e equipar ----------
   const gunSvg = w => '<svg viewBox="0 0 48 28" aria-hidden="true"><rect x="3" y="6" width="' + (30 + w.ext) + '" height="9" rx="2.4" fill="' + w.c + '"' + (w.outline ? ' stroke="#fff" stroke-width="1"' : '') + '/><rect x="8" y="13" width="10" height="12" rx="2.4" fill="' + w.c + '"' + (w.outline ? ' stroke="#fff" stroke-width="1"' : '') + '/><rect x="3" y="9" width="5" height="3.5" rx="1" fill="#000" opacity=".3"/></svg>';
@@ -1733,7 +1910,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     red: { label: 'Vermelho', color: '#e53935' },
     blue: { label: 'Azul', color: '#1e88e5' },
     green: { label: 'Verde', color: '#43a047' },
-    white: { label: 'Branco', color: '#94a3b8' }
+    white: { label: 'Branco', color: '#94a3b8' },
+    gold: { label: 'Dourado VIP', color: '#d98200' }
   };
   const PROFANITY_BAD = ['fdp', 'porra', 'caralho', 'buceta', 'piroca', 'cacete', 'merda', 'arrombado', 'corno', 'puta', 'viado'];
 
@@ -1803,6 +1981,15 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   async function syncMyProfileToCloud() {
     if (!onlineProfile.code) return;
+    try { // não apaga VIP/presente já registrados na nuvem (outro navegador, mesmo perfil)
+      const cur = await fbReq('players/' + onlineProfile.code, 'GET');
+      if (cur) {
+        if (cur.vipName && !vip.name) vip.name = true;
+        if (cur.vipGold && !vip.gold) { vip.gold = true; if (!owned.includes('gold')) owned.push('gold'); saveSkins(); }
+        if (cur.dailyGift && cur.dailyGift > vip.daily) vip.daily = cur.dailyGift;
+        saveVip();
+      }
+    } catch (e) {}
     const payload = {
       code: onlineProfile.code,
       name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador',
@@ -1811,6 +1998,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       skin: equipped || 'red',
       weapon: equippedW || 'pistol',
       clanId: onlineProfile.clanId || '',
+      vipName: vip.name ? 1 : 0,
+      vipGold: vip.gold ? 1 : 0,
+      dailyGift: vip.daily || '',
       updatedAt: Date.now()
     };
     try {
@@ -1934,7 +2124,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
           '<div class="on-rank-pos' + rc + '">' + medal + '</div>' +
           '<span class="rk-dot" style="background:' + sk.color + '" title="' + sk.label + '"></span>' +
           '<div class="on-p-info">' +
-            '<div class="on-p-name">' + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
+            '<div class="on-p-name' + (p.vipName ? ' vip-name' : '') + '">' + (p.vipName ? '⭐ ' : '') + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
             '<div class="on-p-sub">Nível ' + (Number(p.level) || 0) + ' • ' + cleanText(p.code || '', 10) + '</div>' +
           '</div>' +
           '<div class="on-p-pts">' + fmt(p.best) + '<span style="font-size:10px;font-weight:800;color:#5b7394"> pts</span></div>' +
@@ -1988,7 +2178,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
           const sk = SKIN_META[p.skin] || SKIN_META.red;
           return '<div class="on-list-item">' +
             '<div class="on-p-info">' +
-              '<div class="on-p-name">' + cleanText(p.name || 'Jogador', 16) + '</div>' +
+              '<div class="on-p-name' + (p.vipName ? ' vip-name' : '') + '">' + (p.vipName ? '⭐ ' : '') + cleanText(p.name || 'Jogador', 16) + '</div>' +
               '<div class="on-p-sub">' + code + ' • Nível ' + (Number(p.level) || 0) + ' • Skin ' + sk.label + '</div>' +
             '</div>' +
             '<div class="on-p-pts" style="margin-right:4px">' + (Number(p.best) || 0) + ' pts</div>' +
@@ -2146,7 +2336,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
               const dt = new Date(Number(m.ts) || Date.now());
               const hh = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
               return '<div class="on-msg' + (mine ? ' me' : '') + '">' +
-                '<div class="on-msg-top"><span>' + cleanText(m.sender || 'Jogador', 16) + (mine ? ' (Você)' : '') + '</span><span>' + hh + '</span></div>' +
+                '<div class="on-msg-top"><span' + (m.vip ? ' class="vip-name"' : '') + '>' + (m.vip ? '⭐ ' : '') + cleanText(m.sender || 'Jogador', 16) + (mine ? ' (Você)' : '') + '</span><span>' + hh + '</span></div>' +
                 '<div class="on-msg-txt">' + filterChat(cleanText(m.text || '', 140)) + '</div>' +
               '</div>';
             }).join('');
@@ -2168,6 +2358,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         await fbReq('clans/' + cid + '/messages', 'POST', {
           code: onlineProfile.code,
           sender: onlineProfile.name || 'Jogador',
+          vip: vip.name ? 1 : 0,
           text: filterChat(raw),
           ts: Date.now()
         });
@@ -2242,7 +2433,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   const BT_Q = ['################', '#...............', '#..##.....#.....', '#..#......##....', '#.....#.........', '#....#....###...', '#....#..........', '#......##....#..', '#..#............', '#.....#....##...', '#...............'];
   const btWall = [];
   for (let r = 0; r < BT_R; r++) { const q = BT_Q[r < 11 ? r : 21 - r]; const row = []; for (let c = 0; c < BT_C; c++) row.push(q[c < 16 ? c : 31 - c] === '#'); btWall.push(row); }
-  const BT_HP = { red: 50, blue: 75, green: 90, white: 110 };
+  const BT_HP = { red: 50, blue: 75, green: 90, white: 110, gold: 100 };
   const BT_BUSHES = [[250,190],[1030,190],[250,690],[1030,690],[640,150],[640,730],[180,440],[1100,440],[430,300],[850,580],[850,300],[430,580]].map(p=>({x:p[0],y:p[1],rx:74,ry:46}));
   const btBushAt = (x,y) => { for (let i=0;i<BT_BUSHES.length;i++){ const b=BT_BUSHES[i],dx=(x-b.x)/b.rx,dy=(y-b.y)/b.ry; if (dx*dx+dy*dy<=1) return i; } return -1; };
   const btHiddenFrom = (f, viewer) => { if (!f.alive || f===viewer || f.revealT>0) return false; const bi=btBushAt(f.x,f.y); if (bi<0) return false; if (btBushAt(viewer.x,viewer.y)===bi) return false; return Math.hypot(f.x-viewer.x,f.y-viewer.y)>95; };
@@ -2336,7 +2527,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function btNew() {
     const fs = [], cx = BT_WW / 2, cy = BT_WH / 2;
-    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red' }];
+    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', vip: vip.name ? 1 : 0 }];
     const myIdx = Math.max(0, roster.findIndex(r => r.code === (mp.myCode || onlineProfile.code)));
     // ordem local: eu primeiro (câmera/HUD), depois os outros humanos, depois bots até 10
     const order = [myIdx];
@@ -2351,9 +2542,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const sk = SKINS.find(x => x.id === skinId) || SKINS[0];
       const maxHp = BT_HP[sk.id] || 50;
       fs[localPos] = {
-        id: localPos, gid, code: isHumanSlot ? roster[gid].code : '', isP, isHuman, isHost: mp.active && gid === 0,
+        id: localPos, gid, code: isHumanSlot ? roster[gid].code : '', isP, isHuman, isHost: mp.active && gid === 0, vip: isHumanSlot ? (roster[gid].vip ? 1 : 0) : 0, skinId: sk.id,
         name: isP ? 'Você' : isHuman ? (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador') : 'Zumbi ' + gid,
-        netName: isHumanSlot ? (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador') : 'Zumbi ' + gid,
+        netName: isHumanSlot ? ((roster[gid].vip ? '⭐ ' : '') + (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador')) : 'Zumbi ' + gid,
         x: pos.x, y: pos.y, tx: pos.x, ty: pos.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - pos.y, cx - pos.x), face: -Math.PI / 2,
         hp: maxHp, maxHp, dmg: isHumanSlot ? BT_DMG : BT_ZDMG, orbs: 0, calmT: 0, revealT: 0, seenAtk: 0,
         r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1, dmgSeq: 0, lastDmg: 0, gas: 0,
@@ -2909,6 +3100,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     // sombra no chão
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 3, 15, 6, 0, 0, 6.2832); ctx.fill();
     if (f.isP) { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 3, 19, 8, 0, 0, 6.2832); ctx.stroke(); }
+    if (f.skinId === 'gold') { ctx.fillStyle = '#ffe45e'; ctx.font = '11px system-ui,sans-serif'; ctx.textAlign = 'center'; for (let i = 0; i < 4; i++) { const a = tm_ * 3.4 + i * 1.571 + f.seed; ctx.globalAlpha = (0.5 + 0.5 * Math.sin(tm_ * 6 + i * 2)) * baseA; ctx.fillText('✦', Math.cos(a) * 16, -26 + Math.sin(a) * 16); } ctx.globalAlpha = baseA; }
     ctx.translate(0, -bob);
     // pernas
     ctx.lineCap = 'round'; ctx.lineWidth = 5.4; ctx.strokeStyle = f.isP ? '#f7f9fc' : '#3a3f4a';
@@ -2957,7 +3149,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(sx - w / 2 - 1, by - 1, w + 2, 7 * sc + 2, 3);
     ctx.fillStyle = f.isP ? '#4aa3ff' : hp > 0.5 ? '#5ed35e' : hp > 0.25 ? '#ffcb2f' : '#ff4d4d'; rr(sx - w / 2, by, Math.max(2, w * hp), 5 * sc + 1, 2);
     ctx.textAlign = 'center';
-    if (f.isP || f.isHuman) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(12 * sc) + 'px system-ui,sans-serif'; ctx.fillText((f.isHost ? '👑 ' : '') + f.name, sx, by - 5 * sc); }
+    if (f.isP || f.isHuman) { ctx.fillStyle = f.vip ? '#ffe45e' : '#fff'; ctx.font = '800 ' + Math.round(12 * sc) + 'px system-ui,sans-serif'; ctx.fillText((f.isHost ? '👑 ' : '') + (f.vip ? '⭐ ' : '') + f.name, sx, by - 5 * sc); }
     if (f.orbs > 0) { ctx.fillStyle = '#fff'; ctx.font = '800 ' + Math.round(11 * sc) + 'px system-ui,sans-serif'; ctx.fillText('🔴×' + f.orbs, sx, by - ((f.isP || f.isHuman) ? 19 : 5) * sc); }
   }
 
@@ -3277,7 +3469,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // lobby de batalha / equipe por código
   const battleLobbyEl = $('battle-lobby');
   let teamCode = '', teamRole = '', blPoll = null, teamMembers = [], teamJoinedAt = 0, lastMatchSeen = 0;
-  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', updatedAt: Date.now() });
+  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', vip: vip.name ? 1 : 0, updatedAt: Date.now() });
   const blSkinColor = id => (SKINS.find(s => s.id === id) || SKINS[0]).c;
   const BL_CLOUD_SVG = '<svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg>';
   function blSlotHtml(member, isOwner) {
@@ -3286,7 +3478,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const mine = member.code === onlineProfile.code;
     return '<div class="bl-slot' + (isOwner ? ' owner' : '') + '">' + (isOwner ? '<div class="bl-owner">👑 Dono da equipe</div>' : '') +
       '<div class="bl-char">' + humanPv(blSkinColor(member.skin)) + '</div>' + BL_CLOUD_SVG +
-      '<div class="bl-name">' + nm.replace(/</g, '&lt;') + (mine ? ' (você)' : '') + '</div></div>';
+      '<div class="bl-name' + (member.vip ? ' vip-name' : '') + '">' + (member.vip ? '⭐ ' : '') + nm.replace(/</g, '&lt;') + (mine ? ' (você)' : '') + '</div></div>';
   }
   function blRender() {
     const box = $('bl-clouds');
@@ -3478,7 +3670,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function jump() {
     if (state !== 'playing') return;
-    if (player.jumps < 2 && !ab('white')) {
+    const maxJumps = ab('gold') ? 3 : 2;
+    if (player.jumps < maxJumps && !ab('white')) {
       sfx(player.jumps === 0 ? 'jump' : 'djump');
       player.vy = ab('blue') ? (player.jumps === 0 ? -540 : -640) : (player.jumps === 0 ? -J1 : -J2);
       player.jumps++; player.ground = false;
@@ -3487,8 +3680,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function activate() {
     if (state !== 'playing' || skillT > 0 || cdT > 0) return;
+    if (equipped === 'white' && flyEnergy <= 0.25) return; // sem energia: pousa numa plataforma pra recarregar
     sfx('skill');
-    skillT = SKILL_DUR; onSkill(true); updateSkill();
+    skillT = equipped === 'white' ? flyEnergy : SKILL_DUR; onSkill(true); updateSkill(); updateFlyBar();
   }
 
   function updateSkill() {
