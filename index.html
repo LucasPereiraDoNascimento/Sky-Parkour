@@ -124,6 +124,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #vip-modal .pcard{max-width:330px;}
 #vip-modal p{font-size:15px;font-weight:700;color:#40536b;line-height:1.45;}
 #vip-code-inp{width:100%;box-sizing:border-box;border:2px solid #cbd9eb;border-radius:12px;padding:11px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;text-align:center;color:#12315a;outline:none;}
+#vip-modal .vip-pix-hint{font-size:13px;margin:10px 0 6px;}
+#vip-pix-inp{width:100%;box-sizing:border-box;border:2px solid #cbd9eb;border-radius:12px;padding:11px;font:inherit;font-size:16px;font-weight:800;text-align:center;color:#12315a;outline:none;margin-bottom:10px;}
 #vip-status{min-height:20px;margin-top:8px;font-size:14px;font-weight:800;color:#2f7be0;}
 #shop-toast{position:absolute;left:50%;top:18%;transform:translate(-50%,0);z-index:9;display:none;padding:10px 20px;border-radius:99px;background:linear-gradient(180deg,#ffd54a,#f5a623);color:#5a3a00;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;}
 #shop-toast.pop{display:block;animation:toast-pop 1.6s ease forwards;}
@@ -404,10 +406,13 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   <div id="vip-modal">
     <div class="pcard">
       <h2 id="vip-title">Item VIP</h2>
-      <p>Pra comprar, fala com o dono do jogo no clã <b>DONOS DO JOGO</b>. Depois do pagamento tu recebe um código pra liberar aqui.</p>
+      <p>Aperta <b>Enviar pedido</b> que o dono do jogo recebe aqui mesmo, sem precisar de clã. Aí tu paga no Pix combinado com ele e aguarda a liberação. Se tu já tiver um código, digita ele aqui embaixo.</p>
+      <p class="vip-pix-hint"><b>Nome que vai aparecer no Pix</b> (opcional). Se quem vai pagar é outra pessoa, escreve o nome dela aqui pra o dono reconhecer o Pix.</p>
+      <input id="vip-pix-inp" type="text" maxlength="60" placeholder="Ex.: nome do pai ou da mãe" autocomplete="off">
       <input id="vip-code-inp" type="text" maxlength="12" placeholder="Teu código aqui" autocomplete="off">
       <div id="vip-status"></div>
-      <button id="vip-redeem" class="btn" type="button">Tenho um código</button>
+      <button id="vip-order" class="btn" type="button">Enviar pedido</button>
+      <button id="vip-redeem" class="btn alt" type="button">Tenho um código</button>
       <button id="vip-close" class="btn alt" type="button">Voltar</button>
     </div>
   </div>
@@ -1690,13 +1695,18 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     html += VIP_ITEMS.map(it => {
       const has = (it.id === 'name' && vip.name) || (it.id === 'gold' && vip.gold);
       const right = has ? '<span class="own">✓ Adquirido</span>'
-        : '<div class="price">' + it.price + '</div><button class="btn mini" type="button" data-vip="' + it.id + '">Comprar</button>';
+        : (myPendingOrders[it.id] ? '<span class="lock">⏳ Pedido enviado</span><span class="lock">aguardando liberação</span>'
+        : '<div class="price">' + it.price + '</div><button class="btn mini" type="button" data-vip="' + it.id + '">Comprar</button>');
       const ico = it.id === 'gold' ? pvHtml(SKINS.find(x => x.id === 'gold')) : '<div class="gift-ico">' + it.icon + '</div>';
       return '<div class="srow">' + ico + '<div class="si"><b>' + it.title + '</b><span class="rar r-gold">VIP ⭐</span><span class="dm">' + it.desc + '</span></div><div class="sr">' + right + '</div></div>';
     }).join('');
-    html += '<div class="hint">Pagamento combinado com o dono do jogo no clã DONOS DO JOGO. Depois de pagar, tu recebe um código pra liberar o item aqui.</div>';
+    html += '<div class="hint">Pra comprar, aperta Comprar e envia o pedido aqui mesmo no jogo, sem precisar de clã. O pagamento é no Pix combinado com o dono; depois que ele confirmar, o item libera sozinho aqui.</div>';
+    if (onlineProfile.code === OWNER_CODE) html += '<div id="orders-panel"><div class="hint">📥 Pedidos: carregando...</div></div>';
     shopList.innerHTML = html;
     checkDailyFromCloud();
+    checkGrants();
+    refreshMyPending();
+    if (onlineProfile.code === OWNER_CODE) loadOrdersPanel();
   }
   let dailyCloudChecked = '';
   async function checkDailyFromCloud() {
@@ -1748,6 +1758,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const it = VIP_ITEMS.find(x => x.id === itemId);
     $('vip-title').textContent = it.title + ' — ' + it.price;
     $('vip-code-inp').value = '';
+    $('vip-pix-inp').value = '';
     $('vip-status').textContent = '';
     $('vip-modal').style.display = 'flex';
   }
@@ -1776,10 +1787,172 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     renderShop();
     if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
   }
+
+  // ---------- Pedidos de compra (sem clã, sem expor telefone) ----------
+  // Comprador envia pedido -> dono vê no painel e libera -> concessão cai no perfil do comprador.
+  // Identificação do dono é só pelo código de perfil no aparelho (proteção fraca, igual aos códigos VIP).
+  const OWNER_CODE = 'SKY-U76M';
+  let myPendingOrders = {};
+  let ordersCache = {};
+  const escHtml = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const itemTitle = id => { const it = VIP_ITEMS.find(x => x.id === id); return it ? it.title : id; };
+
+  async function refreshMyPending() {
+    try {
+      const all = await fbReq('orders', 'GET');
+      const mine = {};
+      if (all) Object.values(all).forEach(o => {
+        if (o && o.buyerCode === onlineProfile.code && o.status === 'pendente') mine[o.item] = true;
+      });
+      if (JSON.stringify(mine) !== JSON.stringify(myPendingOrders)) {
+        myPendingOrders = mine;
+        if (shopTab === 'compras' && shopP.style.display !== 'none') renderCompras();
+      }
+    } catch (e) {}
+  }
+
+  async function placeOrder() {
+    const st = $('vip-status');
+    const it = VIP_ITEMS.find(x => x.id === vipModalItem);
+    if (!it) return;
+    if ((it.id === 'name' && vip.name) || (it.id === 'gold' && vip.gold)) {
+      st.textContent = 'Tu já tem esse item!'; st.style.color = '#2f7be0'; return;
+    }
+    st.textContent = 'Enviando pedido...'; st.style.color = '#2f7be0';
+    try {
+      const all = await fbReq('orders', 'GET');
+      const dup = all && Object.values(all).some(o => o && o.buyerCode === onlineProfile.code && o.item === it.id && o.status === 'pendente');
+      if (dup) {
+        myPendingOrders[it.id] = true;
+        st.textContent = 'Tu já tem um pedido desse item aguardando. Não precisa enviar de novo!';
+        st.style.color = '#2f7be0';
+        renderShop();
+        return;
+      }
+      const id = onlineProfile.code.replace(/[^A-Z0-9]/gi, '') + '-' + it.id + '-' + Date.now().toString(36);
+      const pixName = String(($('vip-pix-inp') || {}).value || '').trim().slice(0, 60);
+      await fbReq('orders/' + id, 'PUT', {
+        buyerCode: onlineProfile.code,
+        buyerName: onlineProfile.name || 'Jogador',
+        pixName: pixName,
+        item: it.id,
+        price: it.price,
+        ts: Date.now(),
+        status: 'pendente'
+      });
+      myPendingOrders[it.id] = true;
+      st.textContent = '✅ Pedido enviado! Paga no Pix combinado com o dono e aguarda: quando ele confirmar, o item libera sozinho aqui no jogo. Se puder, escreve teu nome do jogo na descrição do Pix.';
+      st.style.color = '#1b7a3d';
+      sfx('gem');
+      renderShop();
+    } catch (e) {
+      st.textContent = 'Sem internet pra enviar o pedido. Tenta de novo.';
+      st.style.color = '#d92d20';
+    }
+  }
+
+  async function loadOrdersPanel() {
+    const panel = $('orders-panel');
+    if (!panel) return;
+    try {
+      const all = await fbReq('orders', 'GET');
+      ordersCache = all || {};
+      const pend = Object.keys(ordersCache)
+        .map(id => ({ id, ...ordersCache[id] }))
+        .filter(o => o.status === 'pendente')
+        .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      let html = '<div class="hint" style="font-weight:bold">📥 Pedidos aguardando (' + pend.length + ')</div>';
+      html += '<div class="hint">⚠️ Só libera depois de conferir o Pix: valor certo e nome batendo com o pedido.</div>';
+      if (!pend.length) html += '<div class="hint">Nenhum pedido por enquanto. Quando alguém quiser comprar, aparece aqui.</div>';
+      html += pend.map(o => {
+        const when = o.ts ? new Date(o.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+        return '<div class="srow"><div class="gift-ico">🛒</div><div class="si"><b>' + escHtml(o.buyerName || 'Jogador') + '</b>' +
+          '<span class="dm">' + escHtml(itemTitle(o.item)) + ' — ' + escHtml(o.price || '') + (when ? ' • ' + when : '') + '</span>' +
+          '<span class="dm">Pix em nome de: ' + escHtml(o.pixName || 'não informado') + '</span></div>' +
+          '<div class="sr"><button class="btn mini" type="button" data-order-ok="' + escHtml(o.id) + '">Liberar</button>' +
+          '<button class="btn mini alt" type="button" data-order-no="' + escHtml(o.id) + '">Recusar</button></div></div>';
+      }).join('');
+      panel.innerHTML = html;
+    } catch (e) {
+      panel.innerHTML = '<div class="hint">📥 Pedidos: sem internet pra carregar agora.</div>';
+    }
+  }
+
+  async function decideOrder(id, approve) {
+    const o = ordersCache[id];
+    if (!o || o.status !== 'pendente') return;
+    try {
+      if (approve) {
+        // concessão pro comprador aplicar no aparelho dele
+        await fbReq('grants/' + o.buyerCode + '/' + id, 'PUT', { item: o.item, ts: Date.now(), applied: false });
+        // nome/dourado também ficam marcados no perfil, pros outros jogadores verem
+        if (o.item === 'name' || o.item === 'gold') {
+          try {
+            const prof = await fbReq('players/' + o.buyerCode, 'GET');
+            if (prof) {
+              if (o.item === 'name') prof.vipName = 1;
+              if (o.item === 'gold') prof.vipGold = 1;
+              await fbReq('players/' + o.buyerCode, 'PUT', prof);
+            }
+          } catch (e) {}
+        }
+      }
+      await fbReq('orders/' + id, 'PATCH', { status: approve ? 'liberado' : 'recusado', decidedAt: Date.now() });
+      o.status = approve ? 'liberado' : 'recusado';
+      shopToast(approve ? 'Item liberado pra ' + (o.buyerName || 'jogador') + '! 🎉' : 'Pedido recusado');
+      loadOrdersPanel();
+    } catch (e) {
+      shopToast('Sem internet. Tenta de novo.');
+    }
+  }
+
+  let grantsChecking = false;
+  async function checkGrants() {
+    if (grantsChecking || !onlineProfile.code) return;
+    grantsChecking = true;
+    try {
+      const grants = await fbReq('grants/' + onlineProfile.code, 'GET');
+      if (grants) {
+        let applied = [];
+        try { applied = JSON.parse(localStorage.getItem('skyparkour-grants-applied') || '[]'); } catch (e) {}
+        let changed = false;
+        for (const gid of Object.keys(grants)) {
+          if (applied.includes(gid)) continue;
+          const g = grants[gid];
+          if (!g || !g.item) continue;
+          if (g.item === 'name') vip.name = true;
+          if (g.item === 'gold') { vip.gold = true; if (!owned.includes('gold')) owned.push('gold'); }
+          if (g.item === 'gems') totalGems += 1000;
+          applied.push(gid);
+          changed = true;
+          try { await fbReq('grants/' + onlineProfile.code + '/' + gid + '/applied', 'PUT', true); } catch (e) {}
+        }
+        if (changed) {
+          try { localStorage.setItem('skyparkour-grants-applied', JSON.stringify(applied)); } catch (e) {}
+          saveVip(); saveSkins();
+          menuGems.textContent = 'Diamantes: ' + totalGems;
+          sfx('gem');
+          shopToast('🎉 Teu item foi liberado!');
+          if (shopTab === 'compras') renderCompras();
+          if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
+        }
+      }
+    } catch (e) {}
+    grantsChecking = false;
+  }
+  // confere liberações ao abrir o jogo e de tempos em tempos
+  setTimeout(() => { checkGrants(); refreshMyPending(); }, 2000);
+  setInterval(() => { checkGrants(); }, 30000);
+
+  $('vip-order').addEventListener('click', placeOrder);
   $('vip-redeem').addEventListener('click', redeemVipCode);
   $('vip-close').addEventListener('click', () => { $('vip-modal').style.display = 'none'; });
   $('vip-modal').addEventListener('click', e => { if (e.target === $('vip-modal')) $('vip-modal').style.display = 'none'; });
   shopList.addEventListener('click', e => {
+    const okB = e.target.closest('button[data-order-ok]');
+    if (okB) { decideOrder(okB.dataset.orderOk, true); return; }
+    const noB = e.target.closest('button[data-order-no]');
+    if (noB) { decideOrder(noB.dataset.orderNo, false); return; }
     if (e.target.closest('button[data-gift]')) { claimDailyGift(); return; }
     const vb = e.target.closest('button[data-vip]');
     if (vb) { openVipModal(vb.dataset.vip); return; }
