@@ -115,7 +115,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .pv::after{content:"";position:absolute;left:16px;top:7px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 70% 50%,#222 0 2.6px,#fff 2.7px);box-shadow:0 0 0 1px rgba(0,0,0,.2);}
 .si{flex:1;display:flex;flex-direction:column;gap:3px;font-size:17px;}
 .rar{align-self:flex-start;font-size:11px;font-weight:800;color:#fff;padding:2px 8px;border-radius:99px;}
-.r-red{background:#8a93a3;}.r-blue{background:#1e88e5;}.r-green{background:#8e44ad;}.r-white{background:#e0a200;}.r-gold{background:linear-gradient(90deg,#d98200,#ffb700);}
+.r-red{background:#8a93a3;}.r-blue{background:#1e88e5;}.r-green{background:#8e44ad;}.r-white{background:#e0a200;}.r-gold{background:linear-gradient(90deg,#d98200,#ffb700);}.r-roxo{background:linear-gradient(90deg,#7c3aed,#d946ef);}.r-cristal{background:linear-gradient(90deg,#0891b2,#67e8f9);color:#083344;}.r-galaxia{background:linear-gradient(90deg,#1e1b4b,#7c3aed,#db2777);}
+.si .desc{font-size:12.5px;font-weight:700;color:#5b7394;}
+.knife-dmg{font-size:21px;font-weight:900;color:#12315a;line-height:1.1;}
+.knife-bonus{font-size:12.5px;font-weight:800;color:#2fb35a;}
 .vip-name{color:#d98200!important;}
 .bl-name.vip-name{color:#ffe45e!important;text-shadow:0 2px 0 rgba(120,80,0,.75),0 4px 12px rgba(217,130,0,.8);}
 #fly-energy{display:none;width:130px;height:12px;border-radius:99px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85);overflow:hidden;}
@@ -176,7 +179,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 /* ---- Sistema de Armas ---- */
 #weapons-btn{background:linear-gradient(180deg,#8b6bff,#a855f7);box-shadow:0 4px 0 #5b2fa0;}
 .tabs{display:flex;gap:6px;margin:2px 0 6px;}
-.tab{flex:1;border:0;border-radius:99px;padding:8px 6px;font:inherit;font-size:14px;font-weight:800;background:#e3e9f2;color:#12315a;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;}
+.tab{flex:1;border:0;border-radius:99px;padding:8px 2px;font:inherit;font-size:13.5px;font-weight:800;background:#e3e9f2;color:#12315a;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;}
 .tab.on{background:#2f7be0;color:#fff;box-shadow:0 3px 0 #1f56a3;}
 .tab:focus-visible{outline:3px solid #2f7be0;outline-offset:2px;}
 .wv{flex:none;width:56px;height:40px;border-radius:10px;background:#1d2a44;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
@@ -521,7 +524,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <div class="pcard">
       <h2>Lojinha</h2>
       <div class="bal"><span class="gem-ico"></span><span id="shop-bal">0</span></div>
-      <div class="tabs"><button id="tab-skins" class="tab on" type="button">Personagens</button><button id="tab-weapons" class="tab" type="button">Armas</button><button id="tab-compras" class="tab" type="button">Compras</button></div>
+      <div class="tabs"><button id="tab-skins" class="tab on" type="button">Personagens</button><button id="tab-knives" class="tab" type="button">Facas</button><button id="tab-weapons" class="tab" type="button">Armas</button><button id="tab-compras" class="tab" type="button">Compras</button></div>
       <div id="shop-list"></div>
       <button id="close-shop" class="btn" type="button">Fechar</button>
     </div>
@@ -693,7 +696,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     { id: 'blue', name: 'Azul', rar: 'Raro', price: 50, c: '#1e88e5', d: '#0d47a1' },
     { id: 'green', name: 'Verde', rar: 'Épico', price: 100, c: '#43a047', d: '#1b5e20' },
     { id: 'white', name: 'Branco', rar: 'Lendário', price: 500, c: '#f4f6fa', d: '#aab4c4' },
-    { id: 'gold', name: 'Dourado VIP', rar: 'VIP ⭐', price: 0, vip: true, c: '#ffcf3f', d: '#d98200' }
+    { id: 'gold', name: 'Dourado VIP', rar: 'VIP ⭐', price: 0, vip: true, c: '#ffcf3f', d: '#d98200' },
+    { id: 'roxo', name: 'Roxo Neon', rar: 'Trilha 🏆', price: 0, trail: 1000, c: '#b026ff', d: '#5b21b6', glow: 'rgba(217,70,239,.95)', desc: '85 de vida na batalha • Dash curto' },
+    { id: 'cristal', name: 'Cristal', rar: 'Trilha 🏆', price: 0, trail: 3000, c: '#67e8f9', d: '#0891b2', glow: 'rgba(103,232,249,.95)', desc: '95 de vida na batalha • Escudo de gelo' },
+    { id: 'galaxia', name: 'Galáxia', rar: 'Trilha 🏆', price: 0, trail: 7500, c: '#4338ca', d: '#111827', glow: 'rgba(124,58,237,.95)', desc: '105 de vida na batalha • Invisível' }
   ];
   let owned = ['red'], equipped = 'red';
   try {
@@ -704,7 +710,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   } catch (e) {}
   const skinOf = () => SKINS.find(s => s.id === equipped) || SKINS[0];
   const menuHero = document.getElementById('menu-hero'), menuHeroChar = document.getElementById('menu-hero-char');
-  function updateMenuHero() { if (!menuHero) return; const s = skinOf(); menuHero.style.setProperty('--hero-c', s.c); menuHero.style.setProperty('--hero-d', s.d); menuHero.classList.toggle('gold', s.id === 'gold'); }
+  function updateMenuHero() { if (!menuHero) return; const s = skinOf(); menuHero.style.setProperty('--hero-c', s.c); menuHero.style.setProperty('--hero-d', s.d); menuHero.classList.toggle('gold', s.id === 'gold'); if (menuHeroChar) menuHeroChar.style.filter = s.glow ? 'drop-shadow(0 0 10px ' + s.glow + ') drop-shadow(0 8px 8px rgba(0,60,140,.35))' : ''; }
   updateMenuHero();
   if (menuHero && menuHeroChar) {
     let heroAngle = 0, heroDrag = null;
@@ -716,20 +722,60 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
 
   // ---------- Troféus ----------
-  // at = troféus necessários | gems = diamantes | weapon = id da arma
+  // at = troféus necessários | gems = diamantes | weapon = id da arma | knife = id da faca | skin = id do personagem
   const TROPHY_REWARDS = [
     { at: 20, gems: 5 },
     { at: 100, gems: 10 },
     { at: 200, gems: 20 },
-    { at: 300, weapon: 'trofeu' }
+    { at: 300, weapon: 'trofeu' },
+    { at: 400, gems: 50 },
+    { at: 600, knife: 'neon' },
+    { at: 800, gems: 100 },
+    { at: 1000, skin: 'roxo' },
+    { at: 1500, gems: 150 },
+    { at: 2000, knife: 'fogo' },
+    { at: 2500, gems: 250 },
+    { at: 3000, skin: 'cristal' },
+    { at: 4000, gems: 400 },
+    { at: 5000, knife: 'dourada' },
+    { at: 6000, gems: 600 },
+    { at: 7500, skin: 'galaxia' },
+    { at: 8500, gems: 850 },
+    { at: 10000, knife: 'lendaria', gems: 1000 }
   ];
-  const TROPHY_MAX = 300;
+  const TROPHY_MAX = 10000;
   let trophies = 0, trophyClaimed = [];
   try {
     trophies = Math.max(0, parseInt(localStorage.getItem('skyparkour-trophies'), 10) || 0);
     const tc = JSON.parse(localStorage.getItem('skyparkour-trophy-claimed') || '[]');
     if (Array.isArray(tc)) trophyClaimed = tc.filter(n => TROPHY_REWARDS.some(r => r.at === n));
   } catch (e) {}
+
+  // ---------- Facas da batalha (só pela trilha de troféus, não compráveis) ----------
+  // bonus soma no dano base 34 da faca comum: 38 / 42 / 46 / 50
+  const KNIVES = [
+    { id: 'comum', name: 'Faca Comum', rar: 'Comum', rc: 'wc', bonus: 0, at: 0, c: '#e8eef6', d: '#9fb2c8', trail: '#ffffff', icon: '🔪' },
+    { id: 'neon', name: 'Faca Neon', rar: 'Trilha 🏆', rc: 'wr', bonus: 4, at: 600, c: '#22d3ee', d: '#0369a1', trail: '#00e5ff', icon: '🔪' },
+    { id: 'fogo', name: 'Faca de Fogo', rar: 'Trilha 🏆', rc: 'we', bonus: 8, at: 2000, c: '#fb923c', d: '#c2410c', trail: '#ff6a00', icon: '🔥' },
+    { id: 'dourada', name: 'Faca Dourada', rar: 'Trilha 🏆', rc: 'wl', bonus: 12, at: 5000, c: '#ffd23f', d: '#d98200', trail: '#ffcf3f', icon: '⭐' },
+    { id: 'lendaria', name: 'Faca Lendária Skyloft', rar: 'Trilha 🏆', rc: 'wl', bonus: 16, at: 10000, c: '#f0abfc', d: '#7c3aed', trail: 'rainbow', icon: '👑' }
+  ];
+  let ownedKnives = ['comum'], equippedKnife = 'comum';
+  try {
+    const o = JSON.parse(localStorage.getItem('skyparkour-knives') || '[]');
+    if (Array.isArray(o)) o.forEach(id => { if (KNIVES.some(k => k.id === id) && !ownedKnives.includes(id)) ownedKnives.push(id); });
+    // faca já coletada na trilha continua desbloqueada mesmo sem a lista nova
+    KNIVES.forEach(k => { if (k.at && trophyClaimed.includes(k.at) && !ownedKnives.includes(k.id)) ownedKnives.push(k.id); });
+    const q = localStorage.getItem('skyparkour-knife');
+    if (q && ownedKnives.includes(q)) equippedKnife = q;
+  } catch (e) {}
+  const knifeOf = id => KNIVES.find(k => k.id === (id === undefined ? equippedKnife : id)) || KNIVES[0]; // sem campo (cliente antigo) = faca comum
+  function saveKnives() {
+    try {
+      localStorage.setItem('skyparkour-knives', JSON.stringify(ownedKnives));
+      localStorage.setItem('skyparkour-knife', equippedKnife);
+    } catch (e) {}
+  }
 
   // ---------- Armas ----------
   // dmg = dano por tiro | price = diamantes | c = cor da arma | bc = cor do tiro | ext = cano mais longo | bw/bh = tamanho do tiro
@@ -758,7 +804,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     blue: { name: 'Super Pulo', icon: '⚡', dur: 10, cd: 20, c: '#ffd23f' },
     green: { name: '\u00cdm\u00e3 Supremo', icon: '🧲', dur: 15, cd: 22, c: '#4cd964' },
     white: { name: 'Voo (energia)', icon: '🦅', dur: 10, cd: 2, c: '#fff3b0' },
-    gold: { name: 'Pulo Triplo', icon: '✨', dur: 10, cd: 20, c: '#ffd23f' }
+    gold: { name: 'Pulo Triplo', icon: '✨', dur: 10, cd: 20, c: '#ffd23f' },
+    roxo: { name: 'Dash Neon', icon: '💨', dur: 0.45, cd: 6, c: '#d946ef' },
+    cristal: { name: 'Escudo de Gelo', icon: '❄️', dur: 5, cd: 20, c: '#67e8f9' },
+    galaxia: { name: 'Invisível', icon: '🌌', dur: 4, cd: 20, c: '#818cf8' }
   };
   const ab = id => skillT > 0 && equipped === id;
   function applySkill() {
@@ -797,6 +846,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (!on) { mv.u = mv.d = false; endFlight(); }
   }
   function tickSkill(dt) {
+    if (ab('cristal')) inv = Math.max(inv, 0.25); // escudo de gelo: não toma dano enquanto ativo
     if (skillT > 0) {
       skillT -= dt;
       if (equipped === 'white') flyEnergy = Math.max(0, skillT);
@@ -1058,7 +1108,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     while (needMore()) addPlatform();
     if (tGain) fx.push({ x: PX + 60, y: baseY - 90, vx: 0, vy: -40, age: 0, life: 2, txt: '🏆 +' + tGain });
   }
-  function hurt() { hp--; inv = 1.3; sfx('hurt'); updateCHud(); if (hp <= 0) gameOver(); }
+  function hurt() { if (ab('cristal') || ab('galaxia')) { inv = Math.max(inv, 0.4); return; } hp--; inv = 1.3; sfx('hurt'); updateCHud(); if (hp <= 0) gameOver(); }
   function kill(z) {
     kills++; sfx('kill');
     for (let i = 0; i < 2; i++) co.push({ x: z.x + ZW / 2 + (i ? 12 : -12), y: z.y + PH - 8, vy: -220 });
@@ -1103,7 +1153,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const pl = player;
     tickSkill(dt); gunT -= dt; pl.sCd -= dt; inv = Math.max(0, inv - dt); spawnT -= dt;
     if (pl.slide > 0) { pl.slide -= dt; pl.vx *= Math.max(0, 1 - 2.2 * dt); }
-    else { pl.vx = ((mv.r ? 1 : 0) - (mv.l ? 1 : 0)) * (ab('blue') ? 250 : 190); if (mv.r !== mv.l) pl.face = mv.r ? 1 : -1; }
+    else { pl.vx = ((mv.r ? 1 : 0) - (mv.l ? 1 : 0)) * (ab('blue') ? 250 : 190); if (mv.r !== mv.l) pl.face = mv.r ? 1 : -1; if (ab('roxo')) pl.vx = pl.face * 560; }
     pl.x = Math.max(camX + 2, pl.x + pl.vx * dt);
     camX = Math.max(camX, pl.x - W * 0.4); genTerrain(); cf = cf.filter(p => p.x + p.w > camX - 400);
     const pb = pl.y + PH;
@@ -1154,7 +1204,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     cz = cz.filter(z => { if (z.hp <= 0) return false; if (Math.abs(z.x - pl.x) > W * 1.6 || z.y > H + 60) { spawned--; return false; } return true; });
 
     const ptop = pl.y + PH - (pl.slide > 0 ? 22 : PH);
-    if (inv <= 0 && pl.slide <= 0) {
+    if (inv <= 0 && pl.slide <= 0 && !ab('galaxia')) {
       for (const z of cz) {
         if (pl.x + PW - 4 > z.x + 4 && pl.x + 4 < z.x + ZW - 4 && pl.y + PH > z.y + 6 && ptop < z.y + PH) {
           pl.x += (pl.x < z.x ? -1 : 1) * 24; pl.vy = -280; hurt();
@@ -1646,9 +1696,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (ground) dy = cl(-(Math.max(pN.ay, pF.ay) + 2), 0, 3.5);
 
     ctx.save();
-    if (equipped === 'gold') { // brilhos do personagem dourado VIP
-      ctx.fillStyle = '#ffe45e'; ctx.font = '10px system-ui,sans-serif'; ctx.textAlign = 'center';
-      for (let i = 0; i < 5; i++) { const a = tm * 3 + i * 1.257; ctx.globalAlpha = 0.55 + 0.45 * Math.sin(tm * 6 + i * 2); ctx.fillText('✦', Math.cos(a) * 15, -20 + Math.sin(a) * 15); }
+    const spark2 = equipped === 'gold' ? ['#ffe45e', '✦'] : equipped === 'roxo' ? ['#e879f9', '✦'] : equipped === 'cristal' ? ['#a5f3fc', '❄'] : equipped === 'galaxia' ? ['#c4b5fd', '★'] : null;
+    if (spark2) { // brilhos dos personagens especiais
+      ctx.fillStyle = spark2[0]; ctx.font = '10px system-ui,sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i < 5; i++) { const a = tm * 3 + i * 1.257; ctx.globalAlpha = 0.55 + 0.45 * Math.sin(tm * 6 + i * 2); ctx.fillText(spark2[1], Math.cos(a) * 15, -20 + Math.sin(a) * 15); }
       ctx.globalAlpha = 1;
     }
     ctx.translate(0, dy);
@@ -1742,7 +1793,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
     const pl = player;
     ctx.save(); ctx.translate(pl.x + PW / 2, pl.y + PH); ctx.scale(pl.face, 1);
-    if (inv > 0 && Math.floor(tm * 20) % 2) ctx.globalAlpha = 0.4;
+    if (ab('galaxia')) ctx.globalAlpha = 0.18; // invisível
+    else if (inv > 0 && Math.floor(tm * 20) % 2) ctx.globalAlpha = 0.4;
+    if (ab('cristal')) { ctx.strokeStyle = 'rgba(103,232,249,.9)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, -20, 27 + Math.sin(tm * 6) * 2, 0, 6.2832); ctx.stroke(); }
     {
       const hm = pl.slide > 0 ? 'slide' : !pl.ground ? 'air' : Math.abs(pl.vx) > 5 ? 'run' : 'idle';
       drawHuman({ mode: hm, ph: pl.x * 0.16 * pl.face, vy: pl.vy, t: tm, gun: wp });
@@ -1769,7 +1822,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   let shopTab = 'skins';
   const humanPv = c => '<svg viewBox="0 0 28 40" aria-hidden="true"><rect x="9.5" y="27" width="3.8" height="9" rx="1.8" fill="#f1c9a0"/><rect x="14.7" y="27" width="3.8" height="9" rx="1.8" fill="#e2b98e"/><rect x="8.5" y="35.5" width="5.8" height="3" rx="1.5" fill="#fff"/><rect x="14.2" y="35.5" width="5.8" height="3" rx="1.5" fill="#fff"/><rect x="8.5" y="21" width="11" height="8.5" rx="2" fill="#f7f9fc"/><rect x="8.5" y="21" width="11" height="1.2" fill="#c3cddc"/><rect x="6.8" y="11" width="14.4" height="11" rx="3.5" fill="'+c+'"/><rect x="3.2" y="12" width="3.6" height="11" rx="1.8" fill="#f1c9a0"/><rect x="21.2" y="12" width="3.6" height="11" rx="1.8" fill="#f1c9a0"/><rect x="3" y="11.5" width="4.4" height="4.4" rx="1.8" fill="'+c+'"/><rect x="20.6" y="11.5" width="4.4" height="4.4" rx="1.8" fill="'+c+'"/><rect x="12.4" y="9" width="3.2" height="3" fill="#d4a176"/><ellipse cx="14" cy="5.6" rx="5" ry="5.4" fill="#3a2a22"/><ellipse cx="14.6" cy="6.6" rx="4.2" ry="4.6" fill="#f1c9a0"/><ellipse cx="14" cy="2.8" rx="4.4" ry="1.9" fill="#3a2a22"/><circle cx="16.4" cy="6" r="1.5" fill="#fff"/><circle cx="16.8" cy="6.1" r=".75" fill="#222"/><rect x="14.8" y="9.2" width="2.2" height=".7" rx=".35" fill="#b4574f"/></svg>';
   const pvHtml = s => '<div class="pv pv-h">' + humanPv(s.c) + '</div>';
-  const rowHtml = (s, right) => '<div class="srow">' + pvHtml(s) + '<div class="si"><b>' + s.name + '</b><span class="rar r-' + s.id + '">' + s.rar + '</span></div><div class="sr">' + right + '</div></div>';
+  const rowHtml = (s, right) => '<div class="srow">' + pvHtml(s) + '<div class="si"><b>' + s.name + '</b><span class="rar r-' + s.id + '">' + s.rar + '</span>' + (s.desc ? '<span class="desc">' + s.desc + '</span>' : '') + '</div><div class="sr">' + right + '</div></div>';
   function saveSkins() {
     try {
       localStorage.setItem('skyparkour-owned', JSON.stringify(owned));
@@ -1780,27 +1833,30 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function renderShop() {
     ensureOwnerVip();
     $('shop-bal').textContent = totalGems;
-    $('tab-skins').classList.toggle('on', shopTab === 'skins'); $('tab-weapons').classList.toggle('on', shopTab === 'weapons'); $('tab-compras').classList.toggle('on', shopTab === 'compras');
+    $('tab-skins').classList.toggle('on', shopTab === 'skins'); $('tab-knives').classList.toggle('on', shopTab === 'knives'); $('tab-weapons').classList.toggle('on', shopTab === 'weapons'); $('tab-compras').classList.toggle('on', shopTab === 'compras');
+    if (shopTab === 'knives') { renderKnives(); return; }
     if (shopTab === 'weapons') { shopList.innerHTML = WEAPONS.filter(w => !w.exclusive).map(shopWeaponRow).join(''); return; }
     if (shopTab === 'compras') { renderCompras(); return; }
     shopList.innerHTML = SKINS.map(s => {
       const price = '<div class="price"><span class="gem-ico"></span>' + s.price + '</div>';
       if (s.id === 'red') return rowHtml(s, '<div class="price" style="opacity:.45"><span class="gem-ico"></span>' + s.price + '</div><span class="own">Já desbloqueado</span>');
       if (owned.includes(s.id)) return rowHtml(s, '<span class="own">Adquirido</span>');
+      if (s.trail) return rowHtml(s, '<span class="lock">🔒 Só na trilha de troféus</span><div class="price">🏆 ' + s.trail.toLocaleString('pt-BR') + '</div>');
       if (s.vip) return rowHtml(s, '<span class="lock">🔒 VIP</span><button class="btn mini" type="button" data-goto-compras="1">Pedir</button>');
       return rowHtml(s, price + '<button class="btn mini" type="button" data-id="' + s.id + '"' + (totalGems < s.price ? ' disabled' : '') + '>Comprar</button>');
     }).join('');
   }
   function renderChars() {
     ensureOwnerVip();
-    charsList.innerHTML = SKINS.filter(s => owned.includes(s.id) || s.vip).map(s => {
+    charsList.innerHTML = SKINS.filter(s => owned.includes(s.id) || s.vip || s.trail).map(s => {
+      if (!owned.includes(s.id) && s.trail) return rowHtml(s, '<span class="lock">🔒 Só na trilha de troféus</span><div class="price">🏆 ' + s.trail.toLocaleString('pt-BR') + '</div>');
       if (!owned.includes(s.id)) return rowHtml(s, '<span class="lock">🔒 VIP</span><span class="lock">Pede na aba Compras</span>');
       return rowHtml(s, equipped === s.id ? '<span class="own">✓ Equipado</span>' : '<button class="btn mini" type="button" data-id="' + s.id + '">Equipar</button>');
     }).join('');
   }
   function buy(id) {
     const s = SKINS.find(x => x.id === id);
-    if (!s || s.vip || owned.includes(id) || totalGems < s.price) return;
+    if (!s || s.vip || s.trail || owned.includes(id) || totalGems < s.price) return;
     totalGems -= s.price; owned.push(id); saveSkins(); sfx('gem');
     menuGems.textContent = 'Diamantes: ' + totalGems;
     renderShop();
@@ -1816,6 +1872,28 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('close-shop').addEventListener('click', () => { shopP.style.display = 'none'; });
   $('close-chars').addEventListener('click', () => { charsP.style.display = 'none'; });
   [shopP, charsP, weaponsP].forEach(p => p.addEventListener('click', e => { if (e.target === p) p.style.display = 'none'; }));
+
+  // ---------- Aba Facas: só pela trilha de troféus, sem comprar ----------
+  const knifeSvg = k => '<svg viewBox="0 0 48 28" aria-hidden="true"><path d="M14 20 L40 4 Q44 2 43 7 L34 18 L18 23 Z" fill="' + k.c + '" stroke="' + k.d + '" stroke-width="1.4"/><rect x="4" y="19" width="12" height="5" rx="2.4" transform="rotate(-24 10 21)" fill="#5b3a22"/></svg>';
+  function knifeRow(k) {
+    const total = 34 + k.bonus;
+    const info = '<div class="si"><b>' + k.icon + ' ' + k.name + '</b><span class="rar r-' + k.rc + '">' + k.rar + '</span><span class="knife-dmg">Dano: ' + total + '</span>' + (k.bonus ? '<span class="knife-bonus">34 + ' + k.bonus + ' de bônus</span>' : '<span class="desc">Dano base da batalha</span>') + '</div>';
+    let right;
+    if (!ownedKnives.includes(k.id)) right = '<span class="lock">🔒 Só na trilha de troféus</span><div class="price">🏆 ' + k.at.toLocaleString('pt-BR') + '</div>';
+    else if (equippedKnife === k.id) right = '<span class="own">✓ Equipada</span>';
+    else right = '<button class="btn mini" type="button" data-kid="' + k.id + '">Equipar</button>';
+    return '<div class="srow' + (ownedKnives.includes(k.id) ? '' : ' locked') + '"><div class="wv">' + knifeSvg(k) + '</div>' + info + '<div class="sr">' + right + '</div></div>';
+  }
+  function renderKnives() {
+    shopList.innerHTML = '<div class="hint" style="margin:0 0 4px">As facas são só da trilha de troféus 🏆 — não dá pra comprar. A equipada vai na tua mão na batalha!</div>' + KNIVES.map(knifeRow).join('');
+  }
+  function equipKnife(id) {
+    if (!ownedKnives.includes(id)) return;
+    equippedKnife = id; saveKnives(); sfx('orb'); renderShop();
+    if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
+  }
+  shopList.addEventListener('click', e => { const b = e.target.closest('button[data-kid]'); if (b) equipKnife(b.dataset.kid); });
+  $('tab-knives').addEventListener('click', () => { shopTab = 'knives'; renderShop(); });
 
   // ---------- Aba Compras: presente diário + itens VIP ----------
   // Estado VIP/dia salvo no aparelho e sincronizado no perfil (Firebase).
@@ -2185,7 +2263,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     return trophies - before;
   }
   function renderTrophies() {
-    $('tp-num').textContent = trophies;
+    $('tp-num').textContent = trophies.toLocaleString('pt-BR') + ' / ' + TROPHY_MAX.toLocaleString('pt-BR');
     $('tp-fill').style.width = (Math.min(trophies, TROPHY_MAX) / TROPHY_MAX * 100).toFixed(1) + '%';
     const bar = $('tp-bar');
     bar.querySelectorAll('.tk,.tl').forEach(n => n.remove());
@@ -2193,21 +2271,29 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const left = (r.at / TROPHY_MAX * 100).toFixed(1) + '%';
       const last = i === TROPHY_REWARDS.length - 1;
       if (!last) bar.insertAdjacentHTML('beforeend', '<span class="tk" style="left:' + left + '"></span>');
-      bar.insertAdjacentHTML('beforeend', '<span class="tl' + (last ? ' last' : '') + '" style="left:' + left + '">' + r.at + '</span>');
+      if ([1000, 3000, 5000, 7500, 10000].includes(r.at)) bar.insertAdjacentHTML('beforeend', '<span class="tl' + (last ? ' last' : '') + '" style="left:' + left + '">' + r.at.toLocaleString('pt-BR') + '</span>');
     });
     tpList.innerHTML = TROPHY_REWARDS.map(r => {
-      let rw;
+      const parts = [];
       if (r.weapon) {
         const w = WEAPONS.find(x => x.id === r.weapon);
-        rw = '<div class="wv">' + gunSvg(w) + '</div><span>' + w.name + '<small>Arma ' + w.rar + ' • Dano ' + w.dmg + '</small></span>';
-      } else {
-        rw = '<span class="gem-ico"></span><span>' + r.gems + ' diamantes</span>';
+        parts.push('<div class="wv">' + gunSvg(w) + '</div><span>' + w.name + '<small>Arma ' + w.rar + ' • Dano ' + w.dmg + '</small></span>');
       }
+      if (r.knife) {
+        const k = knifeOf(r.knife);
+        parts.push('<div class="wv">' + knifeSvg(k) + '</div><span>' + k.icon + ' ' + k.name + '<small>Faca da batalha • Dano: ' + (34 + k.bonus) + ' (34 + ' + k.bonus + ')</small></span>');
+      }
+      if (r.skin) {
+        const sk = SKINS.find(x => x.id === r.skin);
+        parts.push('<div class="pv pv-h">' + humanPv(sk.c) + '</div><span>Personagem ' + sk.name + '<small>' + (sk.desc || '') + '</small></span>');
+      }
+      if (r.gems) parts.push('<span class="gem-ico"></span><span>' + r.gems.toLocaleString('pt-BR') + ' diamantes</span>');
+      const rw = parts.join('<span>+</span>');
       let right;
       if (trophyClaimed.includes(r.at)) right = '<span class="own">✓ Coletado</span>';
       else if (trophies >= r.at) right = '<button class="btn mini" type="button" data-claim="' + r.at + '">Coletar</button>';
-      else right = '<span class="lock">🔒 Faltam ' + (r.at - trophies) + '</span>';
-      return '<div class="tp-row"><div class="tp-at">🏆 ' + r.at + '</div><div class="tp-rw">' + rw + '</div><div class="sr">' + right + '</div></div>';
+      else right = '<span class="lock">🔒 Faltam ' + (r.at - trophies).toLocaleString('pt-BR') + '</span>';
+      return '<div class="tp-row"><div class="tp-at">🏆 ' + r.at.toLocaleString('pt-BR') + '</div><div class="tp-rw">' + rw + '</div><div class="sr">' + right + '</div></div>';
     }).join('');
   }
   function claimTrophy(at) {
@@ -2215,11 +2301,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (!r || trophyClaimed.includes(at) || trophies < at) return;
     if (r.gems) totalGems += r.gems;
     if (r.weapon && !ownedW.includes(r.weapon)) ownedW.push(r.weapon);
+    if (r.knife && !ownedKnives.includes(r.knife)) ownedKnives.push(r.knife);
+    if (r.skin && !owned.includes(r.skin)) owned.push(r.skin);
     trophyClaimed.push(at);
     try { localStorage.setItem('skyparkour-trophy-claimed', JSON.stringify(trophyClaimed)); } catch (e) {}
-    saveWeapons();
+    saveWeapons(); saveKnives(); saveSkins();
     menuGems.textContent = 'Diamantes: ' + totalGems;
     sfx('gem');
+    shopToast('🏆 Recompensa coletada!');
     renderTrophies();
   }
   tpList.addEventListener('click', e => { const b = e.target.closest('button[data-claim]'); if (b) claimTrophy(+b.dataset.claim); });
@@ -2255,7 +2344,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     blue: { label: 'Azul', color: '#1e88e5' },
     green: { label: 'Verde', color: '#43a047' },
     white: { label: 'Branco', color: '#94a3b8' },
-    gold: { label: 'Dourado VIP', color: '#d98200' }
+    gold: { label: 'Dourado VIP', color: '#d98200' },
+    roxo: { label: 'Roxo Neon', color: '#b026ff' },
+    cristal: { label: 'Cristal', color: '#22d3ee' },
+    galaxia: { label: 'Galáxia', color: '#4338ca' }
   };
   const PROFANITY_BAD = ['fdp', 'porra', 'caralho', 'buceta', 'piroca', 'cacete', 'merda', 'arrombado', 'corno', 'puta', 'viado'];
 
@@ -2342,6 +2434,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       level: Number(level) || 0,
       skin: equipped || 'red',
       weapon: equippedW || 'pistol',
+      knife: equippedKnife || 'comum',
       clanId: onlineProfile.clanId || '',
       vipName: vip.name ? 1 : 0,
       vipGold: vip.gold ? 1 : 0,
@@ -2982,7 +3075,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   const BT_Q = ['################', '#...............', '#..##.....#.....', '#..#......##....', '#.....#.........', '#....#....###...', '#....#..........', '#......##....#..', '#..#............', '#.....#....##...', '#...............'];
   const btWall = [];
   for (let r = 0; r < BT_R; r++) { const q = BT_Q[r < 11 ? r : 21 - r]; const row = []; for (let c = 0; c < BT_C; c++) row.push(q[c < 16 ? c : 31 - c] === '#'); btWall.push(row); }
-  const BT_HP = { red: 50, blue: 75, green: 90, white: 110, gold: 100 };
+  const BT_HP = { red: 50, blue: 75, green: 90, white: 110, gold: 100, roxo: 85, cristal: 95, galaxia: 105 };
   const BT_BUSHES = [[250,190],[1030,190],[250,690],[1030,690],[640,150],[640,730],[180,440],[1100,440],[430,300],[850,580],[850,300],[430,580]].map(p=>({x:p[0],y:p[1],rx:74,ry:46}));
   const btBushAt = (x,y) => { for (let i=0;i<BT_BUSHES.length;i++){ const b=BT_BUSHES[i],dx=(x-b.x)/b.rx,dy=(y-b.y)/b.ry; if (dx*dx+dy*dy<=1) return i; } return -1; };
   const btHiddenFrom = (f, viewer) => { if (!f.alive || f===viewer || f.revealT>0) return false; const bi=btBushAt(f.x,f.y); if (bi<0) return false; if (btBushAt(viewer.x,viewer.y)===bi) return false; return Math.hypot(f.x-viewer.x,f.y-viewer.y)>95; };
@@ -3076,7 +3169,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   function btNew() {
     const fs = [], cx = BT_WW / 2, cy = BT_WH / 2;
-    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', vip: vip.name ? 1 : 0 }];
+    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', knife: equippedKnife || 'comum', vip: vip.name ? 1 : 0 }];
     const myIdx = Math.max(0, roster.findIndex(r => r.code === (mp.myCode || onlineProfile.code)));
     // ordem local: eu primeiro (câmera/HUD), depois os outros humanos, depois bots até 10
     const order = [myIdx];
@@ -3089,13 +3182,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const isP = gid === myIdx, isHuman = isHumanSlot && !isP;
       const skinId = isHumanSlot ? (roster[gid].skin || 'red') : BT_BOTSKINS[(gid - roster.length) % BT_BOTSKINS.length];
       const sk = SKINS.find(x => x.id === skinId) || SKINS[0];
+      const knife = isHumanSlot ? knifeOf(roster[gid].knife || 'comum') : KNIVES[0]; // campo novo opcional: cliente antigo não manda = faca comum
       const maxHp = BT_HP[sk.id] || 50;
       fs[localPos] = {
         id: localPos, gid, code: isHumanSlot ? roster[gid].code : '', isP, isHuman, isHost: mp.active && gid === 0, vip: isHumanSlot ? (roster[gid].vip ? 1 : 0) : 0, skinId: sk.id,
         name: isP ? 'Você' : isHuman ? (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador') : 'Zumbi ' + gid,
         netName: isHumanSlot ? ((roster[gid].vip ? '⭐ ' : '') + (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador')) : 'Zumbi ' + gid,
         x: pos.x, y: pos.y, tx: pos.x, ty: pos.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - pos.y, cx - pos.x), face: -Math.PI / 2,
-        hp: maxHp, maxHp, dmg: isHumanSlot ? BT_DMG : BT_ZDMG, orbs: 0, calmT: 0, revealT: 0, seenAtk: 0,
+        hp: maxHp, maxHp, knifeId: knife.id, dmg: isHumanSlot ? BT_DMG + knife.bonus : BT_ZDMG, orbs: 0, calmT: 0, revealT: 0, seenAtk: 0,
         r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1, dmgSeq: 0, lastDmg: 0, gas: 0,
         shirt: sk.c, shirtD: sk.d, skin: isHumanSlot ? '#f1c9a0' : BT_SKINS[gid % BT_SKINS.length], seed: gid * 7.13,
         ai: isHumanSlot ? null : Object.assign({}, BT_TYPES[gid % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: pos.x, chkY: pos.y, stuckT: 0, stuckVec: null })
@@ -3649,7 +3743,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     // sombra no chão
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 3, 15, 6, 0, 0, 6.2832); ctx.fill();
     if (f.isP) { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 3, 19, 8, 0, 0, 6.2832); ctx.stroke(); }
-    if (f.skinId === 'gold') { ctx.fillStyle = '#ffe45e'; ctx.font = '11px system-ui,sans-serif'; ctx.textAlign = 'center'; for (let i = 0; i < 4; i++) { const a = tm_ * 3.4 + i * 1.571 + f.seed; ctx.globalAlpha = (0.5 + 0.5 * Math.sin(tm_ * 6 + i * 2)) * baseA; ctx.fillText('✦', Math.cos(a) * 16, -26 + Math.sin(a) * 16); } ctx.globalAlpha = baseA; }
+    const spark = f.skinId === 'gold' ? ['#ffe45e', '✦'] : f.skinId === 'roxo' ? ['#e879f9', '✦'] : f.skinId === 'cristal' ? ['#a5f3fc', '❄'] : f.skinId === 'galaxia' ? ['#c4b5fd', '★'] : null;
+    if (spark) { ctx.fillStyle = spark[0]; ctx.font = '11px system-ui,sans-serif'; ctx.textAlign = 'center'; for (let i = 0; i < 4; i++) { const a = tm_ * 3.4 + i * 1.571 + f.seed; ctx.globalAlpha = (0.5 + 0.5 * Math.sin(tm_ * 6 + i * 2)) * baseA; ctx.fillText(spark[1], Math.cos(a) * 16, -26 + Math.sin(a) * 16); } ctx.globalAlpha = baseA; }
     ctx.translate(0, -bob);
     // pernas
     ctx.lineCap = 'round'; ctx.lineWidth = 5.4; ctx.strokeStyle = f.isP ? '#f7f9fc' : '#3a3f4a';
@@ -3686,7 +3781,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const ka = armA + 0.5, kx = hx + flip * Math.cos(ka) * 17, ky = hy + Math.sin(ka) * 17;
     ctx.strokeStyle = '#5b3a22'; ctx.lineWidth = 3.4;
     ctx.beginPath(); ctx.moveTo(hx - flip * Math.cos(ka) * 3, hy - Math.sin(ka) * 3); ctx.lineTo(hx + flip * Math.cos(ka) * 4, hy + Math.sin(ka) * 4); ctx.stroke();
-    ctx.fillStyle = '#e8eef6'; ctx.strokeStyle = '#9fb2c8'; ctx.lineWidth = 1;
+    const kf = knifeOf(f.knifeId);
+    if (kf.bonus) { ctx.save(); ctx.globalAlpha = 0.4 * baseA; ctx.fillStyle = kf.trail === 'rainbow' ? 'hsl(' + Math.floor(tm_ * 240) % 360 + ',95%,65%)' : kf.trail; ctx.beginPath(); ctx.arc(kx, ky, 9, 0, 6.2832); ctx.fill(); ctx.restore(); ctx.globalAlpha = baseA; }
+    ctx.fillStyle = kf.c; ctx.strokeStyle = kf.d; ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(hx + flip * Math.cos(ka) * 4, hy + Math.sin(ka) * 4);
     ctx.lineTo(kx, ky);
@@ -3947,7 +4044,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     for (const f of b.fs) {
       if (!f.alive || !(f.swingT > 0)) continue;
       ctx.globalAlpha = Math.min(0.5, f.swingT * 2.4);
-      ctx.fillStyle = '#fff';
+      const kf2 = knifeOf(f.knifeId);
+      ctx.fillStyle = kf2.trail === 'rainbow' ? 'hsl(' + Math.floor(tm_ * 240) % 360 + ',95%,65%)' : kf2.trail;
       ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, BT_KNIFE - 6, f.swingAng - 0.95, f.swingAng + 0.95); ctx.closePath(); ctx.fill();
       ctx.globalAlpha = 1;
     }
@@ -4022,7 +4120,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // lobby de batalha / equipe por código
   const battleLobbyEl = $('battle-lobby');
   let teamCode = '', teamRole = '', blPoll = null, teamMembers = [], teamJoinedAt = 0, lastMatchSeen = 0;
-  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', vip: vip.name ? 1 : 0, updatedAt: Date.now() });
+  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', knife: equippedKnife || 'comum', vip: vip.name ? 1 : 0, updatedAt: Date.now() });
   const blSkinColor = id => (SKINS.find(s => s.id === id) || SKINS[0]).c;
   const BL_CLOUD_SVG = '<svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg>';
   function blSlotHtml(member, isOwner) {
@@ -4530,7 +4628,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     duoUpdatePartnerPos(dt);
     if (!duo.meDead) {
       tickSkill(dt); updateSkill();
-      dist += speed * dt;
+      dist += speed * dt * (ab('roxo') ? 2.1 : 1); // dash curto do Roxo Neon
       score = Math.floor(dist / 20);
       duoGen();
       const pl = player, pb = pl.y + PH;
@@ -4572,7 +4670,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
           }
         }
       }
-      if (((crashed && !ab('white') && duo.invT <= 0)) || pl.y > H + 80) {
+      if (((crashed && !ab('white') && !ab('cristal') && !ab('galaxia') && duo.invT <= 0)) || pl.y > H + 80) {
         if (duo.invT > 0 && pl.y > H + 80 && duo.partner) { // invencível caindo no buraco: volta pra perto do parceiro
           duoPlaceNearPartner();
         } else duoDie();
@@ -4708,7 +4806,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const pl = player;
       if (!(duo.invT > 0 && Math.floor(tm * 14) % 2)) {
         const bob = pl.ground ? Math.sin(dist * 0.09) * 1.5 : 0;
+        if (ab('galaxia')) ctx.globalAlpha = 0.18; // invisível
         drawDuoChar(PX, pl.y + bob, equipped, pl.ground, pl.vy, dist * 0.065);
+        ctx.globalAlpha = 1;
+        if (ab('cristal')) { ctx.strokeStyle = 'rgba(103,232,249,.9)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(PX + PW / 2, pl.y + PH - 20, 27 + Math.sin(tm * 6) * 2, 0, 6.2832); ctx.stroke(); }
       }
       drawDuoName(PX + PW / 2, pl.y - 10, cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', vip.name);
     }
@@ -4723,7 +4824,14 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     window.__duoTest = {
       duo: () => duo, state: () => state, dist: () => dist, player: () => player,
       cl: () => ({ code: clCode, role: clRole, members: clMembers }),
-      die: () => duoDie(), revive: () => duoRevive(), platforms: () => platforms, heartTick: () => duoHeartTick()
+      die: () => duoDie(), revive: () => duoRevive(), platforms: () => platforms, heartTick: () => duoHeartTick(),
+      bt: () => bt, trophies: () => trophies, claimed: () => trophyClaimed.slice(),
+      owned: () => owned.slice(), equipped: () => equipped, knives: () => ownedKnives.slice(),
+      knife: () => equippedKnife, gems: () => totalGems, skillT: () => skillT,
+      claim: at => claimTrophy(at), equip: id => equip(id), equipKnife: id => equipKnife(id),
+      activate: () => activate(), startBattle: () => startBattle(), startGame: () => startGame(),
+      renderShop: t => { shopTab = t; renderShop(); }, renderTrophies: () => renderTrophies(),
+      renderChars: () => renderChars(), btNewWith: roster => { mp.active = true; mp.roster = roster; mp.myCode = roster[0].code; const b = btNew(); mp.active = false; mp.roster = []; return b.fs.map(f => ({ name: f.name, skinId: f.skinId, knifeId: f.knifeId, hp: f.hp, maxHp: f.maxHp, dmg: f.dmg, isP: f.isP, isHuman: f.isHuman })); }
     };
   }
 
@@ -4850,9 +4958,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     nt = dn * dn * (3 - 2 * dn);
     if (nt !== ntShown) { ntShown = nt; document.documentElement.style.background = mix(colors.top, NIGHT_TOP, nt); }
     tickSkill(dt);
-    
     updateSkill();
-    const dx = speed * dt;
+    const dx = speed * dt * (ab('roxo') ? 2.1 : 1); // dash curto do Roxo Neon
     dist += dx;
     platforms.forEach(p => p.x -= dx);
     while (platforms.length > 1 && platforms[0].x + platforms[0].w < -100) { const q0 = platforms[0]; if (q0.portal === 'dragon') dragonReq = true; else if (q0.portal) portalReq = true; platforms.shift(); }
@@ -4893,7 +5000,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (p.portal && pl.x + PW - 4 > p.x + p.w / 2 - 32 && pl.x + 4 < p.x + p.w / 2 + 32 && pl.y + PH > p.y - 140 && pl.y < p.y + 4) { enterCombat(p.portal === 'dragon' ? 'dragon' : 'zombie'); return; }
     }
     updateHud();
-    if ((crashed && !ab('white')) || pl.y > H + 80) gameOver();
+    if ((crashed && !ab('white') && !ab('cristal') && !ab('galaxia')) || pl.y > H + 80) gameOver();
   }
 
   function rr(x, y, w, h, r) {
@@ -5004,6 +5111,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     ctx.translate(pl.x + PW / 2, pl.y + PH + bob);
     ctx.scale(1 - st * 0.5, 1 + st);
     ctx.translate(0, -bob);
+    if (ab('galaxia')) ctx.globalAlpha = 0.18; // invisível
+    if (ab('cristal')) { ctx.strokeStyle = 'rgba(103,232,249,.9)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, -20, 27 + Math.sin(tm * 6) * 2, 0, 6.2832); ctx.stroke(); }
+    if (ab('roxo')) { ctx.strokeStyle = 'rgba(217,70,239,.75)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-16 - i * 12, -30 + i * 11); ctx.lineTo(-38 - i * 12, -30 + i * 11); ctx.stroke(); } }
     drawHuman({ mode: !pl.ground ? 'air' : state === 'playing' ? 'run' : 'idle', ph: dist * 0.065, vy: pl.vy, t: tm, gun: null });
     ctx.restore();
   }
