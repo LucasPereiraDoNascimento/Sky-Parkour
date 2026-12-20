@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://lucaspereiradonascimento.github.io/Sky-Parkour/">
 <style>
 :root{
+  --gw:calc(var(--gw)*1);--gh:calc(var(--gh)*1);
   --sky-top:#3d9bff;--sky-bot:#c6e9ff;--menu-bg:#38b6ff;--shadow:rgba(15,45,100,.5);
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -34,14 +35,14 @@ canvas{display:block;width:100%;height:100%;}
 #score{font-size:52px;font-weight:800;line-height:1;}
 #best{font-size:14px;margin-top:4px;opacity:.92;}
 #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;pointer-events:none;padding:24px;text-shadow:0 2px 10px var(--shadow);}
-#title{font-size:clamp(38px,12vw,64px);font-weight:800;letter-spacing:.04em;margin:0 0 10px;}
+#title{font-size:clamp(38px,calc(var(--gw)*0.12),64px);font-weight:800;letter-spacing:.04em;margin:0 0 10px;}
 #line{font-size:18px;line-height:1.45;margin:0 0 26px;max-width:320px;white-space:pre-line;}
 .btn{pointer-events:auto;font:inherit;font-size:24px;font-weight:800;color:#fff;border:0;border-radius:999px;padding:14px 40px;background:#e53935;box-shadow:0 5px 0 #a82320;text-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a82320;}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:4px;}
 #menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:64px 24px 24px;background:var(--menu-bg);color:#fff;}
 #menu-best{position:absolute;top:12px;right:64px;font-size:18px;font-weight:700;text-shadow:0 2px 8px var(--shadow);}
-#menu-title{margin:0;text-align:center;font-size:clamp(42px,13vw,84px);font-weight:800;line-height:1.05;letter-spacing:.02em;text-shadow:0 3px 12px var(--shadow);}
+#menu-title{margin:0;text-align:center;font-size:clamp(42px,calc(var(--gw)*0.13),84px);font-weight:800;line-height:1.05;letter-spacing:.02em;text-shadow:0 3px 12px var(--shadow);}
 #menu-body{flex:1;display:flex;align-items:center;justify-content:center;}
 #play{font-size:34px;padding:18px 64px;}
 html.in-menu,html.in-menu body{background:var(--menu-bg);}
@@ -94,7 +95,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .xpbar{width:170px;height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.3);}
 #xp-fill,#m-xp-fill{height:100%;width:0;background:linear-gradient(90deg,#7dff6a,#2fd15a);border-radius:99px;transition:width .2s;}
 #menu-xp{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:16px;text-shadow:0 2px 0 rgba(0,80,160,.4),0 3px 10px rgba(0,60,140,.35);}
-#menu-xp .xpbar{width:min(260px,70vw);height:14px;}
+#menu-xp .xpbar{width:min(260px,calc(var(--gw)*0.7));height:14px;}
 #menu-side{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;}
 .sb{width:66px;height:72px;border:0;border-radius:16px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font:inherit;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;}
 .sb svg{width:28px;height:28px;}
@@ -161,7 +162,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .btn.alt{background:#2f7be0;box-shadow:0 5px 0 #1f56a3;}
 .btn.alt:active{box-shadow:0 1px 0 #1f56a3;}
 /* ---- Dimensão do Dragão ---- */
-#boss{display:none;margin:0 auto;width:min(66vw,500px);}
+#boss{display:none;margin:0 auto;width:min(calc(var(--gw)*0.66),500px);}
 #hud.boss #boss{display:block;}
 #hud.boss #score,#hud.boss #best{display:none;}
 #hud.boss:not(.won) #xp{display:none;}
@@ -204,9 +205,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #menu-body{justify-content:flex-start;padding-top:24px;}
 @media (max-height:560px){#menu-hero{height:140px;margin-top:2px;}#menu-hero-char{width:68px;height:96px;margin-left:-34px;bottom:34px;}#menu-hero-cloud{width:170px;}#menu-body{padding-top:12px;}}
 @media (prefers-reduced-motion:reduce){#menu-hero{animation:none;}}
-@media (max-height:420px){#menu{padding-top:44px;}#menu-title{font-size:clamp(36px,10vw,60px);}#play{font-size:28px;padding:12px 56px;}#modes-btn{font-size:17px;padding:7px 38px;}#menu-body{gap:8px;}}
+@media (max-height:420px){#menu{padding-top:44px;}#menu-title{font-size:clamp(36px,calc(var(--gw)*0.1),60px);}#play{font-size:28px;padding:12px 56px;}#modes-btn{font-size:17px;padding:7px 38px;}#menu-body{gap:8px;}}
 #modes{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:56px 18px 18px;overflow-y:auto;color:#fff;background:linear-gradient(180deg,#0b2a6b 0%,#061a45 55%,#041033 100%);}
-#modes h2{margin:0 0 14px;font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.35);}
+#modes h2{margin:0 0 14px;font-size:clamp(34px,calc(var(--gw)*0.09),52px);font-weight:800;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.35);}
 #modes-back{position:absolute;top:10px;left:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);cursor:pointer;touch-action:manipulation;}
 .mode-list{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;max-width:700px;}
 .mode-card{flex:1 1 250px;max-width:340px;box-sizing:border-box;text-align:left;font:inherit;color:#fff;cursor:pointer;touch-action:manipulation;padding:14px 16px;border-radius:20px;border:2px solid #3b73d9;background:linear-gradient(160deg,#1c4fb5,#12337d);box-shadow:0 5px 0 #0a1f55;}
@@ -230,8 +231,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #bt-fire:active{transform:translateY(3px);}
 @media (max-width:520px){#bt-alive{left:auto;right:10px;top:56px;transform:none;font-size:14px;padding:5px 12px;}#bt-warn{top:96px;}}
 #bt-warn{position:absolute;left:50%;top:52px;transform:translateX(-50%);display:none;padding:5px 14px;border-radius:99px;background:rgba(120,40,170,.85);font-weight:800;font-size:13px;white-space:nowrap;}
-#bt-count{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);display:none;font-size:clamp(54px,16vw,96px);font-weight:800;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.4);}
-#bt-spec{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:none;max-width:92vw;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:rgba(0,20,55,.72);font-weight:800;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#bt-count{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);display:none;font-size:clamp(54px,calc(var(--gw)*0.16),96px);font-weight:800;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.4);}
+#bt-spec{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:none;max-width:calc(var(--gw)*0.92);box-sizing:border-box;padding:9px 16px;border-radius:999px;background:rgba(0,20,55,.72);font-weight:800;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #bt-pause,#bt-result{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,20,55,.62);}
 #bt-pause .pcard,#bt-result .pcard{max-width:320px;text-align:center;}
 #bt-pause .btn,#bt-result .btn{display:block;width:100%;box-sizing:border-box;margin-top:12px;font-size:20px;padding:12px 20px;}
@@ -243,7 +244,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #bt-r-kills{font-size:14px;font-weight:700;color:#5b7394;}
 /* ---- Lobby de Batalha / equipe ---- */
 #battle-lobby{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:52px 12px 14px;overflow-y:auto;color:#243447;background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 84% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 36%),linear-gradient(180deg,#c7cfda 0%,#9aa7b8 58%,#7e8b9e 100%);}
-#battle-lobby h2{margin:0;font-size:clamp(32px,9vw,46px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
+#battle-lobby h2{margin:0;font-size:clamp(32px,calc(var(--gw)*0.09),46px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
 #battle-lobby .bl-sub{margin:2px 0 8px;font-size:16px;font-weight:800;color:#f4f8ff;text-shadow:0 2px 8px rgba(70,85,105,.65);}
 #bl-back{position:absolute;top:10px;left:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:800;color:#243447;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(90,105,125,.65),0 8px 18px rgba(255,255,255,.55);cursor:pointer;touch-action:manipulation;}
 #bl-back:active{transform:translateY(3px);}
@@ -257,7 +258,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .bl-char svg{display:block;width:100%;height:100%;}
 .bl-clouds.team .bl-char{bottom:40px;width:42px;height:58px;margin-left:-21px;}
 .bl-slot.empty .bl-char{opacity:.25;filter:grayscale(1);}
-.bl-cloud{position:absolute;left:50%;bottom:28px;width:min(220px,42vw);transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(255,255,255,.75)) drop-shadow(0 10px 12px rgba(70,85,105,.35));}
+.bl-cloud{position:absolute;left:50%;bottom:28px;width:min(220px,calc(var(--gw)*0.42));transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(255,255,255,.75)) drop-shadow(0 10px 12px rgba(70,85,105,.35));}
 .bl-clouds.team .bl-cloud{bottom:16px;width:104px;}
 .bl-owner{position:absolute;left:50%;top:-4px;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#ffd23f,#ff9a2e);color:#5b3a00;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 rgba(120,80,0,.55);z-index:2;}
 #bl-play:disabled{opacity:.65;filter:grayscale(.3);}
@@ -272,42 +273,17 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #bl-join-input{width:118px;box-sizing:border-box;border:2px solid #aeb9c8;border-radius:12px;padding:10px;font:inherit;font-size:16px;font-weight:800;text-transform:uppercase;color:#17365f;outline:none;}
 #bl-join-go{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;}
 #bl-play{margin-top:auto;font-size:26px;padding:12px 52px;}
-/* ---- Lofts (personagens só da batalha) ---- */
-#bl-lofts-btn{position:absolute;top:10px;right:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ff7a6e,#e53935);box-shadow:0 4px 0 #a82320,0 8px 18px rgba(90,105,125,.45);cursor:pointer;touch-action:manipulation;z-index:3;}
-#bl-lofts-btn:active{transform:translateY(3px);}
-#lofts-panel{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(0,20,55,.62);}
-.lofts-card{width:100%;max-width:780px;max-height:96%;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#12315a;border-radius:22px;padding:12px 16px;box-shadow:0 14px 42px rgba(0,0,0,.42);}
-.lofts-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.lofts-hdr h2{margin:0;font-size:24px;font-weight:900;color:#12315a;text-shadow:none;}
-#lofts-bal{font-size:17px;font-weight:900;color:#c62828;background:#ffebee;border-radius:999px;padding:5px 14px;white-space:nowrap;}
-.lofts-sub{margin:2px 0 8px;font-size:13px;font-weight:700;color:#5b7394;}
-#lofts-list{overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:2px;}
-.loft-item{border:2px solid #dbe5f2;border-radius:16px;padding:8px;text-align:center;background:#f7faff;}
-.loft-item.eq{border-color:#2fb35a;background:#eafaf0;}
-.loft-item .loft-pv{width:50px;height:70px;margin:0 auto;}
-.loft-item .loft-pv svg{width:100%;height:100%;}
-.loft-item b{display:block;font-size:15px;line-height:1.15;}
-.loft-rar{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;margin:3px 0;color:#fff;}
-.lr-comum{background:#78909c}.lr-raro{background:#1e88e5}.lr-epico{background:#8e24aa}.lr-lendario{background:linear-gradient(90deg,#ff9a2e,#e53935);}
-.loft-stats{font-size:12.5px;font-weight:800;color:#12315a;line-height:1.35;}
-.loft-desc{font-size:11px;font-weight:700;color:#5b7394;line-height:1.25;min-height:28px;margin:2px 0 5px;}
-.loft-btn{border:0;border-radius:11px;padding:8px 10px;font:inherit;font-size:13.5px;font-weight:900;color:#fff;background:#2f7be0;box-shadow:0 3px 0 #1f56a3;cursor:pointer;width:100%;}
-.loft-btn.buy{background:linear-gradient(180deg,#ff7a6e,#e53935);box-shadow:0 3px 0 #a82320;}
-.loft-btn:disabled{background:#9aa8bd;box-shadow:0 3px 0 #6c798e;cursor:default;}
-.loft-btn.eqb{background:#2fb35a;box-shadow:0 3px 0 #1e7d3d;}
-#lofts-close{margin-top:10px;font-size:17px;padding:9px 30px;align-self:center;}
-.bl-loft-name{font-size:11.5px;font-weight:900;color:#ffe45e;text-shadow:0 1px 0 rgba(70,85,105,.7);line-height:1.1;}
 #battle-lobby .bl-name{line-height:1.1;}
 #battle-lobby .bl-clouds{margin-bottom:12px;}
 /* ---- Lobby do Clássico 2 jogadores (mesma cor do lobby da batalha) ---- */
 #classic-lobby{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;box-sizing:border-box;padding:52px 12px 14px;overflow-y:auto;color:#243447;background:radial-gradient(circle at 18% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 84% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 36%),linear-gradient(180deg,#c7cfda 0%,#9aa7b8 58%,#7e8b9e 100%);}
-#classic-lobby h2{margin:0;font-size:clamp(32px,9vw,46px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
+#classic-lobby h2{margin:0;font-size:clamp(32px,calc(var(--gw)*0.09),46px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(70,85,105,.55),0 8px 22px rgba(255,255,255,.65);}
 #classic-lobby .cl-sub{margin:2px 0 8px;font-size:16px;font-weight:800;color:#f4f8ff;text-shadow:0 2px 8px rgba(70,85,105,.65);text-align:center;}
 #cl-back{position:absolute;top:10px;left:12px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:800;color:#243447;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(90,105,125,.65),0 8px 18px rgba(255,255,255,.55);cursor:pointer;touch-action:manipulation;}
 #cl-back:active{transform:translateY(3px);}
 .cl-clouds{display:flex;justify-content:center;gap:6px;width:100%;max-width:560px;margin-top:6px;}
 .cl-clouds .bl-slot{width:46%;max-width:230px;height:252px;margin:0;}
-.cl-clouds .bl-cloud{width:min(200px,40vw);}
+.cl-clouds .bl-cloud{width:min(200px,calc(var(--gw)*0.4));}
 #cl-code{display:none;margin:2px auto 0;padding:5px 14px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(90,105,125,.55),0 10px 22px rgba(255,255,255,.6);font-size:15px;font-weight:800;color:#40536b;text-align:center;}
 #cl-code b{display:inline;font-size:21px;letter-spacing:.12em;color:#17365f;}
 #cl-status{min-height:20px;margin:4px 0 0;font-size:15px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(70,85,105,.7);}
@@ -319,7 +295,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 /* ---- HUD da dupla (clássico 2 jogadores) ---- */
 #duo-ui{position:absolute;inset:0;z-index:4;display:none;pointer-events:none;color:#fff;}
 #duo-top{position:absolute;left:50%;top:94px;transform:translateX(-50%);padding:6px 16px;border-radius:99px;background:rgba(0,20,55,.55);font-weight:900;font-size:16px;white-space:nowrap;text-shadow:0 1px 3px #000;}
-#duo-banner{position:absolute;left:50%;bottom:max(198px,calc(env(safe-area-inset-bottom) + 178px));transform:translateX(-50%);display:none;max-width:92vw;box-sizing:border-box;padding:9px 18px;border-radius:999px;background:rgba(0,20,55,.72);font-weight:800;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#duo-banner{position:absolute;left:50%;bottom:max(198px,calc(env(safe-area-inset-bottom) + 178px));transform:translateX(-50%);display:none;max-width:calc(var(--gw)*0.92);box-sizing:border-box;padding:9px 18px;border-radius:999px;background:rgba(0,20,55,.72);font-weight:800;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #duo-revive{position:absolute;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 64px));transform:translateX(-50%);display:none;pointer-events:auto;font-size:26px;padding:14px 44px;white-space:nowrap;background:linear-gradient(180deg,#ff5a76,#e91e3f);box-shadow:0 6px 0 #9c0f2b,0 0 34px rgba(255,30,70,.85);animation:duo-pulse .7s ease-in-out infinite alternate;}
 #duo-revive:active{transform:translateX(-50%) translateY(4px);box-shadow:0 2px 0 #9c0f2b,0 0 34px rgba(255,30,70,.85);}
 @keyframes duo-pulse{from{scale:1;}to{scale:1.07;}}
@@ -328,7 +304,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 #trophy-bar{margin:6px auto 0;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:5px 14px 5px 10px;background:rgba(0,40,100,.38);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;box-shadow:0 3px 0 rgba(0,60,140,.4);}
 #trophy-bar:active{transform:translateY(2px);}
 #trophy-bar:focus-visible{outline:3px solid #fff;outline-offset:2px;}
-.tb-track{position:relative;width:min(170px,38vw);height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;}
+.tb-track{position:relative;width:min(170px,calc(var(--gw)*0.38));height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;}
 #tb-fill,#tp-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff9a2e);transition:width .3s;}
 .tp-num{font-size:34px;font-weight:800;color:#d98200;line-height:1.1;}
 .tp-bar{position:relative;height:16px;margin:8px 8px 26px;border-radius:99px;background:#e3e9f2;}
@@ -356,7 +332,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .rk-sep{text-align:center;color:#8aa0bd;font-weight:800;letter-spacing:.3em;margin:-2px 0 6px;}
 
 #online-modal{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,22,55,.65);}
-.on-card{width:100%;max-width:410px;max-height:92vh;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#12315a;border-radius:22px;padding:16px 16px 14px;box-shadow:0 14px 42px rgba(0,0,0,.42);text-align:center;}
+.on-card{width:100%;max-width:410px;max-height:calc(var(--gh)*0.92);box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#12315a;border-radius:22px;padding:16px 16px 14px;box-shadow:0 14px 42px rgba(0,0,0,.42);text-align:center;}
 .on-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
 .on-hdr h2{margin:0;font-size:22px;font-weight:800;}
 .on-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4ff;color:#0066cc;white-space:nowrap;}
@@ -397,14 +373,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 .on-status{font-size:12px;font-weight:700;color:#2f7be0;min-height:16px;margin-top:6px;text-align:center;}
 .on-close{margin-top:10px;font-size:18px;padding:10px 32px;width:100%;box-sizing:border-box;}
 
-#ai-news{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(4,24,60,.55);padding:16px;box-sizing:border-box;}
-.ai-news-item{background:#eef6ff;border:2px solid #cfe4ff;border-radius:14px;padding:9px 12px;margin:0 0 8px;font-weight:800;color:#173a63;font-size:14px;text-align:left;}
 
 /* ---- Jogo deitado (paisagem): nasce deitado, sem aviso ---- */
-@media (orientation:landscape), (orientation:portrait) and (pointer:coarse) and (max-width:900px){
+@media (orientation:landscape), (orientation:portrait) and (max-width:900px){
   /* Menu principal */
   #menu{padding:6px 96px 8px;}
-  #menu-title{font-size:clamp(34px,9vh,52px);}
+  #menu-title{font-size:clamp(34px,calc(var(--gh)*0.09),52px);}
   #trophy-bar{margin-top:2px;padding:3px 12px 3px 8px;font-size:14px;}
   #menu-hero{height:128px;width:220px;margin-top:0;}
   #menu-hero-char{width:64px;height:90px;margin-left:-32px;bottom:32px;}
@@ -457,9 +431,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   .pcard{max-width:560px;max-height:96%;padding:12px 18px;}
   .pcard h2{font-size:21px;}
   .srow{padding:6px 0;}
-  .on-card{max-width:640px;max-height:96vh;padding:12px 16px 10px;}
+  .on-card{max-width:640px;max-height:calc(var(--gh)*0.96);padding:12px 16px 10px;}
   .on-chat-box{height:110px;}
-  #settings,#pause,#bt-pause,#bt-result,#vip-modal,#ai-news{padding:12px;}
+  #settings,#pause,#bt-pause,#bt-result,#vip-modal{padding:12px;}
   /* HUD clássico */
   #hud{top:6px;}
   #score{font-size:38px;}
@@ -485,11 +459,11 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   #bt-feed{max-width:260px;}
   #bt-spec{bottom:14px;}
   #overlay{padding:14px;}
-  #title{font-size:clamp(32px,9vh,52px);}
+  #title{font-size:clamp(32px,calc(var(--gh)*0.09),52px);}
   #line{font-size:16px;margin-bottom:16px;max-width:520px;}
 }
-@media (orientation:portrait) and (pointer:coarse) and (max-width:900px){
-  #game{position:absolute;width:100dvh;height:100dvw;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;}
+@media (orientation:portrait) and (max-width:900px){
+  #game{position:absolute;width:100dvh;height:100dvw;width:100svh;height:100svw;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;}
 }
 @media (orientation:landscape) and (max-height:400px){
   #menu-hero{height:92px;}
@@ -499,10 +473,32 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   .bl-clouds.team .bl-slot,.bl-clouds.team .bl-slot.owner{height:76px;}
   .cl-clouds .bl-slot,.bl-clouds .bl-slot{height:126px;}
 }
+
+/* ---- Tela de carregamento ---- */
+#loading{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#2f8fff 0%,#63b8ff 55%,#c6e9ff 100%);color:#fff;text-align:center;overflow:hidden;transition:opacity .35s;}
+#loading.done{opacity:0;pointer-events:none;}
+#loading .ld-cloud{position:absolute;background:#fff;border-radius:999px;opacity:.92;filter:drop-shadow(0 8px 14px rgba(30,90,170,.25));animation:ld-drift 7s ease-in-out infinite alternate;}
+#loading .ld-cloud::before,#loading .ld-cloud::after{content:"";position:absolute;background:#fff;border-radius:50%;}
+#loading .c1{width:190px;height:52px;left:6%;top:16%;}
+#loading .c1::before{width:84px;height:84px;left:26px;top:-42px;}
+#loading .c1::after{width:58px;height:58px;right:22px;top:-28px;}
+#loading .c2{width:150px;height:42px;right:7%;top:26%;animation-delay:-2s;}
+#loading .c2::before{width:66px;height:66px;left:20px;top:-33px;}
+#loading .c2::after{width:46px;height:46px;right:16px;top:-22px;}
+#loading .c3{width:230px;height:58px;left:16%;bottom:12%;animation-delay:-4s;}
+#loading .c3::before{width:96px;height:96px;left:34px;top:-48px;}
+#loading .c3::after{width:64px;height:64px;right:28px;top:-30px;}
+@keyframes ld-drift{from{transform:translateX(-14px);}to{transform:translateX(14px);}}
+#loading h1{position:relative;margin:0;font-size:clamp(44px,calc(var(--gh)*0.16),92px);font-weight:900;letter-spacing:.02em;line-height:1;text-shadow:0 4px 0 rgba(0,80,160,.45),0 10px 26px rgba(0,60,140,.45);}
+#loading .ld-sub{position:relative;margin:0;font-size:clamp(15px,calc(var(--gh)*0.045),22px);font-weight:800;text-shadow:0 2px 8px rgba(0,60,140,.5);}
+#ld-bar-wrap{position:relative;width:min(520px,calc(var(--gw)*0.72));height:26px;border-radius:999px;background:rgba(6,45,105,.45);border:3px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,60,140,.35);overflow:hidden;}
+#ld-bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#7dff6a,#2fd15a 60%,#ffd23f);}
+#ld-pct{position:relative;font-size:clamp(20px,calc(var(--gh)*0.06),30px);font-weight:900;text-shadow:0 2px 8px rgba(0,60,140,.55);}
 </style>
 </head>
 <body>
 <div id="game">
+  <div id="loading" aria-label="Carregando Sky Parkour"><div class="ld-cloud c1"></div><div class="ld-cloud c2"></div><div class="ld-cloud c3"></div><h1>Sky Parkour</h1><p class="ld-sub">Preparando as nuvens…</p><div id="ld-bar-wrap"><div id="ld-bar"></div></div><div id="ld-pct">0%</div></div>
   <canvas id="c"></canvas>
   <div id="hud"><div id="boss"><div id="boss-name">🐉 Chefão Dragão</div><div class="bossbar"><div id="boss-fill"></div><i style="left:75%"></i><i style="left:50%"></i><i style="left:25%"></i><span id="boss-hp"></span></div></div><div id="gems"><span class="gem-ico"></span><span id="gemcount">0</span></div><div id="score">0</div><div id="best"></div><div id="chud"><div id="hp"></div><div id="kc"></div><div id="zc"></div><div id="xp"><div id="xp-label"></div><div class="xpbar"><div id="xp-fill"></div></div></div></div></div>
   <div id="skill-wrap">
@@ -573,12 +569,11 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     <h2>Modos</h2>
     <div class="mode-list">
       <button id="mode-classic" class="mode-card" type="button"><div class="mc-ico">🏃</div><h3>Clássico</h3><p>Corra pelo céu sozinho ou em dupla com código: se um cair, o outro coleta 3 corações pra reviver! Solo tem portais, zumbis e o Chefão Dragão.</p></button>
-      <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔪</div><h3>Batalha</h3><p>Arena ilha flutuante pra 10 lutadores com os Lofts! Coleta bolinhas vermelhas pra ficar forte e desbloquear Lofts novos. O último de pé vence!</p></button>
+      <button id="mode-battle" class="mode-card" type="button"><div class="mc-ico">🔪</div><h3>Batalha</h3><p>Arena ilha flutuante pra 10 lutadores: tu com teu personagem do clássico e tua faca contra zumbis! Coleta bolinhas vermelhas pra ficar forte. O último de pé vence!</p></button>
     </div>
   </div>
   <div id="battle-lobby">
     <button id="bl-back" type="button">◀ Voltar</button>
-    <button id="bl-lofts-btn" type="button">☁️ Lofts 🔴 <span id="bl-loft-bal">0</span></button>
     <h2>Batalha</h2>
     <div class="bl-sub">Lobby de equipe</div>
     <div class="bl-clouds" id="bl-clouds"></div>
@@ -590,14 +585,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       <button id="bl-create" class="btn" type="button">Criar equipe</button>
     </div>
     <button id="bl-play" class="btn" type="button">Jogar</button>
-    <div id="lofts-panel">
-      <div class="lofts-card">
-        <div class="lofts-hdr"><h2>☁️ Lofts da Batalha</h2><span id="lofts-bal">🔴 0 bolinhas</span></div>
-        <p class="lofts-sub">Pega bolinhas vermelhas na batalha: cada uma vira 1 na tua carteira pra sempre (e ainda dá +80 de vida na partida!). Raro 25 🔴 • Épico 75 🔴 • Lendário 110 🔴</p>
-        <div id="lofts-list"></div>
-        <button id="lofts-close" class="btn" type="button">Fechar</button>
-      </div>
-    </div>
   </div>
   <div id="classic-lobby">
     <button id="cl-back" type="button">◀ Voltar</button>
@@ -674,7 +661,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         <button id="otab-rank" class="on-tab" type="button">Ranking</button>
         <button id="otab-amigos" class="on-tab" type="button">Amigos</button>
         <button id="otab-cla" class="on-tab" type="button">Clã</button>
-        <button id="otab-ias" class="on-tab" type="button">🤖 IAs</button>
       </div>
       <div id="on-body" class="on-body"></div>
       <div id="on-status" class="on-status"></div>
@@ -682,7 +668,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     </div>
   </div>
 
-  <div id="ai-news"><div class="pcard"><h2>🤖 Enquanto tu tava fora</h2><div id="ai-news-list"></div><button id="ai-news-close" class="btn" type="button">Beleza!</button></div></div>
 
   <div id="pause">
     <div class="pcard">
@@ -814,103 +799,10 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   }
 
 
-  // ---------- LOFTS: personagens só do modo batalha ----------
-  // Ataques inspirados só no FORMATO (onda curta, rajada, arremesso em área, golpe rápido,
-  // projétil estrelado, spray que desacelera, onda larga, energia que quica, avanço cortando).
-  // Nomes, visuais e identidade são próprios do Sky Parkour. Sem Super.
-  // dmg = dano por golpe/projétil | hp = vida na batalha | cd = recarga (s) | range = alcance
-  // price = bolinhas vermelhas da carteira permanente (raro 25, épico 75, lendário 110)
-  const LOFTS = [
-    { id:'nimbo', name:'Nimbo, o Garoto Nuvem', rar:'Inicial', rc:'comum', price:0, hp:80, dmg:34, cd:0.42, range:64, type:'knife', icon:'🔪', c:'#00acc1', d:'#006978', acc:'cloudcap', atk:'Facada com a faca equipada (34 + bônus da faca da trilha)', desc:'Boné de nuvem e cachecol voando. Usa a tua faca da trilha!' },
-    { id:'ondina', name:'Ondina das Marés', rar:'Raro', rc:'raro', price:25, hp:85, dmg:20, cd:0.55, range:98, type:'wave', icon:'🌊', c:'#1e88e5', d:'#0d47a1', acc:'wavehair', atk:'Onda curta de perto: 20 de dano em cone', desc:'Cabelo de onda do mar e concha mágica na mão.' },
-    { id:'tito', name:'Tito Tiro-Certo', rar:'Raro', rc:'raro', price:25, hp:70, dmg:7, cd:0.95, range:310, type:'burst', icon:'🎯', c:'#fb8c00', d:'#bf360c', acc:'goggles', atk:'Rajada de 4 tiros retos: 7 de dano cada', desc:'Piloto das nuvens de óculos e duas pistolinhas.' },
-    { id:'bento', name:'Bento Balão-Bomba', rar:'Raro', rc:'raro', price:25, hp:75, dmg:24, cd:1.15, range:250, type:'lob', icon:'🎈', c:'#43a047', d:'#1b5e20', acc:'balloon', atk:'Arremessa balão em arco: explode em área, 24 de dano', desc:'Chapéu de balão e mochila cheia de balões-bomba. Passa por cima das paredes!' },
-    { id:'luna', name:'Luna Lâmina-Ligeira', rar:'Raro', rc:'raro', price:25, hp:75, dmg:22, cd:0.28, range:60, type:'quick', icon:'🌙', c:'#8e24aa', d:'#4a148c', acc:'moonhood', atk:'Golpe rápido de perto: 22 de dano, recarga curtinha', desc:'Capuz de lua e duas lâminas em forma de meia-lua.' },
-    { id:'astro', name:'Astro, o Caçador de Estrelas', rar:'Raro', rc:'raro', price:25, hp:80, dmg:9, cd:0.9, range:290, type:'stars', icon:'⭐', c:'#283593', d:'#10164d', acc:'antenna', atk:'Lança 3 estrelas em leque: 9 de dano cada', desc:'Antena com estrela e capa do céu noturno.' },
-    { id:'nilo', name:'Nilo Névoa-Fria', rar:'Épico', rc:'epico', price:75, hp:90, dmg:14, cd:0.7, range:135, type:'spray', icon:'🌫️', c:'#26a69a', d:'#004d40', acc:'foghat', atk:'Spray de névoa em cone: 14 de dano e desacelera o inimigo', desc:'Chapéu de névoa e lata de spray gelado das alturas.' },
-    { id:'eco', name:'Eco, a Voz do Céu', rar:'Épico', rc:'epico', price:75, hp:95, dmg:18, cd:0.9, range:175, type:'widewave', icon:'🎤', c:'#ec407a', d:'#880e4f', acc:'phones', atk:'Onda sonora larga: 18 de dano em cone bem aberto', desc:'Fone gigante e microfone que solta onda de som.' },
-    { id:'fifi', name:'Fifi Faísca', rar:'Épico', rc:'epico', price:75, hp:80, dmg:16, cd:0.95, range:300, type:'bounce', icon:'⚡', c:'#fdd835', d:'#f57f17', acc:'bolthair', atk:'Energia que quica: 16 de dano e pula pra até 2 inimigos perto', desc:'Cabelo de raio e esfera de energia na mão.' },
-    { id:'vulto', name:'Vulto, o Ceifador das Nuvens', rar:'Lendário', rc:'lendario', price:110, hp:100, dmg:30, cd:0.85, range:135, type:'dash', icon:'🌑', c:'#37474f', d:'#10181d', acc:'darkhood', atk:'Avança cortando: dash de 30 de dano em quem estiver no caminho', desc:'Capuz escuro, capa de tempestade e lâminas crescentes.' }
-  ];
-  const loftOf = id => LOFTS.find(l => l.id === id) || LOFTS[0]; // sem campo (cliente antigo) = Loft inicial
-  let loftBalls = 0, ownedLofts = ['nimbo'], equippedLoft = 'nimbo';
-  const loftBallsKeyExisted = (() => { try { return localStorage.getItem('skyparkour-loft-balls') !== null; } catch (e) { return true; } })();
-  try {
-    loftBalls = Math.max(0, parseInt(localStorage.getItem('skyparkour-loft-balls'), 10) || 0);
-    const o = JSON.parse(localStorage.getItem('skyparkour-lofts-owned') || '[]');
-    if (Array.isArray(o)) o.forEach(id => { if (LOFTS.some(l => l.id === id) && !ownedLofts.includes(id)) ownedLofts.push(id); });
-    const q = localStorage.getItem('skyparkour-loft-equipped');
-    if (q && ownedLofts.includes(q)) equippedLoft = q;
-  } catch (e) {}
-  function saveLofts() {
-    try {
-      localStorage.setItem('skyparkour-loft-balls', String(loftBalls));
-      localStorage.setItem('skyparkour-lofts-owned', JSON.stringify(ownedLofts));
-      localStorage.setItem('skyparkour-loft-equipped', equippedLoft);
-    } catch (e) {}
-  }
-  function updateLoftBal() {
-    const a = document.getElementById('bl-loft-bal'); if (a) a.textContent = loftBalls;
-    const b = document.getElementById('lofts-bal'); if (b) b.textContent = '🔴 ' + loftBalls + ' bolinhas';
-  }
-  function addLoftBalls(n) { // bolinha pega na partida vira carteira permanente
-    if (!n) return;
-    loftBalls += n; saveLofts(); updateLoftBal();
-    if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
-  }
-  // desenho SVG de cada Loft (lobby + aba): corpo + acessório único
-  function loftPv(l) {
-    const acc = {
-      cloudcap: '<ellipse cx="14" cy="2.6" rx="6.4" ry="3.2" fill="#fff"/><ellipse cx="9" cy="4" rx="3.6" ry="2.4" fill="#fff"/><ellipse cx="19" cy="4" rx="3.6" ry="2.4" fill="#fff"/><path d="M6 12 Q1 15 2 20 L6 19 Q6 15 8 13 Z" fill="#ff5252"/>',
-      wavehair: '<path d="M7 7 Q8 0 15 1 Q23 2 21 9 Q19 5 16 7 Q13 3 10 7 Q8 4 7 7Z" fill="#29b6f6"/><circle cx="24.5" cy="19" r="3" fill="#ffe0b2" stroke="#fb8c00"/>',
-      goggles: '<rect x="7" y="3.4" width="14" height="4.6" rx="2.3" fill="#5d4037"/><circle cx="11" cy="5.7" r="2.5" fill="#b3e5fc" stroke="#37474f"/><circle cx="17" cy="5.7" r="2.5" fill="#b3e5fc" stroke="#37474f"/><rect x="23" y="16" width="5" height="2.4" rx="1" fill="#37474f"/>',
-      balloon: '<ellipse cx="14" cy="0.5" rx="4.6" ry="5.4" fill="#e53935"/><path d="M14 6 L12.6 9 L15.4 9Z" fill="#b71c1c"/><ellipse cx="12.4" cy="-1" rx="1.5" ry="2.2" fill="#ffcdd2"/><circle cx="25" cy="17" r="3.2" fill="#ab47bc"/>',
-      moonhood: '<path d="M6 10 Q6 0 14 0 Q22 0 22 10 L19 10 Q19 4 14 4 Q9 4 9 10Z" fill="#4a148c"/><path d="M21 1.5 a3.4 3.4 0 1 0 2 5.6 a2.7 2.7 0 1 1-2-5.6Z" fill="#ffe45e"/><path d="M23 15 q4 3 1 7 q1-4-1-7Z" fill="#e1bee7"/>',
-      antenna: '<path d="M14 3 L17 -2" stroke="#90a4ae" stroke-width="1.4"/><path d="M17 -5 l1.2 2.6 2.8.3 -2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3Z" fill="#ffe45e"/><path d="M6 12 L2 26 L8 24 L8 13Z" fill="#10164d"/>',
-      foghat: '<ellipse cx="14" cy="3" rx="8" ry="3.6" fill="#cfd8dc"/><ellipse cx="9" cy="1.6" rx="4.4" ry="2.6" fill="#eceff1"/><ellipse cx="19" cy="1.6" rx="4.4" ry="2.6" fill="#eceff1"/><rect x="23" y="14" width="3.6" height="7" rx="1.4" fill="#26a69a"/>',
-      phones: '<path d="M6 8 a8 8 0 0 1 16 0" fill="none" stroke="#37474f" stroke-width="2.4"/><rect x="4" y="7" width="4.4" height="7" rx="2" fill="#ec407a"/><rect x="19.6" y="7" width="4.4" height="7" rx="2" fill="#ec407a"/><circle cx="25" cy="15" r="2.6" fill="#37474f"/><rect x="23.6" y="16.6" width="2" height="5" rx="1" fill="#78909c"/>',
-      bolthair: '<path d="M9 6 L12 0 L13.4 4 L17 -1 L16 5 L20 2 L18 8 L10 8Z" fill="#fdd835"/><circle cx="24.5" cy="18" r="3.4" fill="#fff59d" stroke="#f9a825"/><path d="M25 14.8 l-1.6 3.4 h2.4 l-1.8 3.4" fill="none" stroke="#f57f17" stroke-width="1.3"/>',
-      darkhood: '<path d="M5.6 11 Q5.6 -1 14 -1 Q22.4 -1 22.4 11 L19.4 11 Q19.4 3.4 14 3.4 Q8.6 3.4 8.6 11Z" fill="#10181d"/><path d="M6 12 L1.4 28 L8 25 L8 13Z" fill="#263238"/><path d="M23 14 q4.4 3.4 1 8 q1.2-4.6-1-8Z" fill="#cfd8dc"/>'
-    }[l.acc] || '';
-    return '<svg viewBox="0 0 28 40" aria-hidden="true"><rect x="9.5" y="27" width="3.8" height="9" rx="1.8" fill="#f1c9a0"/><rect x="14.7" y="27" width="3.8" height="9" rx="1.8" fill="#e2b98e"/><rect x="8.5" y="35.5" width="5.8" height="3" rx="1.5" fill="#fff"/><rect x="14.2" y="35.5" width="5.8" height="3" rx="1.5" fill="#fff"/><rect x="8.5" y="21" width="11" height="8.5" rx="2" fill="#263238"/><rect x="6.8" y="11" width="14.4" height="11" rx="3.5" fill="' + l.c + '"/><rect x="6.8" y="11" width="14.4" height="3" rx="1.5" fill="' + l.d + '"/><rect x="3.2" y="12" width="3.6" height="11" rx="1.8" fill="#f1c9a0"/><rect x="21.2" y="12" width="3.6" height="11" rx="1.8" fill="#f1c9a0"/><rect x="12.4" y="9" width="3.2" height="3" fill="#d4a176"/><ellipse cx="14.6" cy="6.6" rx="4.2" ry="4.6" fill="#f1c9a0"/><circle cx="16.4" cy="6" r="1.5" fill="#fff"/><circle cx="16.8" cy="6.1" r=".75" fill="#222"/><rect x="14.8" y="9.2" width="2.2" height=".7" rx=".35" fill="#b4574f"/>' + acc + '</svg>';
-  }
-  function loftDmgTxt(l) {
-    if (l.type === 'knife') return 'Dano: ' + (34 + knifeOf().bonus) + ' (faca)';
-    if (l.type === 'burst') return 'Dano: 4×' + l.dmg;
-    if (l.type === 'stars') return 'Dano: 3×' + l.dmg;
-    return 'Dano: ' + l.dmg;
-  }
-  function renderLofts() {
-    updateLoftBal();
-    const box = document.getElementById('lofts-list'); if (!box) return;
-    box.innerHTML = LOFTS.map(l => {
-      const own = ownedLofts.includes(l.id), eq = equippedLoft === l.id;
-      const btn = eq ? '<button class="loft-btn eqb" type="button" disabled>Equipado ✓</button>'
-        : own ? '<button class="loft-btn" type="button" data-loft-equip="' + l.id + '">Equipar</button>'
-        : loftBalls >= l.price ? '<button class="loft-btn buy" type="button" data-loft-buy="' + l.id + '">Comprar por ' + l.price + ' 🔴</button>'
-        : '<button class="loft-btn" type="button" disabled>Faltam ' + (l.price - loftBalls) + ' 🔴 (' + l.price + ')</button>';
-      return '<div class="loft-item' + (eq ? ' eq' : '') + '"><div class="loft-pv">' + loftPv(l) + '</div><b>' + l.icon + ' ' + l.name + '</b>' +
-        '<span class="loft-rar lr-' + l.rc + '">' + l.rar + (l.price ? ' • ' + l.price + ' 🔴' : '') + '</span>' +
-        '<div class="loft-stats">❤ ' + l.hp + ' de vida<br>' + loftDmgTxt(l) + '</div>' +
-        '<div class="loft-desc">' + l.atk + '<br>' + l.desc + '</div>' + btn + '</div>';
-    }).join('');
-    box.querySelectorAll('[data-loft-buy]').forEach(b => b.addEventListener('click', () => buyLoft(b.getAttribute('data-loft-buy'))));
-    box.querySelectorAll('[data-loft-equip]').forEach(b => b.addEventListener('click', () => equipLoft(b.getAttribute('data-loft-equip'))));
-  }
-  function buyLoft(id) {
-    const l = loftOf(id);
-    if (ownedLofts.includes(l.id) || loftBalls < l.price) { renderLofts(); return; }
-    loftBalls -= l.price; ownedLofts.push(l.id); saveLofts(); sfx('level');
-    equipLoft(l.id);
-    if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
-  }
-  function equipLoft(id) {
-    if (!ownedLofts.includes(id)) return;
-    equippedLoft = id; saveLofts(); sfx('orb'); renderLofts();
-    if (typeof blRender === 'function') blRender();
-    if (typeof blPushMe === 'function') blPushMe();
-    if (typeof syncMyProfileToCloud === 'function') syncMyProfileToCloud();
-  }
+  // Batalha sem Lofts (removidos em 20/12): todo mundo luta de faca, de perto,
+  // com o personagem do classico. Chaves antigas skyparkour-loft* sao ignoradas.
+  const BT_KNIFE_SPEC = { type: 'knife', range: 64, cd: 0.42, icon: '🔪', name: 'Faca' };
+  const knifeSpecOf = () => BT_KNIFE_SPEC;
 
   // ---------- Armas ----------
   // dmg = dano por tiro | price = diamantes | c = cor da arma | bc = cor do tiro | ext = cano mais longo | bw/bh = tamanho do tiro
@@ -1014,8 +906,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors); } catch (e) {}
 
   function resize() {
-    const r = cv.getBoundingClientRect();
+    // offsetWidth/Height = tamanho de layout SEM a rotacao CSS. getBoundingClientRect
+    // devolve a caixa ja girada (em pe) e esticava o jogo dentro do itch.io.
+    const r = { width: cv.offsetWidth, height: cv.offsetHeight };
     if (!r.width || !r.height) return;
+    document.documentElement.style.setProperty('--gw', r.width + 'px');
+    document.documentElement.style.setProperty('--gh', r.height + 'px');
     const dpr = Math.min(window.devicePixelRatio || 1, 2); // teto 2: canvas menor = bem mais liso no celular
     cv.width = Math.round(r.width * dpr);
     cv.height = Math.round(r.height * dpr);
@@ -2560,14 +2456,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         if (cur.vipGold && !vip.gold) { vip.gold = true; if (!owned.includes('gold')) owned.push('gold'); saveSkins(); }
         if (cur.dailyGift && cur.dailyGift > vip.daily) vip.daily = cur.dailyGift;
         saveVip();
-        // Lofts: campos novos opcionais (cliente antigo ignora). Junta os comprados;
-        // a carteira só vem da nuvem se este aparelho ainda não tinha carteira local
-        // (senão uma compra feita aqui poderia "ressuscitar" bolinhas já gastas).
-        let loftChanged = false;
-        if (Array.isArray(cur.loftsOwned)) cur.loftsOwned.forEach(id => { if (LOFTS.some(l => l.id === id) && !ownedLofts.includes(id)) { ownedLofts.push(id); loftChanged = true; } });
-        if (!loftBallsKeyExisted && typeof cur.loftBalls === 'number' && cur.loftBalls > loftBalls) { loftBalls = cur.loftBalls; loftChanged = true; }
-        if (cur.loft && ownedLofts.includes(cur.loft) && equippedLoft === 'nimbo' && cur.loft !== equippedLoft) { equippedLoft = cur.loft; loftChanged = true; }
-        if (loftChanged) { saveLofts(); updateLoftBal(); }
       }
     } catch (e) {}
     const payload = {
@@ -2578,9 +2466,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       skin: equipped || 'red',
       weapon: equippedW || 'pistol',
       knife: equippedKnife || 'comum',
-      loft: equippedLoft || 'nimbo',
-      loftBalls: loftBalls,
-      loftsOwned: ownedLofts.slice(),
       clanId: onlineProfile.clanId || '',
       vipName: vip.name ? 1 : 0,
       vipGold: vip.gold ? 1 : 0,
@@ -2624,7 +2509,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const body = $('on-body');
     if (!body) return;
     setOnStatus('');
-    ['perfil', 'rank', 'amigos', 'cla', 'ias'].forEach(t => {
+    ['perfil', 'rank', 'amigos', 'cla'].forEach(t => {
       const btn = $('otab-' + t);
       if (btn) btn.classList.toggle('on', activeOnTab === t);
     });
@@ -2632,7 +2517,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     else if (activeOnTab === 'rank') renderRankingTab(body);
     else if (activeOnTab === 'amigos') renderAmigosTab(body);
     else if (activeOnTab === 'cla') renderClaTab(body);
-    else if (activeOnTab === 'ias') renderIasTab(body);
   }
 
   function renderPerfilTab(body) {
@@ -2690,10 +2574,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       await syncMyProfileToCloud();
       const data = await fbReq('players', 'GET');
       const all = (data && typeof data === 'object' ? Object.values(data) : []).filter(p => p && p.code);
-      try { // IAs com vida própria entram no mesmo ranking, com selo 🤖
-        const aiData = await fbReq('aiPlayers', 'GET');
-        if (aiData && typeof aiData === 'object') Object.values(aiData).forEach(p => { if (p && p.code) all.push(p); });
-      } catch (e) {}
       all.sort((a, b) => (Number(b.best) || 0) - (Number(a.best) || 0));
       if (!all.length) {
         body.innerHTML = '<div class="on-msg-empty">Nenhum recorde enviado ainda. Jogue uma partida para estrear o ranking!</div>';
@@ -2713,8 +2593,8 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
           '<div class="on-rank-pos' + rc + '">' + medal + '</div>' +
           '<span class="rk-dot" style="background:' + sk.color + '" title="' + sk.label + '"></span>' +
           '<div class="on-p-info">' +
-            '<div class="on-p-name' + (p.vipName ? ' vip-name' : '') + '">' + (p.isAI ? '🤖 ' : p.vipName ? '⭐ ' : '') + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
-            '<div class="on-p-sub">Nível ' + (Number(p.level) || 0) + ' • ' + (p.isAI ? 'IA jogando sozinha' : cleanText(p.code || '', 10)) + '</div>' +
+            '<div class="on-p-name' + (p.vipName ? ' vip-name' : '') + '">' + (p.vipName ? '⭐ ' : '') + cleanText(p.name || 'Jogador', 16) + (isMe ? ' (Você)' : '') + '</div>' +
+            '<div class="on-p-sub">Nível ' + (Number(p.level) || 0) + ' • ' + cleanText(p.code || '', 10) + '</div>' +
           '</div>' +
           '<div class="on-p-pts">' + fmt(p.best) + '<span style="font-size:10px;font-weight:800;color:#5b7394"> pts</span></div>' +
         '</div>';
@@ -3010,7 +2890,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   $('otab-rank').addEventListener('click', () => { activeOnTab = 'rank'; renderOnlineTab(); });
   $('otab-amigos').addEventListener('click', () => { activeOnTab = 'amigos'; renderOnlineTab(); });
   $('otab-cla').addEventListener('click', () => { activeOnTab = 'cla'; renderOnlineTab(); });
-  $('otab-ias').addEventListener('click', () => { activeOnTab = 'ias'; renderOnlineTab(); });
 
   // Evita que toques dentro do modal online disparem pulo no canvas
   onlineModal.addEventListener('pointerdown', e => e.stopPropagation());
@@ -3018,204 +2897,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
 
   // =====================================================================
-  // ---------- IAs COM VIDA PRÓPRIA (simulação com catch-up) ----------
-  // 4 IAs jogam "sozinhas": recorde no clássico, diamantes, lojinha,
-  // presente diário e ranking (só modo clássico e resto do jogo, sem batalha). Ao abrir o jogo, o
-  // tempo que passou desde a última simulação é calculado e aplicado
-  // de uma vez (teto de 3 dias), salvo no Firebase pra todos verem igual.
-  // =====================================================================
-  const AI_DEFS = [
-    { id: 'claude',   name: 'Claude',   skin: 'green', col: '#ff9a5c', style: 'cauteloso',   skill: 0.8,  pace: 0.8, start: 110 },
-    { id: 'chatgpt',  name: 'ChatGPT',  skin: 'green', col: '#2fd4a7', style: 'equilibrado', skill: 0.75, pace: 1.1, start: 102 },
-    { id: 'gemini',   name: 'Gemini',   skin: 'red',   col: '#b388ff', style: 'agressivo',   skill: 0.68, pace: 1.3, start: 88 },
-    { id: 'grok',     name: 'Grok',     skin: 'red',   col: '#f2f2f2', style: 'agressivo',   skill: 0.58, pace: 1.2, start: 72 }
-  ];
-  let aiProfiles = {};   // id -> perfil (espelho do Firebase)
-  let aiFeed = [];       // eventos recentes [{t, txt}]
-  const aiDef = id => AI_DEFS.find(d => d.id === id);
-  const aiDayStr = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-
-  function aiNewProfile(def) {
-    return {
-      code: 'AI-' + def.id.toUpperCase(), name: def.name, isAI: 1,
-      best: def.start, level: 1, xp: 0, gems: 10 + Math.floor(Math.random() * 20),
-      runs: 0,
-      skin: 'red', weapon: 'pistol', ownedSkins: ['red'], ownedWeapons: ['pistol'],
-      dailyGift: '', updatedAt: Date.now()
-    };
-  }
-  function aiNorm(def, p) {
-    const base = aiNewProfile(def);
-    if (!p || typeof p !== 'object') return base;
-    const out = Object.assign(base, p);
-    out.code = base.code; out.name = def.name; out.isAI = 1;
-    ['best', 'level', 'xp', 'gems', 'runs'].forEach(k => { out[k] = Math.max(0, Math.floor(Number(out[k]) || 0)); });
-    if (!Array.isArray(out.ownedSkins) || !out.ownedSkins.length) out.ownedSkins = ['red'];
-    if (!Array.isArray(out.ownedWeapons) || !out.ownedWeapons.length) out.ownedWeapons = ['pistol'];
-    if (!SKINS.some(s => s.id === out.skin)) out.skin = 'red';
-    if (!WEAPONS.some(w => w.id === out.weapon)) out.weapon = 'pistol';
-    return out;
-  }
-  // lista de compras na ordem que a IA quer (personagens e armas reais da loja)
-  function aiWishlist(p) {
-    const list = [];
-    SKINS.forEach(s => { if (!s.vip && s.price > 0 && !p.ownedSkins.includes(s.id)) list.push({ kind: 'skin', id: s.id, name: 'personagem ' + s.name, price: s.price }); });
-    WEAPONS.forEach(w => { if (!w.exclusive && w.price > 0 && !p.ownedWeapons.includes(w.id)) list.push({ kind: 'weapon', id: w.id, name: w.name, price: w.price }); });
-    return list.sort((a, b) => a.price - b.price);
-  }
-  function aiEquipBest(p) {
-    const skinRank = ['red', 'blue', 'green', 'white'];
-    p.ownedSkins.forEach(id => { if (skinRank.indexOf(id) > skinRank.indexOf(p.skin)) p.skin = id; });
-    let bestW = WEAPONS.find(w => w.id === p.weapon) || WEAPONS[0];
-    p.ownedWeapons.forEach(id => { const w = WEAPONS.find(x => x.id === id); if (w && w.dmg > bestW.dmg) bestW = w; });
-    p.weapon = bestW.id;
-  }
-  // simula o período (em dias, pode ser fração) para UMA IA; devolve eventos legais
-  function aiSimulateOne(def, p, days, now) {
-    const events = [];
-    const runs = Math.round(def.pace * days * (6 + Math.random() * 8)); // partidas do clássico
-    // recorde: sobe devagar, com teto por dia e teto geral pela habilidade
-    const ceiling = 350 + def.skill * 1100;                    // 770 a 1.230 no máximo, depois de semanas
-    const gainCap = (6 + def.skill * 14) * days;               // no máximo ~12-17 pts/dia pras melhores
-    let bestGain = 0;
-    for (let i = 0; i < runs; i++) {
-      const runScore = Math.round((0.35 + Math.random() * 0.75) * Math.min(ceiling, p.best * 1.25 + 60 * def.skill + 30));
-      if (runScore > p.best && bestGain < gainCap) {
-        const gain = Math.min(runScore - p.best, Math.ceil(gainCap - bestGain));
-        p.best += gain; bestGain += gain;
-      }
-      p.gems += 1 + Math.floor(Math.random() * 4);             // diamantes da corrida
-      p.xp += 8 + Math.floor(Math.random() * 20);
-    }
-    p.runs += runs;
-    [100, 200, 300, 404, 500, 750, 1000].forEach(m => {
-      if (p.best - bestGain < m && p.best >= m) events.push('🤖 ' + def.name + ' passou de ' + m + ' de recorde no clássico! (' + p.best + ')');
-    });
-    // presente diário: 50 por dia que virou no período
-    const today = aiDayStr(now);
-    if (p.dailyGift !== today) {
-      const giftDays = Math.max(1, Math.min(3, Math.ceil(days)));
-      p.gems += 50 * giftDays;
-      p.dailyGift = today;
-    }
-    // compras na lojinha quando juntar diamantes
-    let wish = aiWishlist(p);
-    while (wish.length && p.gems >= wish[0].price) {
-      const item = wish[0];
-      p.gems -= item.price;
-      if (item.kind === 'skin') p.ownedSkins.push(item.id); else p.ownedWeapons.push(item.id);
-      events.push('🛒 🤖 ' + def.name + ' comprou ' + item.name + ' na lojinha!');
-      wish = aiWishlist(p);
-    }
-    aiEquipBest(p);
-    const newLevel = Math.min(30, Math.floor(Math.sqrt(p.xp / 120)) + 1);
-    if (newLevel > p.level) { p.level = newLevel; if (newLevel % 5 === 0) events.push('⬆️ 🤖 ' + def.name + ' chegou ao nível ' + newLevel + '!'); }
-    p.updatedAt = now;
-    return events;
-  }
-  async function aiSaveAll() {
-    try { await fbReq('aiPlayers', 'PUT', aiProfiles); } catch (e) {}
-    try { await fbReq('aiFeed', 'PUT', aiFeed.slice(-30)); } catch (e) {}
-  }
-  function aiShowNews(events) {
-    if (!events.length) return;
-    const box = $('ai-news'), list = $('ai-news-list');
-    if (!box || !list) return;
-    list.innerHTML = events.slice(0, 6).map(e => '<div class="ai-news-item">' + cleanText(e, 120).replace(/</g, '&lt;') + '</div>').join('');
-    box.style.display = 'flex';
-  }
-  async function aiInit() {
-    let data = null, meta = null, feed = null;
-    try { data = await fbReq('aiPlayers', 'GET'); } catch (e) { return; } // sem rede: tenta na próxima abertura
-    try { meta = await fbReq('aiMeta', 'GET'); } catch (e) {}
-    try { feed = await fbReq('aiFeed', 'GET'); } catch (e) {}
-    if (Array.isArray(feed)) aiFeed = feed.filter(e => e && e.txt);
-    const now = Date.now();
-    const isNew = !data || typeof data !== 'object' || !Object.keys(data).length;
-    AI_DEFS.forEach(def => { aiProfiles[def.id] = aiNorm(def, data ? data[def.id] : null); });
-    if (isNew) {
-      aiFeed.push({ t: now, txt: '🤖 As 4 IAs entraram no Sky Parkour! Claude, ChatGPT, Gemini e Grok vão jogar sozinhas no clássico. 👀' });
-      try { await fbReq('aiMeta', 'PUT', { lastSim: now }); } catch (e) {}
-      await aiSaveAll();
-      aiShowNews(['🤖 As 4 IAs entraram no jogo!', 'Claude, ChatGPT, Gemini e Grok jogam sozinhas no clássico: recorde, lojinha e presente diário.', 'Vê o ranking e a aba 🤖 IAs no Sky Parkour Online!']);
-      try { localStorage.setItem('skyparkour-ai-seen', String(now)); } catch (e) {}
-      return;
-    }
-    const lastSim = meta && Number(meta.lastSim) ? Number(meta.lastSim) : now;
-    const elapsedMs = now - lastSim;
-    if (elapsedMs < 10 * 60 * 1000) { aiMaybeShowFeed(); return; } // simulação recente: nada a fazer
-    // reivindica a simulação (quem gravar lastSim primeiro simula; os outros só leem)
-    const claim = now + '-' + Math.random().toString(36).slice(2, 8);
-    try { await fbReq('aiMeta', 'PUT', { lastSim: now, claim }); } catch (e) { return; }
-    await new Promise(r => setTimeout(r, 600));
-    try {
-      const check = await fbReq('aiMeta', 'GET');
-      if (check && check.claim && check.claim !== claim) { // outro jogador simulou primeiro
-        const fresh = await fbReq('aiPlayers', 'GET');
-        if (fresh) AI_DEFS.forEach(def => { aiProfiles[def.id] = aiNorm(def, fresh[def.id]); });
-        const freshFeed = await fbReq('aiFeed', 'GET');
-        if (Array.isArray(freshFeed)) aiFeed = freshFeed.filter(e => e && e.txt);
-        aiMaybeShowFeed();
-        return;
-      }
-    } catch (e) {}
-    const days = Math.min(3, elapsedMs / 86400000); // teto de catch-up: 3 dias de uma vez
-    const events = [];
-    AI_DEFS.forEach(def => { events.push(...aiSimulateOne(def, aiProfiles[def.id], days, now)); });
-    // quem lidera entre as IAs vira notícia se trocou
-    const sorted = AI_DEFS.map(d => aiProfiles[d.id]).sort((a, b) => b.best - a.best);
-    if (events.length) events.unshift('🤖 ' + sorted[0].name + ' lidera as IAs com ' + sorted[0].best + ' de recorde!');
-    events.slice(0, 10).forEach(txt => aiFeed.push({ t: now, txt }));
-    aiFeed = aiFeed.slice(-30);
-    await aiSaveAll();
-    if (events.length) {
-      aiShowNews(events);
-      try { localStorage.setItem('skyparkour-ai-seen', String(now)); } catch (e) {}
-    }
-  }
-  function aiMaybeShowFeed() {
-    let seen = 0;
-    try { seen = Number(localStorage.getItem('skyparkour-ai-seen')) || 0; } catch (e) {}
-    if (!seen) { try { localStorage.setItem('skyparkour-ai-seen', String(Date.now())); } catch (e) {} return; }
-    const fresh = aiFeed.filter(e => e.t > seen).map(e => e.txt);
-    if (fresh.length) {
-      aiShowNews(fresh.reverse());
-      try { localStorage.setItem('skyparkour-ai-seen', String(Date.now())); } catch (e) {}
-    }
-  }
-  function renderIasTab(body) {
-    const fmt = n => (Number(n) || 0).toLocaleString('pt-BR');
-    const list = AI_DEFS.map(def => ({ def, p: aiProfiles[def.id] || aiNorm(def, null) }))
-      .sort((a, b) => (b.p.best || 0) - (a.p.best || 0));
-    let html = '<div class="on-box"><div class="on-lbl">🤖 As IAs jogam sozinhas, mesmo quando tu tá fora. Elas fazem recorde, pegam presente diário, compram na lojinha!</div></div>';
-    html += list.map(({ def, p }, i) => {
-      const sk = SKIN_META[p.skin] || SKIN_META.red;
-      const wp = WEAPONS.find(w => w.id === p.weapon);
-      return '<div class="on-list-item">' +
-        '<div class="on-rank-pos">' + (i + 1) + '</div>' +
-        '<span class="rk-dot" style="background:' + def.col + '"></span>' +
-        '<div class="on-p-info"><div class="on-p-name">🤖 ' + def.name + '</div>' +
-        '<div class="on-p-sub">Nível ' + p.level + ' • 💎 ' + fmt(p.gems) + ' • ' + sk.label + (wp ? ' • ' + wp.name : '') + '</div></div>' +
-        '<div class="on-p-pts">' + fmt(p.best) + '<span style="font-size:10px;font-weight:800;color:#5b7394"> pts</span></div></div>';
-    }).join('');
-    if (aiFeed.length) {
-      html += '<div class="rk-head"><span>📰 Jornal das IAs</span></div>' +
-        aiFeed.slice(-12).reverse().map(e => '<div class="ai-news-item">' + cleanText(e.txt, 120).replace(/</g, '&lt;') + '</div>').join('');
-    }
-    body.innerHTML = html;
-  }
-  // jornalzinho: fechar
-  const aiNewsEl = $('ai-news');
-  if (aiNewsEl) {
-    $('ai-news-close').addEventListener('click', () => { aiNewsEl.style.display = 'none'; });
-    aiNewsEl.addEventListener('click', e => { if (e.target === aiNewsEl) aiNewsEl.style.display = 'none'; });
-    aiNewsEl.addEventListener('pointerdown', e => e.stopPropagation());
-  }
-  setTimeout(() => { aiInit().catch(() => {}); }, 1200);
-
-
-  // =====================================================================
-  // ---------- MODO BATALHA: arena ilha flutuante, você + Lofts (humanos e bots com nome) ----------
+  // ---------- MODO BATALHA: arena ilha flutuante, você + zumbis (humanos e bots com nome) ----------
   // =====================================================================
   const BT_T = 40, BT_C = 32, BT_R = 22, BT_WW = BT_C * BT_T, BT_WH = BT_R * BT_T;
   const BT_Q = ['################', '#...............', '#..##.....#.....', '#..#......##....', '#.....#.........', '#....#....###...', '#....#..........', '#......##....#..', '#..#............', '#.....#....##...', '#...............'];
@@ -3313,21 +2995,17 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     return { x: (c + 0.5) * BT_T, y: (r + 0.5) * BT_T };
   }
 
-  // dano base do ataque do Loft (sem bolinhas). Inicial usa a faca equipada;
-  // bot de Loft novo bate 60% pra não ficar forte demais contra o jogador.
-  function btLoftDmg(loft, knife, isHuman) {
-    if (loft.type === 'knife') return isHuman ? BT_DMG + (knife ? knife.bonus : 0) : BT_ZDMG;
-    return isHuman ? loft.dmg : Math.max(4, Math.round(loft.dmg * 0.6));
+  // dano da facada (sem bolinhas): humano usa a faca equipada; zumbi bate menos
+  function btKnifeDmg(knife, isHuman) {
+    return isHuman ? BT_DMG + (knife ? knife.bonus : 0) : BT_ZDMG;
   }
-  // dano com bolinhas da partida: inicial +16 por bolinha (como sempre);
-  // ataques de vários projéteis/área somam +8 por bolinha em cada acerto (senão estoura)
+  // dano com bolinhas da partida: +16 por bolinha (como sempre foi)
   function btAtkDmg(f) {
-    const loft = loftOf(f.loftId);
-    return f.dmg + f.orbs * (loft.type === 'knife' ? 16 : loft.type === 'dash' ? 12 : 8);
+    return f.dmg + f.orbs * 16;
   }
   function btNew() {
     const fs = [], cx = BT_WW / 2, cy = BT_WH / 2;
-    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', knife: equippedKnife || 'comum', loft: equippedLoft || 'nimbo', vip: vip.name ? 1 : 0 }];
+    const roster = (mp.active && mp.roster && mp.roster.length) ? mp.roster : [{ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', knife: equippedKnife || 'comum', vip: vip.name ? 1 : 0 }];
     const myIdx = Math.max(0, roster.findIndex(r => r.code === (mp.myCode || onlineProfile.code)));
     // ordem local: eu primeiro (câmera/HUD), depois os outros humanos, depois bots até 10
     const order = [myIdx];
@@ -3341,22 +3019,19 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       const skinId = isHumanSlot ? (roster[gid].skin || 'red') : BT_BOTSKINS[(gid - roster.length) % BT_BOTSKINS.length];
       const sk = SKINS.find(x => x.id === skinId) || SKINS[0];
       const knife = isHumanSlot ? knifeOf(roster[gid].knife || 'comum') : KNIVES[0]; // campo novo opcional: cliente antigo não manda = faca comum
-      // Loft: campo novo opcional no roster; cliente antigo sem campo = Loft inicial (Nimbo)
-      // Bots usam Lofts variados (raros e épicos, sem o lendário) com dano reduzido pra balancear
-      const BT_BOTLOFTS = ['ondina','tito','bento','luna','astro','nilo','eco','fifi','nimbo'];
-      const loft = isHumanSlot ? loftOf(roster[gid].loft || 'nimbo') : loftOf(BT_BOTLOFTS[(gid - roster.length) % BT_BOTLOFTS.length]);
-      // bots NÃO são zumbis: são Lofts com nome próprio (aparece acima do boneco e no feed)
-      const BT_BOTNAMES = { nimbo:['Pipo','Nuvinha','Teco'], ondina:['Marina','Onda','Lola'], tito:['Rex','Beto','Faro'], bento:['Guto','Balão','Dudu'], luna:['Mia','Lili','Noa'], astro:['Caio','Stelo','Rian'], nilo:['Ivo','Nevo','Frio'], eco:['Vivi','Som','Lia'], fifi:['Zeca','Faísca','Nina'], vulto:['Sombra','Véu','Nox'] };
-      const botName = isHumanSlot ? '' : (BT_BOTNAMES[loft.id] || ['Loft'])[gid % 3];
-      const maxHp = loft.hp;
+      // humanos lutam com o personagem do classico (vida pela cor, como antes);
+      // bots sao zumbis com nome proprio (aparece acima do boneco e no feed)
+      const BT_ZNAMES = ['Zumbi Pipo','Zumbi Rex','Zumbi Mia','Zumbi Beto','Zumbi Lola','Zumbi Guto','Zumbi Nina','Zumbi Teco','Zumbi Vivi'];
+      const botName = isHumanSlot ? '' : BT_ZNAMES[(gid - roster.length) % BT_ZNAMES.length];
+      const maxHp = BT_HP[sk.id] || 50;
       fs[localPos] = {
         id: localPos, gid, code: isHumanSlot ? roster[gid].code : '', isP, isHuman, isHost: mp.active && gid === 0, vip: isHumanSlot ? (roster[gid].vip ? 1 : 0) : 0, skinId: sk.id,
         name: isP ? 'Você' : isHuman ? (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador') : botName,
         netName: isHumanSlot ? ((roster[gid].vip ? '⭐ ' : '') + (cleanText(roster[gid].name || 'Jogador', 16) || 'Jogador')) : botName,
         x: pos.x, y: pos.y, tx: pos.x, ty: pos.y, vx: 0, vy: 0, ang: isP ? -Math.PI / 2 : Math.atan2(cy - pos.y, cx - pos.x), face: -Math.PI / 2,
-        hp: maxHp, maxHp, knifeId: knife.id, loftId: loft.id, dmg: btLoftDmg(loft, knife, isHumanSlot), orbs: 0, calmT: 0, revealT: 0, seenAtk: 0, slowT: 0,
+        hp: maxHp, maxHp, knifeId: knife.id, zombie: !isHumanSlot, dmg: btKnifeDmg(knife, isHumanSlot), orbs: 0, calmT: 0, revealT: 0, seenAtk: 0, slowT: 0,
         r: 11, cd: 0.4, alive: true, hitT: 0, kills: 0, place: 0, lastTargetId: -1, dmgSeq: 0, lastDmg: 0, gas: 0,
-        shirt: loft.c, shirtD: loft.d, skin: ['#f1c9a0','#e8b88a','#c98d5e','#8d5a3b','#f6d7b8'][gid % 5], seed: gid * 7.13,
+        shirt: isHumanSlot ? sk.c : ['#5d8a4a','#4e7a3e','#6b9a52','#557f45'][gid % 4], shirtD: isHumanSlot ? sk.d : '#33502a', skin: isHumanSlot ? ['#f1c9a0','#e8b88a','#c98d5e','#8d5a3b','#f6d7b8'][gid % 5] : BT_SKINS[gid % BT_SKINS.length], seed: gid * 7.13,
         ai: isHumanSlot ? null : Object.assign({}, BT_TYPES[gid % BT_TYPES.length], { strafeDir: Math.random() < 0.5 ? 1 : -1, strafeT: Math.random() * 1.2, think: Math.random() * 0.4, path: null, pathT: 0, mode: 'hunt', target: null, vis: [], lastHurtBy: -1, lastHurtT: 0, dodgeT: 0, dodgeVec: null, fleeT: 0, fleeGoal: null, goal: null, chkT: 0.6, chkX: pos.x, chkY: pos.y, stuckT: 0, stuckVec: null })
       };
     }
@@ -3383,13 +3058,13 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
         if (!f.alive || Math.hypot(f.x - o.x, f.y - o.y) > 26) continue;
         b.orbs.splice(i, 1);
         f.orbs++; f.maxHp += 80; f.hp += 80;
-        b.fx.push({ k: 'txt', x: f.x, y: f.y - 22, t: 0, txt: '🔴 +80 vida +dano +1 na carteira', col: '#ff8a80' });
-        if (f.isP) { sfx('gem'); addLoftBalls(1); } // só a minha bolinha vira carteira
+        b.fx.push({ k: 'txt', x: f.x, y: f.y - 22, t: 0, txt: '🔴 +80 vida +dano', col: '#ff8a80' });
+        if (f.isP) sfx('gem');
         break;
       }
     }
   }
-  // ---------- IA dos bots Loft ----------
+  // ---------- IA dos bots zumbis ----------
   function btSteer(f, gx, gy) {
     const a = f.ai;
     a.gk = a.gk || '';
@@ -3461,7 +3136,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     const t = a.target && a.target.alive ? a.target : null;
     if (a.mode === 'fight' && t) {
       let dx = t.x - f.x, dy = t.y - f.y; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
-      const loftAI = loftOf(f.loftId), R = loftAI.range > 120 ? Math.min(190, loftAI.range * 0.62) : loftAI.range > 70 ? loftAI.range * 0.8 : a.range, rad = d > R + 28 ? 1 : d < R - 28 ? -1 : 0;
+      const knifeAI = knifeSpecOf(), R = knifeAI.range > 120 ? Math.min(190, knifeAI.range * 0.62) : knifeAI.range > 70 ? knifeAI.range * 0.8 : a.range, rad = d > R + 28 ? 1 : d < R - 28 ? -1 : 0;
       if (a.strafeT <= 0) { a.strafeDir *= -1; a.strafeT = 0.7 + Math.random() * 1.2; }
       if (rad === 1 && !btClear(f.x, f.y, t.x, t.y, f.r * 0.9)) { const s = btSteer(f, t.x, t.y); vx = s.x; vy = s.y; }
       else {
@@ -3517,12 +3192,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     if (L > 0.01) { vx /= L; vy /= L; } else { vx = vy = 0; }
     f.vx = vx * sp; f.vy = vy * sp;
     btMove(f, f.vx * (dt), f.vy * (dt));
-    // mira e ataque do Loft (alcance de cada um; arremesso passa por cima de parede)
+    // mira e facada do zumbi
     if (t) {
-      const d = Math.hypot(t.x - f.x, t.y - f.y), loftAI = loftOf(f.loftId);
+      const d = Math.hypot(t.x - f.x, t.y - f.y), knifeAI = knifeSpecOf();
       f.ang = Math.atan2(t.y - f.y, t.x - f.x);
-      const canSee = loftAI.type === 'lob' || btLos(f.x, f.y, t.x, t.y);
-      if (f.cd <= 0 && d < loftAI.range && canSee && (a.mode !== 'flee' || Math.random() < 0.5)) { btAttack(f, f.ang + (Math.random() - 0.5) * a.acc * 2); f.cd = Math.max(loftAI.cd, a.rof) * 1.2 * (0.9 + Math.random() * 0.3); }
+      const canSee = knifeAI.type === 'lob' || btLos(f.x, f.y, t.x, t.y);
+      if (f.cd <= 0 && d < knifeAI.range && canSee && (a.mode !== 'flee' || Math.random() < 0.5)) { btAttack(f, f.ang + (Math.random() - 0.5) * a.acc * 2); f.cd = Math.max(knifeAI.cd, a.rof) * 1.2 * (0.9 + Math.random() * 0.3); }
     } else if (L > 0.01) f.ang = Math.atan2(vy, vx);
   }
 
@@ -3534,7 +3209,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       return Math.atan2((ly - (f.y - bt.camY) * bt.vs * BT_TILT) / BT_TILT, lx - (f.x - bt.camX) * bt.vs);
     }
     let best = null, bd = 1e9;
-    const aimRange = Math.max(120, loftOf(f.loftId).range); for (const o of bt.fs) { if (o === f || !o.alive || btHiddenFrom(o, f)) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < aimRange && d < bd && btLos(f.x, f.y, o.x, o.y)) { bd = d; best = o; } }
+    const aimRange = Math.max(120, knifeSpecOf().range); for (const o of bt.fs) { if (o === f || !o.alive || btHiddenFrom(o, f)) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < aimRange && d < bd && btLos(f.x, f.y, o.x, o.y)) { bd = d; best = o; } }
     if (best) return Math.atan2(best.y - f.y, best.x - f.x);
     return f.face;
   }
@@ -3549,12 +3224,12 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       if (f.cd <= 0) {
         if (mp.active && mp.role === 'guest') { mp.atkSeq++; mp.atkAng = ang; f.calmT = 0; if (btBushAt(f.x, f.y) >= 0) f.revealT = 1.2; f.swingT = 0.22; f.swingAng = ang; sfx('knife'); mpSendInput(true); }
         else btAttack(f, ang);
-        f.cd = loftOf(f.loftId).cd;
+        f.cd = knifeSpecOf().cd;
       }
     } else { bt.aimShow = null; f.ang = L > 0.12 ? f.face : f.ang; }
   }
 
-  // ---------- ataques dos Lofts (só o dono/solo simula dano; convidado vê projéteis pelo estado) ----------
+  // ---------- ataque de faca (só o dono/solo simula dano) ----------
   function btConeHit(f, ang, range, half, dmg, knock, slow) {
     for (const o of bt.fs) {
       if (o === f || !o.alive) continue;
@@ -3577,51 +3252,16 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     }, extra || {}));
   }
   function btAttack(f, ang) {
-    const loft = loftOf(f.loftId), dmg = btAtkDmg(f);
+    const dmg = btAtkDmg(f);
     bt.shots[f.id]++;
     f.swingT = 0.22; f.swingAng = ang; f.calmT = 0; if (btBushAt(f.x, f.y) >= 0) f.revealT = 1.2;
     bt.noises.push({ x: f.x, y: f.y, t: bt.t, o: f.id });
     if (bt.noises.length > 14) bt.noises.shift();
     const pl_ = bt.fs[0];
-    if (bt.sfxT <= 0 && pl_.alive && Math.hypot(pl_.x - f.x, pl_.y - f.y) < 380) { sfx(loft.type === 'knife' || loft.type === 'quick' || loft.type === 'dash' ? 'knife' : 'orb'); bt.sfxT = 0.07; }
-    if (loft.type === 'knife') {
-      btConeHit(f, ang, BT_KNIFE, 1.15, dmg, 7, 0);
-    } else if (loft.type === 'quick') { // golpe rápido com passinho pra frente
-      btMove(f, Math.cos(ang) * 14, Math.sin(ang) * 14);
-      btConeHit(f, ang, loft.range, 1.0, dmg, 4, 0);
-    } else if (loft.type === 'wave' || loft.type === 'widewave') { // onda curta / onda larga
-      bt.waves.push({ x: f.x, y: f.y, ang, range: loft.range, half: loft.type === 'wave' ? 0.85 : 1.25, t: 0, col: loft.c, kind: loft.type });
-      btConeHit(f, ang, loft.range, loft.type === 'wave' ? 0.85 : 1.25, dmg, 9, 0);
-    } else if (loft.type === 'spray') { // spray em cone que desacelera
-      bt.waves.push({ x: f.x, y: f.y, ang, range: loft.range, half: 0.62, t: 0, col: '#b2dfdb', kind: 'spray' });
-      btConeHit(f, ang, loft.range, 0.62, dmg, 2, 1.2);
-    } else if (loft.type === 'burst') { // rajada de tiros retos
-      for (let i = 0; i < 4; i++) btSpawnProj(f, ang + (i - 1.5) * 0.022, 'bullet', dmg, 560, loft.range / 560, '#ffe082', { delay: i * 0.07 });
-    } else if (loft.type === 'stars') { // 3 estrelas em leque
-      for (let i = -1; i <= 1; i++) btSpawnProj(f, ang + i * 0.16, 'star', dmg, 430, loft.range / 430, '#ffe45e', {});
-    } else if (loft.type === 'bounce') { // energia que quica entre alvos
-      btSpawnProj(f, ang, 'energy', dmg, 460, loft.range / 460, '#fff176', { bounces: 2 });
-    } else if (loft.type === 'lob') { // arremesso em arco: cai em área (passa por cima de parede)
-      let tx = f.x + Math.cos(ang) * loft.range * 0.82, ty = f.y + Math.sin(ang) * loft.range * 0.82;
-      // mira no inimigo mais perto da direção, se houver
-      let best = null, bd = 1e9;
-      for (const o of bt.fs) { if (o === f || !o.alive) continue; const d = Math.hypot(o.x - f.x, o.y - f.y); let da = Math.atan2(o.y - f.y, o.x - f.x) - ang; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832; if (d < loft.range + 30 && Math.abs(da) < 0.5 && d < bd) { bd = d; best = o; } }
-      if (best) { tx = best.x + (best.vx || 0) * 0.35; ty = best.y + (best.vy || 0) * 0.35; }
-      tx = btCl(tx, BT_T + 10, BT_WW - BT_T - 10); ty = btCl(ty, BT_T + 10, BT_WH - BT_T - 10);
-      bt.projs.push({ x: f.x, y: f.y, sx: f.x, sy: f.y, tx, ty, t: 0, dur: 0.62, owner: f.id, ownerGid: f.gid, dmg, kind: 'lob', col: '#ab47bc', r: 9, bounces: 0, hitIds: [] });
-    } else if (loft.type === 'dash') { // avança cortando quem estiver no caminho
-      const hit = new Set();
-      for (let step = 0; step < 10; step++) {
-        btMove(f, Math.cos(ang) * (loft.range / 10), Math.sin(ang) * (loft.range / 10));
-        bt.fx.push({ k: 'pf', x: f.x, y: f.y, vx: -Math.cos(ang) * 30, vy: -Math.sin(ang) * 30, t: 0, col: '#90a4ae' });
-        for (const o of bt.fs) {
-          if (o === f || !o.alive || hit.has(o.id)) continue;
-          if (Math.hypot(o.x - f.x, o.y - f.y) < 34 + o.r && btLos(f.x, f.y, o.x, o.y)) { hit.add(o.id); btDamage(o, dmg, f); }
-        }
-      }
-    }
+    if (bt.sfxT <= 0 && pl_.alive && Math.hypot(pl_.x - f.x, pl_.y - f.y) < 380) { sfx('knife'); bt.sfxT = 0.07; }
+    btConeHit(f, ang, BT_KNIFE, 1.15, dmg, 7, 0);
   }
-  // compatibilidade: chamadas antigas de facada viram ataque do Loft
+  // facada
   function btKnife(f, ang) { btAttack(f, ang); }
   function btProjsStep(dt) {
     const b = bt;
@@ -3850,7 +3490,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
             b.fx.push({ k: 'txt', x: f.isP ? f.x : s2.x, y: (f.isP ? f.y : s2.y) - 18, t: 0, txt: '-' + shownDmg, col: f.isP ? '#ff6b6b' : '#fff' });
             if (f.isP) sfx('hurt');
           }
-          if (f.isP && wasSynced && (s2.orbs || 0) > f.orbs) addLoftBalls((s2.orbs || 0) - f.orbs); // bolinha que o dono confirmou vira carteira
           f.hp = Math.max(0, s2.hp); f.maxHp = s2.maxHp || f.maxHp; f.orbs = s2.orbs || 0; if (typeof s2.slowT === 'number') f.slowT = Math.max(f.slowT || 0, s2.slowT);
           f.alive = !!s2.alive; f.kills = s2.kills || 0; f.place = s2.place || 0; f.gas = s2.gas ? 1 : 0;
           if (!f.alive) { f.hp = 0; f.vx = f.vy = 0; }
@@ -3907,7 +3546,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     btMove(f, dx, dy);
     f.vx = (f.x - ox) / Math.max(dt, 0.001); f.vy = (f.y - oy) / Math.max(dt, 0.001);
     f.ang = inp.ang; f.face = inp.face;
-    if (!stale && inp.atk > f.seenAtk) { f.seenAtk = inp.atk; if (f.cd <= 0) { btAttack(f, inp.atkAng); f.cd = loftOf(f.loftId).cd; } }
+    if (!stale && inp.atk > f.seenAtk) { f.seenAtk = inp.atk; if (f.cd <= 0) { btAttack(f, inp.atkAng); f.cd = knifeSpecOf().cd; } }
   }
   function btStepGuest(dt) {
     const b = bt;
@@ -4011,8 +3650,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     // sombra no chão
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 3, 15, 6, 0, 0, 6.2832); ctx.fill();
     if (f.isP) { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 3, 19, 8, 0, 0, 6.2832); ctx.stroke(); }
-    const loftF = loftOf(f.loftId); const spark = loftF.rc === 'lendario' ? ['#ffe45e', '✦'] : loftF.rc === 'epico' ? ['#e879f9', '✦'] : null;
-    if (spark) { ctx.fillStyle = spark[0]; ctx.font = '11px system-ui,sans-serif'; ctx.textAlign = 'center'; for (let i = 0; i < 4; i++) { const a = tm_ * 3.4 + i * 1.571 + f.seed; ctx.globalAlpha = (0.5 + 0.5 * Math.sin(tm_ * 6 + i * 2)) * baseA; ctx.fillText(spark[1], Math.cos(a) * 16, -26 + Math.sin(a) * 16); } ctx.globalAlpha = baseA; }
     ctx.translate(0, -bob);
     // pernas
     ctx.lineCap = 'round'; ctx.lineWidth = 5.4; ctx.strokeStyle = '#263238';
@@ -4030,33 +3667,15 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     ctx.fillStyle = '#3a2a22'; ctx.beginPath(); ctx.arc(flip * 0.5, -46, 9, Math.PI * 0.95, Math.PI * 2.05); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(flip * 5.5, -43, 1.5, 0, 6.2832); ctx.fill();
     ctx.strokeStyle = '#b4574f'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(flip * 5, -39.5, 2.2, 0.2, 2.4); ctx.stroke();
-    // acessório único de cada Loft
-    const acc = loftF.acc;
-    if (acc === 'cloudcap') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(0, -52, 10, 5, 0, 0, 6.2832); ctx.ellipse(-6, -50, 6, 4, 0, 0, 6.2832); ctx.ellipse(6, -50, 6, 4, 0, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#ff5252'; ctx.beginPath(); ctx.moveTo(-flip * 8, -34); ctx.lineTo(-flip * 17, -26 + Math.sin(tm_ * 6 + f.seed) * 2); ctx.lineTo(-flip * 8, -28); ctx.closePath(); ctx.fill(); }
-    else if (acc === 'wavehair') { ctx.fillStyle = '#29b6f6'; ctx.beginPath(); ctx.arc(0, -49, 9.5, Math.PI, 6.2832); ctx.fill(); ctx.beginPath(); ctx.arc(flip * 7, -52, 4.5, 0, 6.2832); ctx.fill(); }
-    else if (acc === 'goggles') { ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-9, -48); ctx.lineTo(9, -48); ctx.stroke(); ctx.fillStyle = '#b3e5fc'; ctx.beginPath(); ctx.arc(flip * 4, -48, 3.6, 0, 6.2832); ctx.arc(-flip * 4, -48, 3.6, 0, 6.2832); ctx.fill(); ctx.strokeStyle = '#37474f'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(flip * 4, -48, 3.6, 0, 6.2832); ctx.stroke(); }
-    else if (acc === 'balloon') { ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.ellipse(0, -58, 6.5, 8, 0, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#ffcdd2'; ctx.beginPath(); ctx.ellipse(-2, -61, 2, 3, 0, 0, 6.2832); ctx.fill(); }
-    else if (acc === 'moonhood' || acc === 'darkhood') { ctx.fillStyle = acc === 'moonhood' ? '#4a148c' : '#10181d'; ctx.beginPath(); ctx.arc(0, -44, 11.5, Math.PI * 0.85, Math.PI * 2.15); ctx.lineTo(flip * 10, -34); ctx.lineTo(-flip * 10, -34); ctx.closePath(); ctx.fill(); ctx.fillStyle = f.skin; ctx.beginPath(); ctx.arc(flip * 1.5, -43, 8.2, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(flip * 5.5, -43, 1.5, 0, 6.2832); ctx.fill(); if (acc === 'moonhood') { ctx.fillStyle = '#ffe45e'; ctx.font = '10px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☾', flip * 8, -54); } else { ctx.fillStyle = '#263238'; ctx.beginPath(); ctx.moveTo(-flip * 8, -34); ctx.lineTo(-flip * 16, -12); ctx.lineTo(-flip * 6, -14); ctx.closePath(); ctx.fill(); } }
-    else if (acc === 'antenna') { ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(0, -51); ctx.lineTo(flip * 5, -60); ctx.stroke(); ctx.fillStyle = '#ffe45e'; ctx.font = '13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('★', flip * 6, -59); ctx.fillStyle = '#10164d'; ctx.beginPath(); ctx.moveTo(-flip * 8, -34); ctx.lineTo(-flip * 15, -14); ctx.lineTo(-flip * 6, -15); ctx.closePath(); ctx.fill(); }
-    else if (acc === 'foghat') { ctx.fillStyle = 'rgba(236,239,241,.92)'; ctx.beginPath(); ctx.ellipse(0, -51, 12, 5.5, 0, 0, 6.2832); ctx.ellipse(-6, -54, 7, 4.4, 0, 0, 6.2832); ctx.ellipse(6, -54, 7, 4.4, 0, 0, 6.2832); ctx.fill(); }
-    else if (acc === 'phones') { ctx.strokeStyle = '#37474f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -44, 10, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); ctx.fillStyle = '#ec407a'; rr(-12.5, -47, 5, 9, 2.4); rr(7.5, -47, 5, 9, 2.4); }
-    else if (acc === 'bolthair') { ctx.fillStyle = '#fdd835'; ctx.beginPath(); ctx.moveTo(-7, -49); ctx.lineTo(-3, -59); ctx.lineTo(-1, -52); ctx.lineTo(3, -61); ctx.lineTo(4, -52); ctx.lineTo(8, -57); ctx.lineTo(7, -48); ctx.closePath(); ctx.fill(); }
+    if (f.zombie) { ctx.fillStyle = '#ff2d2d'; ctx.beginPath(); ctx.arc(flip * 5.5, -43, 2, 0, 6.2832); ctx.fill(); }
     // braço do ataque (gira no golpe)
     const sw = f.swingT > 0 ? (0.22 - f.swingT) / 0.22 : 0;
     const armA = f.swingT > 0 ? -1.9 + sw * 2.6 : 0.5 + Math.sin(tm_ * 2.4 + f.seed) * 0.08;
     const hx = flip * (9 + Math.cos(armA) * 9), hy = -29 + Math.sin(armA) * 9;
     ctx.strokeStyle = f.skin; ctx.lineWidth = 4.6;
     ctx.beginPath(); ctx.moveTo(flip * 8, -30); ctx.lineTo(hx, hy); ctx.stroke();
-    // item na mão conforme o Loft
+    // faca na mão
     const ka = armA + 0.5, kx = hx + flip * Math.cos(ka) * 17, ky = hy + Math.sin(ka) * 17;
-    if (loftF.type !== 'knife' && loftF.type !== 'quick' && loftF.type !== 'dash') {
-      if (loftF.type === 'burst') { ctx.fillStyle = '#37474f'; rr(hx + flip * 2 - 3, hy - 3, flip * 13, 5, 2); ctx.fillRect(hx + flip * 3 - 2, hy + 1, 4, 7); }
-      else if (loftF.type === 'lob') { ctx.fillStyle = '#ab47bc'; ctx.beginPath(); ctx.ellipse(hx + flip * 6, hy - 5, 5.5, 7, 0, 0, 6.2832); ctx.fill(); }
-      else if (loftF.type === 'spray') { ctx.fillStyle = '#26a69a'; rr(hx + flip * 3 - 3, hy - 8, 6, 11, 2); ctx.fillStyle = '#b2dfdb'; ctx.fillRect(hx + flip * 3 - 2, hy - 11, 4, 3); }
-      else if (loftF.type === 'widewave') { ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.arc(hx + flip * 7, hy - 4, 4.6, 0, 6.2832); ctx.fill(); ctx.strokeStyle = '#78909c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx, hy + 3); ctx.lineTo(hx + flip * 6, hy - 2); ctx.stroke(); }
-      else if (loftF.type === 'wave') { ctx.fillStyle = '#ffe0b2'; ctx.beginPath(); ctx.arc(hx + flip * 6, hy - 3, 5, 0, 6.2832); ctx.fill(); ctx.strokeStyle = '#fb8c00'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(hx + flip * 6, hy - 3, 3, 0, 6.2832); ctx.stroke(); }
-      else { ctx.fillStyle = loftF.type === 'stars' ? '#ffe45e' : '#fff176'; ctx.font = '15px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(loftF.type === 'stars' ? '★' : '⚡', hx + flip * 7, hy - 2); }
-    } else {
     ctx.strokeStyle = '#5b3a22'; ctx.lineWidth = 3.4;
     ctx.beginPath(); ctx.moveTo(hx - flip * Math.cos(ka) * 3, hy - Math.sin(ka) * 3); ctx.lineTo(hx + flip * Math.cos(ka) * 4, hy + Math.sin(ka) * 4); ctx.stroke();
     const kf = knifeOf(f.knifeId);
@@ -4067,7 +3686,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     ctx.lineTo(kx, ky);
     ctx.lineTo(hx + flip * Math.cos(ka + 0.32) * 11, hy + Math.sin(ka + 0.32) * 11);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    }
     ctx.restore();
     if (f.hitT > 0) { ctx.save(); ctx.globalAlpha = Math.min(0.55, f.hitT * 4); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, sy - 30 * sc, 17 * sc, 0, 6.2832); ctx.fill(); ctx.restore(); }
     const w = 36 * sc, hp = f.hp / f.maxHp, by = sy - 62 * sc;
@@ -4314,9 +3932,9 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       btDrawBarrel(c * BT_T, r * BT_T);
     }
     const pl_ = b.fs[0];
-    // alcance do ataque do jogador (conforme o Loft)
+    // alcance da facada do jogador
     if (pl_.alive && b.aimShow !== null && b.phase === 'play') {
-      const lf = loftOf(pl_.loftId);
+      const lf = knifeSpecOf();
       ctx.fillStyle = 'rgba(255,255,255,.14)';
       ctx.beginPath(); ctx.moveTo(pl_.x, pl_.y); ctx.arc(pl_.x, pl_.y, lf.range, b.aimShow - 0.5, b.aimShow + 0.5); ctx.closePath(); ctx.fill();
     }
@@ -4352,7 +3970,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     // rastro do golpe corpo a corpo
     for (const f of b.fs) {
       if (!f.alive || !(f.swingT > 0)) continue;
-      const lf2 = loftOf(f.loftId);
+      const lf2 = knifeSpecOf();
       if (lf2.type !== 'knife' && lf2.type !== 'quick' && lf2.type !== 'dash') continue;
       ctx.globalAlpha = Math.min(0.5, f.swingT * 2.4);
       const kf2 = knifeOf(f.knifeId);
@@ -4405,7 +4023,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     mv.l = mv.r = mv.f = mv.u = mv.d = false;
     btHideUi();
     state = 'battle'; bt = btNew(); btUi.style.display = 'block';
-    const myLoft = loftOf(bt.fs[0].loftId); $('bt-fire').textContent = myLoft.icon; $('bt-fire').setAttribute('aria-label', 'Atacar com ' + myLoft.name);
+    $('bt-fire').textContent = '🔪'; $('bt-fire').setAttribute('aria-label', 'Atacar com a faca');
     $('bt-hpfill').style.width = '100%'; $('bt-hpnum').textContent = bt.fs[0].hp + '/' + bt.fs[0].maxHp; $('bt-alive-n').textContent = 10;
     btStep(0.0001);
   }
@@ -4432,26 +4050,23 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   // lobby de batalha / equipe por código
   const battleLobbyEl = $('battle-lobby');
   let teamCode = '', teamRole = '', blPoll = null, teamMembers = [], teamJoinedAt = 0, lastMatchSeen = 0;
-  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', knife: equippedKnife || 'comum', loft: equippedLoft || 'nimbo', vip: vip.name ? 1 : 0, updatedAt: Date.now() });
+  const blMe = () => ({ code: onlineProfile.code, name: cleanText(onlineProfile.name || 'Jogador', 16) || 'Jogador', skin: equipped || 'red', knife: equippedKnife || 'comum', vip: vip.name ? 1 : 0, updatedAt: Date.now() });
   const blSkinColor = id => (SKINS.find(s => s.id === id) || SKINS[0]).c;
   const BL_CLOUD_SVG = '<svg class="bl-cloud" viewBox="0 0 220 80" aria-hidden="true"><ellipse cx="62" cy="54" rx="48" ry="24" fill="#fff"/><ellipse cx="112" cy="40" rx="54" ry="34" fill="#fff"/><ellipse cx="164" cy="55" rx="46" ry="23" fill="#fff"/><rect x="34" y="48" width="154" height="28" rx="14" fill="#fff"/></svg>';
   function blSlotHtml(member, isOwner, battle) {
     if (!member) return '<div class="bl-slot empty"><div class="bl-char">' + humanPv('#9aa7b5') + '</div>' + BL_CLOUD_SVG + '<div class="bl-name">Esperando…</div></div>';
     const nm = cleanText(member.name || 'Jogador', 16) || 'Jogador';
     const mine = member.code === onlineProfile.code;
-    // lobby da batalha mostra o Loft equipado; lobby do clássico mostra o personagem do clássico
-    const loft = battle ? loftOf(member.loft || 'nimbo') : null;
-    const pv = battle ? loftPv(loft) : humanPv(blSkinColor(member.skin));
+    const pv = humanPv(blSkinColor(member.skin));
     return '<div class="bl-slot' + (isOwner ? ' owner' : '') + '">' + (isOwner ? '<div class="bl-owner">👑 Dono da equipe</div>' : '') +
       '<div class="bl-char">' + pv + '</div>' + BL_CLOUD_SVG +
-      '<div class="bl-name' + (member.vip ? ' vip-name' : '') + '">' + (member.vip ? '⭐ ' : '') + nm.replace(/</g, '&lt;') + (mine ? ' (você)' : '') + (battle ? '<div class="bl-loft-name">' + loft.icon + ' ' + loft.name.split(',')[0] + '</div>' : '') + '</div></div>';
+      '<div class="bl-name' + (member.vip ? ' vip-name' : '') + '">' + (member.vip ? '⭐ ' : '') + nm.replace(/</g, '&lt;') + (mine ? ' (você)' : '') + '</div></div>';
   }
-  // avisa a equipe quando troco de Loft já dentro do lobby (roster vai com o Loft certo)
   function blPushMe() {
     if (!teamCode) return;
     const me = blMe();
     const mine = teamMembers.find(m => m.code === onlineProfile.code);
-    if (mine) { mine.loft = me.loft; mine.knife = me.knife; mine.skin = me.skin; }
+    if (mine) { mine.knife = me.knife; mine.skin = me.skin; }
     if (teamRole === 'host') fbReq('teams/' + teamCode + '/host', 'PUT', me).catch(() => {});
     else if (teamRole === 'guest') { me.joinedAt = mine && mine.joinedAt ? mine.joinedAt : Date.now(); fbReq('teams/' + teamCode + '/guests/' + encodeURIComponent(onlineProfile.code), 'PUT', me).catch(() => {}); }
   }
@@ -4507,7 +4122,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
   function openBattleLobby() {
     modesEl.style.display = 'none';
     battleLobbyEl.style.display = 'flex';
-    updateLoftBal();
     blRender(); blShowCode();
     if (teamCode) blStartPoll(); else blStatus('Cria uma equipe ou entra com um código — ou aperta Jogar pra ir sozinho.');
     sfx('orb');
@@ -4570,8 +4184,6 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
     startBattle();
   }
   $('bl-play').addEventListener('click', blPlay);
-  $('bl-lofts-btn').addEventListener('click', () => { renderLofts(); $('lofts-panel').style.display = 'flex'; sfx('orb'); });
-  $('lofts-close').addEventListener('click', () => { $('lofts-panel').style.display = 'none'; blRender(); });
   $('bt-again').addEventListener('click', () => {
     if (teamCode) { btCleanup(); goMenu(); openBattleLobby(); }
     else startBattle();
@@ -5158,7 +4770,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
       claim: at => claimTrophy(at), equip: id => equip(id), equipKnife: id => equipKnife(id),
       activate: () => activate(), startBattle: () => startBattle(), startGame: () => startGame(),
       renderShop: t => { shopTab = t; renderShop(); }, renderTrophies: () => renderTrophies(),
-      renderChars: () => renderChars(), lofts: () => ({ balls: loftBalls, owned: ownedLofts.slice(), equipped: equippedLoft }), setLoftBalls: n => { loftBalls = n; saveLofts(); updateLoftBal(); renderLofts(); }, buyLoft: id => buyLoft(id), equipLoft: id => equipLoft(id), renderLofts: () => renderLofts(), btAttack: (f, ang) => btAttack(f, ang), btProjsStep: dt => btProjsStep(dt), openBattleLobby: () => openBattleLobby(), btNewWith: roster => { mp.active = true; mp.roster = roster; mp.myCode = roster[0].code; const b = btNew(); mp.active = false; mp.roster = []; return b.fs.map(f => ({ name: f.name, skinId: f.skinId, knifeId: f.knifeId, loftId: f.loftId, hp: f.hp, maxHp: f.maxHp, dmg: f.dmg, isP: f.isP, isHuman: f.isHuman })); }
+      renderChars: () => renderChars(), btAttack: (f, ang) => btAttack(f, ang), btProjsStep: dt => btProjsStep(dt), openBattleLobby: () => openBattleLobby(), btNewWith: roster => { mp.active = true; mp.roster = roster; mp.myCode = roster[0].code; const b = btNew(); mp.active = false; mp.roster = []; return b.fs.map(f => ({ name: f.name, skinId: f.skinId, knifeId: f.knifeId, zombie: !!f.zombie, hp: f.hp, maxHp: f.maxHp, dmg: f.dmg, isP: f.isP, isHuman: f.isHuman })); }
     };
   }
 
@@ -5500,7 +5112,7 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
 
   // ---------- Jogo deitado: tela cheia + travar em paisagem (com fallback silencioso) ----------
-  const isRotated = () => window.matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:900px)').matches;
+  const isRotated = () => window.matchMedia('(orientation:portrait) and (max-width:900px)').matches;
   async function goLandscape() {
     try {
       const el = document.documentElement;
@@ -5519,6 +5131,21 @@ html.in-menu,html.in-menu body{background:var(--menu-bg);}
 
   readColors(); resize(); reset();
   goMenu();
+  // tela de carregamento: 0 -> 100% em ~2,4s, sem esperar rede; depois some e entra no menu
+  (function loadingScreen() {
+    const box = $('loading'), bar = $('ld-bar'), pct = $('ld-pct');
+    if (!box || !bar || !pct) return;
+    const t0 = performance.now(), DUR = 2400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / DUR);
+      const v = Math.round((1 - Math.pow(1 - k, 2)) * 100);
+      bar.style.width = v + '%'; pct.textContent = v + '%';
+      if (k < 1) requestAnimationFrame(step);
+      else { bar.style.width = '100%'; pct.textContent = '100%'; setTimeout(() => { box.classList.add('done'); setTimeout(() => box.remove(), 420); }, 160); }
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (box.isConnected) { box.classList.add('done'); setTimeout(() => box.remove(), 420); } }, 6000); // trava de seguranca: nunca prende o jogador
+  })();
   requestAnimationFrame(loop);
 })();
 
